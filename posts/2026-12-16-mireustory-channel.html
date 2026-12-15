@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>미르토리 — 포스타입 도파민 웹소설 채널 오픈 노트 (4편 8화, 1화 무료·2화 300P) · HONEYTEM 게시판</title>
+<meta name="description" content="작업 노트 · 미르토리 — 포스타입 도파민 웹소설 채널 오픈 노트 (4편 8화, 1화 무료·2화 300P)">
+<meta property="og:title" content="미르토리 — 포스타입 도파민 웹소설 채널 오픈 노트 (4편 8화, 1화 무료·2화 300P)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.issue{background:rgba(168,56,42,.10);color:var(--issue)}
+.badge.works{background:rgba(30,95,102,.12);color:var(--works)}
+@media (prefers-color-scheme: dark){
+  .badge.issue{background:rgba(224,119,100,.16)}
+  .badge.works{background:rgba(124,192,188,.16)}
+}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge works">📂 작업물 게시판</span></p>
+  <h1 class="title">미르토리 — 포스타입 도파민 웹소설 채널 오픈 노트 (4편 8화, 1화 무료·2화 300P)</h1>
+  <div class="meta mono">
+    <span>2026.12.16</span><span class="dot">·</span><span>약 8분</span><span class="dot">·</span><span>4,375자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">어떤 채널인가</a></li><li><a href="#s2">왜 1화는 무료로 열었나</a></li><li><a href="#s3">2화를 쓰는 방식 — 끝에서 끊는 기술</a></li><li><a href="#s4">제목을 고치는 데 쓴 시간</a></li><li><a href="#s5">시리즈로 묶는 이유</a></li><li><a href="#s6">첫 문장에 걸리는 시간</a></li><li><a href="#s7">수익 구조를 숫자로 보면</a></li><li><a href="#s8">읽는 사람을 위한 팁</a></li><li><a href="#s9">쓰는 사람을 위한 팁</a></li><li><a href="#s10">독자와 이어지는 창구</a></li><li><a href="#s11">웹과 포스타입을 함께 쓰는 방법</a></li><li><a href="#s12">다음에 할 일</a></li><li><a href="#s13">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>어떤 채널인가</h2>
+<p>포스타입에 '미르토리'라는 웹소설 채널이 문을 열었습니다. 채널 주소는 postype.com/@mireustory, 필명은 Mireu입니다. 채널 소개는 한 문장으로 정리했습니다. "한 번 보면 못 멈추는 도파민 웹소설. 주기적 연재중. 1화 무료, 2화부터 유료 연재."</p>
+<p>구조는 단순합니다. 작품 네 편을 각각 2화까지 올렸고, 1화는 전체 공개(무료), 2화는 300포인트에 판매합니다. 네 편 모두 시리즈로 묶어 두어서, 1화를 다 읽은 독자가 바로 2화로 넘어갈 수 있습니다. 소장본 열람 기간은 영구 열람입니다.</p>
+<div class="tw"><table><thead><tr><th>작품</th><th>장르</th><th>1화</th><th>2화</th></tr></thead><tbody><tr><td>그녀의 두 번째 밤</td><td>현대 로맨스 · 복수</td><td>무료 공개</td><td>300P</td></tr><tr><td>붉은 비단 아래</td><td>동양풍 · 궁중 · 회귀</td><td>무료 공개</td><td>300P</td></tr><tr><td>마지막 서명</td><td>재벌 · 계약 · 후회</td><td>무료 공개</td><td>300P</td></tr><tr><td>다이어트 일기</td><td>다이어트 · 인생역전</td><td>무료 공개</td><td>300P</td></tr></tbody></table></div>
+<h2 id="s2"><span class="hn">02</span>왜 1화는 무료로 열었나</h2>
+<p>웹소설에서 가장 비싼 것은 결제가 아니라 '읽기 시작하는 결정'입니다. 모르는 작가의 유료 글에 돈을 먼저 내는 독자는 거의 없습니다. 그래서 1화를 무료로 열어 두면 독자는 돈을 쓰지 않고도 문체와 취향을 확인할 수 있고, 작가는 결제 대신 읽는 시간을 먼저 받습니다.</p>
+<p>2화의 가격을 300포인트로 정한 것도 같은 맥락입니다. 포스타입 유료 설정은 10포인트 단위로 조정할 수 있고 범위는 100포인트부터 50만 포인트까지입니다. 그중 300포인트는 커피 한 잔 값보다 가벼우면서, 무료로 계속 올리는 것과는 다른 긴장을 만드는 선입니다. 유료 분량은 작품별로 1,900~2,200자 안팎으로 맞췄습니다. 한 화를 끝까지 읽는 데 5분 남짓 걸리는 분량이고, 다음 화를 기다리게 만드는 지점에서 끊었습니다.</p>
+<h2 id="s3"><span class="hn">03</span>2화를 쓰는 방식 — 끝에서 끊는 기술</h2>
+<p>1화와 2화의 역할은 다릅니다. 1화는 독자를 붙잡는 화, 2화는 결제를 정당화하는 화입니다. 그래서 1화는 인물과 상황을 빨리 세우고, 2화는 1화에서 남긴 질문 하나를 풀면서 다음 질문을 새로 엽니다. 2화가 1화의 복습이 되면 독자는 결제한 것을 후회합니다. 반대로 2화에서 새로운 사실이 하나 나오고, 그 사실이 다음 화의 이유가 되면 300포인트는 값싼 지불이 됩니다.</p>
+<p>분량 배분도 이 원칙을 따랐습니다. 한 화를 1,900~2,200자로 잡은 이유는 두 가지입니다. 첫째, 유료 분량이 너무 짧으면 결제의 체감 가치가 떨어집니다. 둘째, 너무 길면 모바일에서 읽다가 중간에 이탈합니다. 5분 안에 끝나고, 끝나는 지점에서 다음 화가 궁금해지는 길이가 이 구간의 목표입니다. 네 편 모두 마지막 문단에서 다음 화로 넘어가는 훅을 남겼고, 그 훅은 다음 화의 첫 문단에서 바로 회수됩니다.</p>
+<h2 id="s4"><span class="hn">04</span>제목을 고치는 데 쓴 시간</h2>
+<p>오픈 직후 가장 오래 붙잡은 작업은 본문이 아니라 제목이었습니다. 처음에는 작품 제목에 줄거리가 그대로 들어 있었습니다. 이를테면 '버린 건 너인데, 왜 내 발밑에서 울어?' 같은 식입니다. 검색에서는 눈에 띄지만, 독자가 첫 문장을 읽기도 전에 결말의 방향을 알게 됩니다. 회차 제목도 '계약 만료', '삼백억의 주인'처럼 소제목이 붙어 있어, 2화를 열기 전에 2화의 반전이 노출되는 구조였습니다.</p>
+<p>그래서 제목을 전부 걷어 냈습니다. 작품명은 짧고 감각적인 말로 바꾸고, 회차 제목은 '작품명 — 1화', '작품명 — 2화' 형식으로 통일했습니다. 부제목 칸도 비웠습니다. 이 칸에 한 줄 소개가 들어가면 그 한 줄이 곧 스포일러가 되기 때문입니다.</p>
+<p>바꾸고 나서 채널이 훨씬 차분해졌습니다. 제목에서 정보를 빼면 독자가 얻는 것이 줄 것 같지만 실제로는 반대입니다. 남는 것은 '무엇에 대한 이야기인가'가 아니라 '읽고 싶은가'라는 감각입니다. 제목은 줄거리의 요약이 아니라 문을 여는 손잡이에 가깝습니다.</p>
+<h2 id="s5"><span class="hn">05</span>시리즈로 묶는 이유</h2>
+<p>포스타입에는 시리즈 기능이 있습니다. 글을 낱개로 두면 독자는 1화를 읽고 나서 2화를 찾아 헤매야 합니다. 시리즈로 묶으면 1화 아래에 2화가 붙고, 채널에는 '네 작품, 각 2화'라는 구조가 한눈에 보입니다.</p>
+<p>시리즈 설명도 짧게 줄였습니다. "도파민 웹소설 · 주기적 연재중 / 1화 무료 · 2화부터 유료." 독자가 결제 전에 알아야 하는 것은 가격과 연재 여부 두 가지뿐입니다. 줄거리 설명을 길게 쓰면 그 설명이 다시 스포일러가 됩니다.</p>
+<h2 id="s6"><span class="hn">06</span>첫 문장에 걸리는 시간</h2>
+<p>무료 공개인 1화에서 승부가 나는 지점은 첫 세 문장입니다. 모바일에서는 첫 화면에 들어오는 분량이 다섯 줄 남짓이라, 그 안에 '누가, 어떤 상황에, 무엇을 잃었는가'가 보여야 합니다. 네 편 모두 도입부를 그 기준으로 다시 읽었습니다. 설명을 줄이고 장면을 먼저 놓으면 독자는 인물의 처지를 바로 이해하고, 이해한 만큼 다음 문장을 읽습니다.</p>
+<p>장르마다 걸리는 지점도 다릅니다. 현대 복수물은 배신의 순간을, 동양풍 회귀물은 죽음 직전의 장면을, 재벌 후회물은 서명하는 손을, 다이어트 실화체는 숫자를 먼저 놓았습니다. 네 편을 나란히 두고 보면 같은 원칙이 장르에 따라 다르게 구현된 셈입니다.</p>
+<h2 id="s7"><span class="hn">07</span>수익 구조를 숫자로 보면</h2>
+<p>포스타입에서 수익을 현금으로 받으려면 크리에이터 인증이 필요합니다. 인증은 한 번만 하면 되고, 본인 명의 국내 입금 계좌와 휴대전화 인증을 함께 등록합니다. 유료 발행 자체는 인증 없이도 가능하지만, 출금은 인증 이후에 열립니다.</p>
+<p>정산 일정은 이렇습니다. 매월 1일 0시 기준으로 보유 수익이 1만 원 이상이고 자동 출금 설정이 켜져 있으면, 전월까지의 수익 전액에 대해 자동으로 출금이 신청됩니다. 신청된 금액은 같은 달 10일(휴일이면 이전 영업일)에 등록한 계좌로 입금됩니다. 수익의 일부만 출금하는 것은 되지 않습니다.</p>
+<p>수수료는 2026년 12월 현재 포스타입 도움센터 기준으로 다음과 같습니다. 크리에이터 채널의 포스트 판매·후원은 기본 수수료 13%, 오픈 채널은 30%입니다. 여기에 메인 피드·검색 결과·추천 포스트 같은 '발견' 기능을 거쳐 판매되면 해당 포스트 수익의 17%가 발견 수수료로 더 붙습니다. 수수료에는 별도로 수수료의 10%가 부가가치세로 부과됩니다. 참고로 부스트를 통한 판매에는 발견 수수료 대신 부스트 수수료가 붙는데, 2026년 12월 31일까지 발생한 판매에는 부과하지 않습니다.</p>
+<p>300포인트짜리 글 한 편이 채널에서 직접 팔린 경우를 계산해 보면 이렇습니다. 300포인트에서 기본 수수료 13%(39포인트)를 빼면 261포인트가 남고, 수수료의 10%인 3.9포인트가 부가세로 붙어 약 257포인트가 정산 대상이 됩니다. 같은 글이 발견 기능을 통해 팔리면 수수료가 30%로 올라 약 189포인트가 됩니다. 즉 독자가 검색이나 추천으로 들어와 결제했는지, 채널을 직접 찾아왔는지에 따라 남는 금액이 달라집니다. 그래서 채널 구독과 직접 공유가 중요합니다.</p>
+<p>이 숫자는 정산을 약속하는 값이 아니라 공개된 요율로 계산한 예시입니다. 실제 정산 금액은 판매 경로와 시점에 따라 달라집니다.</p>
+<h2 id="s8"><span class="hn">08</span>읽는 사람을 위한 팁</h2>
+<ul><li>처음이라면 1화부터. 네 편 모두 1화가 무료라, 취향에 맞는 작품을 먼저 찾고 2화를 결제하는 편이 안전합니다.</li><li>2화는 300포인트입니다. 1화를 재미있게 읽었다면 이어 읽는 것을 권합니다. 유료 분량은 1,900~2,200자 안팎으로 짧지 않습니다.</li><li>소장본은 영구 열람입니다. 결제한 글은 나중에 다시 찾아 읽을 수 있습니다.</li><li>네 편의 장르가 다릅니다. 현대 복수, 동양풍 회귀, 재벌 후회, 다이어트 실화체 중 지금 기분에 맞는 것을 고르면 됩니다.</li></ul>
+<h2 id="s9"><span class="hn">09</span>쓰는 사람을 위한 팁</h2>
+<ul><li>1화는 반드시 무료로 열어 두세요. 결제 전에 문체를 보여 주는 것이 전환율에 가장 크게 작용합니다.</li><li>2화 가격은 300포인트 선에서 시작해 보세요. 10포인트 단위로 조정되니 반응을 보고 올리고 내리면 됩니다.</li><li>제목에서 줄거리를 빼세요. 스포일러는 클릭을 한 번 얻고 이탈을 여러 번 부릅니다. 부제목 칸도 비워 두는 편이 깔끔합니다.</li><li>시리즈로 묶으세요. 낱개로 둔 글은 1화와 2화가 따로 놀지만, 시리즈는 독자의 이동 경로를 만들어 줍니다.</li><li>연재 주기를 소개에 적으세요. '주기적 연재중'이라는 한 줄이 독자가 기다릴지 떠날지를 가릅니다.</li><li>표지 이미지를 넣으세요. 기본 이미지보다 작품의 분위기가 드러나는 표지가 클릭률을 올립니다.</li></ul>
+<h2 id="s10"><span class="hn">10</span>독자와 이어지는 창구</h2>
+<p>포스타입은 글만 올리는 곳이 아니라 독자와 이어지는 곳입니다. 채널을 구독한 독자는 새 글을 알림으로 받고, 이는 발견 기능을 거치지 않은 직접 유입이 됩니다. 앞서 본 것처럼 발견 기능을 거치면 수수료가 17% 더 붙기 때문에, 구독자는 수수료 구조에서도 유리합니다. 그래서 채널 소개에 연재 주기를 적고, 시리즈로 묶고, 채널을 직접 공유하는 일이 곧 수익 관리입니다.</p>
+<p>댓글도 같은 맥락입니다. 댓글이 붙은 글은 다음 독자가 읽을 확률이 높고, 작가는 다음 화에서 독자가 걸린 지점을 확인할 수 있습니다. 1화 무료 구간에 댓글이 많이 붙으면 그 작품이 어떤 취향에 맞는지가 데이터로 남습니다. 네 편을 동시에 운영하는 이유도 여기 있습니다. 어느 작품이 반응을 얻는지 비교하려면 최소 두 편 이상이 필요합니다.</p>
+<h2 id="s11"><span class="hn">11</span>웹과 포스타입을 함께 쓰는 방법</h2>
+<p>같은 작품이 다른 채널에도 올라가 있습니다. honeytem911.github.io/posts/ 의 웹소설·시리즈 게시판에는 네 편이 1화부터 2화까지 회차별 페이지로 정리되어 있고, 각 페이지에 복사 버튼이 있습니다. 검색 유입은 웹 게시판이 맡고, 결제와 구독은 포스타입이 맡는 구조입니다.</p>
+<p>웹 게시판은 무료로 전체를 읽을 수 있는 공간이고, 포스타입은 2화부터 유료인 공간입니다. 독자 입장에서는 무료로 먼저 읽고 싶은지, 소장하고 싶은지에 따라 고르면 됩니다. 운영하는 입장에서는 두 곳의 목적이 다르기 때문에 같은 글을 두 번 쓰는 것이 아니라, 한 번 쓴 글을 두 곳의 형식에 맞게 배치하는 작업이 됩니다.</p>
+<h2 id="s12"><span class="hn">12</span>다음에 할 일</h2>
+<ul><li>3화 집필. 네 편 모두 2화 끝에 다음 화로 넘어가는 지점을 남겨 두었습니다. 시리즈에 3화를 더하는 것이 다음 순서입니다.</li><li>채널 대표 이미지 설정. 지금은 기본 이미지를 쓰고 있어, 작품 톤에 맞는 표지를 올리면 채널 인상이 달라집니다.</li><li>크리에이터 인증 마무리. 인증이 끝나면 출금이 열리고, 매월 1일 자동 출금 사이클이 시작됩니다.</li></ul>
+<h2 id="s13"><span class="hn">13</span>마무리</h2>
+<p>웹소설 채널을 만드는 일은 글을 쓰는 일과 다른 종류의 일입니다. 제목에서 스포일러를 빼고, 무료 구간과 유료 구간을 나누고, 시리즈로 길을 만들고, 수수료 구조를 이해하는 일입니다. 이번 오픈에서 가장 많은 시간을 쓴 곳도 본문이 아니라 그 주변의 결정들이었습니다.</p>
+<p>네 편의 1화는 지금 무료로 열려 있습니다. 취향에 맞는 한 편을 골라 1화를 읽어 보시고, 2화에서 이야기가 어디로 가는지 확인해 보세요.</p>
+<h2 id="s14" class="src-h"><span class="hn">14</span>출처</h2>
+<ul><li>미르토리 채널 (포스타입) <a href="https://www.postype.com/@mireustory" target="_blank" rel="noopener">https://www.postype.com/@mireustory</a></li><li>웹소설·시리즈 게시판 (GitHub Pages) <a href="https://honeytem911.github.io/posts/#novel" target="_blank" rel="noopener">https://honeytem911.github.io/posts/#novel</a></li><li>포스타입 도움센터, 「한눈에 보는 수익 출금」 <a href="https://help.postype.com/hc/ko/articles/360000133493" target="_blank" rel="noopener">https://help.postype.com/hc/ko/articles/360000133493</a></li><li>포스타입 도움센터, 「출금 수수료 정책」 <a href="https://help.postype.com/hc/ko/articles/360000145574" target="_blank" rel="noopener">https://help.postype.com/hc/ko/articles/360000145574</a></li><li>포스타입 도움센터, 「수익 입금 날짜」 <a href="https://help.postype.com/hc/ko/articles/360000133633" target="_blank" rel="noopener">https://help.postype.com/hc/ko/articles/360000133633</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>이슈 · 작업물 두 게시판</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-16-busan-ece-2027-plan.html"><span class="lab">← 이전 글</span><span class="tt">2027 부산유아교육계획, 8개 영역으로 읽는 내년 3월 — 12월에 지금 확인할 신청·모집 소식</span></a><a href="2026-12-15-morning-briefing.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">12월 15일 아침 브리핑 — 코스피 5,000선 턱걸이, AI 투자와 유보통합이 흔들리는 자리</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 세 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: 미르토리 — 포스타입 도파민 웹소설 채널 오픈 노트 (4편 8화, 1화 무료·2화 300P)
+카테고리: 📂 작업물 게시판
+발행일: 2026-12-16
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-16-mireustory-channel.html
+
+## 어떤 채널인가
+
+포스타입에 '미르토리'라는 웹소설 채널이 문을 열었습니다. 채널 주소는 postype.com/@mireustory, 필명은 Mireu입니다. 채널 소개는 한 문장으로 정리했습니다. "한 번 보면 못 멈추는 도파민 웹소설. 주기적 연재중. 1화 무료, 2화부터 유료 연재."
+
+구조는 단순합니다. 작품 네 편을 각각 2화까지 올렸고, 1화는 전체 공개(무료), 2화는 300포인트에 판매합니다. 네 편 모두 시리즈로 묶어 두어서, 1화를 다 읽은 독자가 바로 2화로 넘어갈 수 있습니다. 소장본 열람 기간은 영구 열람입니다.
+
+| 작품 | 장르 | 1화 | 2화 |
+| --- | --- | --- | --- |
+| 그녀의 두 번째 밤 | 현대 로맨스 · 복수 | 무료 공개 | 300P |
+| 붉은 비단 아래 | 동양풍 · 궁중 · 회귀 | 무료 공개 | 300P |
+| 마지막 서명 | 재벌 · 계약 · 후회 | 무료 공개 | 300P |
+| 다이어트 일기 | 다이어트 · 인생역전 | 무료 공개 | 300P |
+
+## 왜 1화는 무료로 열었나
+
+웹소설에서 가장 비싼 것은 결제가 아니라 '읽기 시작하는 결정'입니다. 모르는 작가의 유료 글에 돈을 먼저 내는 독자는 거의 없습니다. 그래서 1화를 무료로 열어 두면 독자는 돈을 쓰지 않고도 문체와 취향을 확인할 수 있고, 작가는 결제 대신 읽는 시간을 먼저 받습니다.
+
+2화의 가격을 300포인트로 정한 것도 같은 맥락입니다. 포스타입 유료 설정은 10포인트 단위로 조정할 수 있고 범위는 100포인트부터 50만 포인트까지입니다. 그중 300포인트는 커피 한 잔 값보다 가벼우면서, 무료로 계속 올리는 것과는 다른 긴장을 만드는 선입니다. 유료 분량은 작품별로 1,900~2,200자 안팎으로 맞췄습니다. 한 화를 끝까지 읽는 데 5분 남짓 걸리는 분량이고, 다음 화를 기다리게 만드는 지점에서 끊었습니다.
+
+## 2화를 쓰는 방식 — 끝에서 끊는 기술
+
+1화와 2화의 역할은 다릅니다. 1화는 독자를 붙잡는 화, 2화는 결제를 정당화하는 화입니다. 그래서 1화는 인물과 상황을 빨리 세우고, 2화는 1화에서 남긴 질문 하나를 풀면서 다음 질문을 새로 엽니다. 2화가 1화의 복습이 되면 독자는 결제한 것을 후회합니다. 반대로 2화에서 새로운 사실이 하나 나오고, 그 사실이 다음 화의 이유가 되면 300포인트는 값싼 지불이 됩니다.
+
+분량 배분도 이 원칙을 따랐습니다. 한 화를 1,900~2,200자로 잡은 이유는 두 가지입니다. 첫째, 유료 분량이 너무 짧으면 결제의 체감 가치가 떨어집니다. 둘째, 너무 길면 모바일에서 읽다가 중간에 이탈합니다. 5분 안에 끝나고, 끝나는 지점에서 다음 화가 궁금해지는 길이가 이 구간의 목표입니다. 네 편 모두 마지막 문단에서 다음 화로 넘어가는 훅을 남겼고, 그 훅은 다음 화의 첫 문단에서 바로 회수됩니다.
+
+## 제목을 고치는 데 쓴 시간
+
+오픈 직후 가장 오래 붙잡은 작업은 본문이 아니라 제목이었습니다. 처음에는 작품 제목에 줄거리가 그대로 들어 있었습니다. 이를테면 '버린 건 너인데, 왜 내 발밑에서 울어?' 같은 식입니다. 검색에서는 눈에 띄지만, 독자가 첫 문장을 읽기도 전에 결말의 방향을 알게 됩니다. 회차 제목도 '계약 만료', '삼백억의 주인'처럼 소제목이 붙어 있어, 2화를 열기 전에 2화의 반전이 노출되는 구조였습니다.
+
+그래서 제목을 전부 걷어 냈습니다. 작품명은 짧고 감각적인 말로 바꾸고, 회차 제목은 '작품명 — 1화', '작품명 — 2화' 형식으로 통일했습니다. 부제목 칸도 비웠습니다. 이 칸에 한 줄 소개가 들어가면 그 한 줄이 곧 스포일러가 되기 때문입니다.
+
+바꾸고 나서 채널이 훨씬 차분해졌습니다. 제목에서 정보를 빼면 독자가 얻는 것이 줄 것 같지만 실제로는 반대입니다. 남는 것은 '무엇에 대한 이야기인가'가 아니라 '읽고 싶은가'라는 감각입니다. 제목은 줄거리의 요약이 아니라 문을 여는 손잡이에 가깝습니다.
+
+## 시리즈로 묶는 이유
+
+포스타입에는 시리즈 기능이 있습니다. 글을 낱개로 두면 독자는 1화를 읽고 나서 2화를 찾아 헤매야 합니다. 시리즈로 묶으면 1화 아래에 2화가 붙고, 채널에는 '네 작품, 각 2화'라는 구조가 한눈에 보입니다.
+
+시리즈 설명도 짧게 줄였습니다. "도파민 웹소설 · 주기적 연재중 / 1화 무료 · 2화부터 유료." 독자가 결제 전에 알아야 하는 것은 가격과 연재 여부 두 가지뿐입니다. 줄거리 설명을 길게 쓰면 그 설명이 다시 스포일러가 됩니다.
+
+## 첫 문장에 걸리는 시간
+
+무료 공개인 1화에서 승부가 나는 지점은 첫 세 문장입니다. 모바일에서는 첫 화면에 들어오는 분량이 다섯 줄 남짓이라, 그 안에 '누가, 어떤 상황에, 무엇을 잃었는가'가 보여야 합니다. 네 편 모두 도입부를 그 기준으로 다시 읽었습니다. 설명을 줄이고 장면을 먼저 놓으면 독자는 인물의 처지를 바로 이해하고, 이해한 만큼 다음 문장을 읽습니다.
+
+장르마다 걸리는 지점도 다릅니다. 현대 복수물은 배신의 순간을, 동양풍 회귀물은 죽음 직전의 장면을, 재벌 후회물은 서명하는 손을, 다이어트 실화체는 숫자를 먼저 놓았습니다. 네 편을 나란히 두고 보면 같은 원칙이 장르에 따라 다르게 구현된 셈입니다.
+
+## 수익 구조를 숫자로 보면
+
+포스타입에서 수익을 현금으로 받으려면 크리에이터 인증이 필요합니다. 인증은 한 번만 하면 되고, 본인 명의 국내 입금 계좌와 휴대전화 인증을 함께 등록합니다. 유료 발행 자체는 인증 없이도 가능하지만, 출금은 인증 이후에 열립니다.
+
+정산 일정은 이렇습니다. 매월 1일 0시 기준으로 보유 수익이 1만 원 이상이고 자동 출금 설정이 켜져 있으면, 전월까지의 수익 전액에 대해 자동으로 출금이 신청됩니다. 신청된 금액은 같은 달 10일(휴일이면 이전 영업일)에 등록한 계좌로 입금됩니다. 수익의 일부만 출금하는 것은 되지 않습니다.
+
+수수료는 2026년 12월 현재 포스타입 도움센터 기준으로 다음과 같습니다. 크리에이터 채널의 포스트 판매·후원은 기본 수수료 13%, 오픈 채널은 30%입니다. 여기에 메인 피드·검색 결과·추천 포스트 같은 '발견' 기능을 거쳐 판매되면 해당 포스트 수익의 17%가 발견 수수료로 더 붙습니다. 수수료에는 별도로 수수료의 10%가 부가가치세로 부과됩니다. 참고로 부스트를 통한 판매에는 발견 수수료 대신 부스트 수수료가 붙는데, 2026년 12월 31일까지 발생한 판매에는 부과하지 않습니다.
+
+300포인트짜리 글 한 편이 채널에서 직접 팔린 경우를 계산해 보면 이렇습니다. 300포인트에서 기본 수수료 13%(39포인트)를 빼면 261포인트가 남고, 수수료의 10%인 3.9포인트가 부가세로 붙어 약 257포인트가 정산 대상이 됩니다. 같은 글이 발견 기능을 통해 팔리면 수수료가 30%로 올라 약 189포인트가 됩니다. 즉 독자가 검색이나 추천으로 들어와 결제했는지, 채널을 직접 찾아왔는지에 따라 남는 금액이 달라집니다. 그래서 채널 구독과 직접 공유가 중요합니다.
+
+이 숫자는 정산을 약속하는 값이 아니라 공개된 요율로 계산한 예시입니다. 실제 정산 금액은 판매 경로와 시점에 따라 달라집니다.
+
+## 읽는 사람을 위한 팁
+
+- 처음이라면 1화부터. 네 편 모두 1화가 무료라, 취향에 맞는 작품을 먼저 찾고 2화를 결제하는 편이 안전합니다.
+- 2화는 300포인트입니다. 1화를 재미있게 읽었다면 이어 읽는 것을 권합니다. 유료 분량은 1,900~2,200자 안팎으로 짧지 않습니다.
+- 소장본은 영구 열람입니다. 결제한 글은 나중에 다시 찾아 읽을 수 있습니다.
+- 네 편의 장르가 다릅니다. 현대 복수, 동양풍 회귀, 재벌 후회, 다이어트 실화체 중 지금 기분에 맞는 것을 고르면 됩니다.
+
+## 쓰는 사람을 위한 팁
+
+- 1화는 반드시 무료로 열어 두세요. 결제 전에 문체를 보여 주는 것이 전환율에 가장 크게 작용합니다.
+- 2화 가격은 300포인트 선에서 시작해 보세요. 10포인트 단위로 조정되니 반응을 보고 올리고 내리면 됩니다.
+- 제목에서 줄거리를 빼세요. 스포일러는 클릭을 한 번 얻고 이탈을 여러 번 부릅니다. 부제목 칸도 비워 두는 편이 깔끔합니다.
+- 시리즈로 묶으세요. 낱개로 둔 글은 1화와 2화가 따로 놀지만, 시리즈는 독자의 이동 경로를 만들어 줍니다.
+- 연재 주기를 소개에 적으세요. '주기적 연재중'이라는 한 줄이 독자가 기다릴지 떠날지를 가릅니다.
+- 표지 이미지를 넣으세요. 기본 이미지보다 작품의 분위기가 드러나는 표지가 클릭률을 올립니다.
+
+## 독자와 이어지는 창구
+
+포스타입은 글만 올리는 곳이 아니라 독자와 이어지는 곳입니다. 채널을 구독한 독자는 새 글을 알림으로 받고, 이는 발견 기능을 거치지 않은 직접 유입이 됩니다. 앞서 본 것처럼 발견 기능을 거치면 수수료가 17% 더 붙기 때문에, 구독자는 수수료 구조에서도 유리합니다. 그래서 채널 소개에 연재 주기를 적고, 시리즈로 묶고, 채널을 직접 공유하는 일이 곧 수익 관리입니다.
+
+댓글도 같은 맥락입니다. 댓글이 붙은 글은 다음 독자가 읽을 확률이 높고, 작가는 다음 화에서 독자가 걸린 지점을 확인할 수 있습니다. 1화 무료 구간에 댓글이 많이 붙으면 그 작품이 어떤 취향에 맞는지가 데이터로 남습니다. 네 편을 동시에 운영하는 이유도 여기 있습니다. 어느 작품이 반응을 얻는지 비교하려면 최소 두 편 이상이 필요합니다.
+
+## 웹과 포스타입을 함께 쓰는 방법
+
+같은 작품이 다른 채널에도 올라가 있습니다. honeytem911.github.io/posts/ 의 웹소설·시리즈 게시판에는 네 편이 1화부터 2화까지 회차별 페이지로 정리되어 있고, 각 페이지에 복사 버튼이 있습니다. 검색 유입은 웹 게시판이 맡고, 결제와 구독은 포스타입이 맡는 구조입니다.
+
+웹 게시판은 무료로 전체를 읽을 수 있는 공간이고, 포스타입은 2화부터 유료인 공간입니다. 독자 입장에서는 무료로 먼저 읽고 싶은지, 소장하고 싶은지에 따라 고르면 됩니다. 운영하는 입장에서는 두 곳의 목적이 다르기 때문에 같은 글을 두 번 쓰는 것이 아니라, 한 번 쓴 글을 두 곳의 형식에 맞게 배치하는 작업이 됩니다.
+
+## 다음에 할 일
+
+- 3화 집필. 네 편 모두 2화 끝에 다음 화로 넘어가는 지점을 남겨 두었습니다. 시리즈에 3화를 더하는 것이 다음 순서입니다.
+- 채널 대표 이미지 설정. 지금은 기본 이미지를 쓰고 있어, 작품 톤에 맞는 표지를 올리면 채널 인상이 달라집니다.
+- 크리에이터 인증 마무리. 인증이 끝나면 출금이 열리고, 매월 1일 자동 출금 사이클이 시작됩니다.
+
+## 마무리
+
+웹소설 채널을 만드는 일은 글을 쓰는 일과 다른 종류의 일입니다. 제목에서 스포일러를 빼고, 무료 구간과 유료 구간을 나누고, 시리즈로 길을 만들고, 수수료 구조를 이해하는 일입니다. 이번 오픈에서 가장 많은 시간을 쓴 곳도 본문이 아니라 그 주변의 결정들이었습니다.
+
+네 편의 1화는 지금 무료로 열려 있습니다. 취향에 맞는 한 편을 골라 1화를 읽어 보시고, 2화에서 이야기가 어디로 가는지 확인해 보세요.
+
+## 출처
+
+- 미르토리 채널 (포스타입) https://www.postype.com/@mireustory
+- 웹소설·시리즈 게시판 (GitHub Pages) https://honeytem911.github.io/posts/#novel
+- 포스타입 도움센터, 「한눈에 보는 수익 출금」 https://help.postype.com/hc/ko/articles/360000133493
+- 포스타입 도움센터, 「출금 수수료 정책」 https://help.postype.com/hc/ko/articles/360000145574
+- 포스타입 도움센터, 「수익 입금 날짜」 https://help.postype.com/hc/ko/articles/360000133633
+
+해시태그: #포스타입 #미르토리 #웹소설 #도파민웹소설 #로맨스 #회귀물 #연재소설 #창작수익 #크리에이터 #작업노트
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>

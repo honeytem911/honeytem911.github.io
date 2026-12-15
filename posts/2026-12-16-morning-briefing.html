@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다 · HONEYTEM 게시판</title>
+<meta name="description" content="오늘의 이슈 · 12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다">
+<meta property="og:title" content="12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.issue{background:rgba(168,56,42,.10);color:var(--issue)}
+.badge.works{background:rgba(30,95,102,.12);color:var(--works)}
+@media (prefers-color-scheme: dark){
+  .badge.issue{background:rgba(224,119,100,.16)}
+  .badge.works{background:rgba(124,192,188,.16)}
+}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge issue">📰 이슈 게시판</span></p>
+  <h1 class="title">12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다</h1>
+  <div class="meta mono">
+    <span>2026.12.16</span><span class="dot">·</span><span>약 9분</span><span class="dot">·</span><span>4,622자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">먼저, 오늘 아침 세 줄</a></li><li><a href="#s2">숫자로 본 어제의 시장</a></li><li><a href="#s3">오라클이 남긴 두 개의 숫자</a></li><li><a href="#s4">금리라는 변수 — "내년 봄까지 몇 차례 더"</a></li><li><a href="#s5">디렉시온 CEO가 본 다음 주도주</a></li><li><a href="#s6">교육 — 이음교육, 교실 단위에서 이어지다</a></li><li><a href="#s7">부산 — 12월 31일까지 늘어난 신청 창구</a></li><li><a href="#s8">그래서 오늘, 우리 집에서 할 일</a></li><li><a href="#s9">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>먼저, 오늘 아침 세 줄</h2>
+<ul><li>오라클이 시장 예상치를 웃도는 분기 실적(매출 221억 달러, 전년 대비 38% 증가)을 냈지만, 코스피는 2.36% 내린 5,010.04로 마감했습니다. 장중에는 4,899.99까지 밀려 12거래일 만에 5,000선 아래를 찍었습니다.</li><li>외국인은 유가증권시장에서 2조8,034억 원을 순매도하며 8거래일 연속 매도 우위를 이어 갔습니다. 이 기간 누적 순매도는 약 10조5,528억 원입니다.</li><li>교육에서는 교육부와 16개 시도교육청이 만든 '어린이집–초등 이음교육' 연수지원자료가 최종보고회를 통해 공개됐고, 부산에서는 소상공인 에너지바우처 신청이 12월 31일까지 연장됐습니다.</li></ul>
+<p>오늘 아침 8시에 정리한 다섯 가지 소식 가운데 네 가지를, 하루가 지난 지금의 숫자와 사실로 다시 확인했습니다. 결론부터 말하면 이렇습니다. 기업의 실적은 좋았는데 주가는 내렸습니다. 이 간극을 설명하는 말은 '실적'이 아니라 '현금흐름'과 '금리'입니다.</p>
+<h2 id="s2"><span class="hn">02</span>숫자로 본 어제의 시장</h2>
+<p>15일 코스피는 전일보다 121.20포인트(2.36%) 내린 5,010.04에 장을 마쳤습니다. 5,105.12로 출발해 오전부터 약세를 보였고, 오후에는 낙폭이 4.51%까지 커지며 4,899.99를 찍었습니다. 지난달 27일 이후 12거래일 만에 장중 5,000선을 밑돈 것입니다. 이후 저점 대비 110포인트 넘게 반등하며 종가 기준으로는 5,000선을 지켜 냈습니다.</p>
+<div class="tw"><table><thead><tr><th>구분</th><th>12월 15일</th><th>전일 대비</th></tr></thead><tbody><tr><td>코스피</td><td>5,010.04</td><td>-2.36%</td></tr><tr><td>코스닥</td><td>740.52</td><td>+0.86%</td></tr><tr><td>삼성전자</td><td>171,700원</td><td>-2.17%</td></tr><tr><td>SK하이닉스</td><td>1,155,000원</td><td>-3.02%</td></tr><tr><td>원/달러</td><td>1,344.70원</td><td>약 22원 상승</td></tr></tbody></table></div>
+<p>수급의 성격이 더 분명합니다. 외국인은 2조8,034억 원을 팔았고, 개인은 1조6,930억 원, 기관은 2,995억 원을 샀습니다. 자사주 매입이 잡히는 기타법인도 8,103억 원 매수 우위였습니다. 개인과 기관이 합쳐 2조 원 가까이 사들였는데도 지수가 밀린 이유는, 매도 규모가 그보다 컸기 때문입니다.</p>
+<p>여기에 환율이 겹쳤습니다. 원·달러 환율은 22원 넘게 올라 1,340원대에 다시 들어섰습니다. 환율이 오르면 외국인 입장에서는 원화 자산을 들고 있을 이유가 줄어듭니다. 주식 매도와 환율 상승이 같은 방향으로 움직인 날이었습니다.</p>
+<h2 id="s3"><span class="hn">03</span>오라클이 남긴 두 개의 숫자</h2>
+<p>시장의 시선이 오라클에 쏠린 이유는 간단합니다. 최근 AI 관련 기업들의 자금 조달 문제가 잇따라 불거졌기 때문입니다. 엔비디아가 투자한 엔스케일이 자금난으로 데이터센터 건설을 중단했다는 소식이 대표적입니다. 그래서 'AI 수요가 실제로 돈이 되는가'를 확인할 창구로 오라클 실적이 주목받았습니다.</p>
+<p>결과는 절반의 성공이었습니다. 오라클의 2027회계연도 2분기(9~11월) 매출은 221억 달러로 시장 예상치(213억 달러)를 웃돌았습니다. 클라우드 인프라 매출은 146% 급증했고, 구글·메타 등과 420억 달러 규모의 신규 계약도 체결했습니다. 클레이 매거크 공동 CEO는 "GPU 가동률이 98%를 유지하고 있다"며 내년 1월부터 텍사스 데이터센터에서 엔비디아 차세대 플랫폼 '베라 루빈' 기반 서비스를 시작한다고 밝혔습니다. 수요가 꺾였다는 해석을 막아 주는 대목입니다.</p>
+<p>문제는 반대편 숫자입니다. 분기 설비투자액은 308억 달러로 매출의 140%에 달했고, 잉여현금흐름은 244억 달러 적자를 냈습니다. 이는 직전 회계연도 전체 적자(236억 달러)를 한 분기 만에 넘어선 규모입니다. 분기 이자비용도 15억3,100만 달러로 전년보다 45% 늘어, 영업이익(74억3,000만 달러)의 5분의 1을 이자로 쓰고 있습니다.</p>
+<p>정리하면 이렇습니다. AI 수요는 여전히 뜨거운데, 그 수요를 받아 내는 데 드는 돈이 벌어들이는 돈보다 빠르게 늘고 있습니다. 매출은 이겼고 현금흐름은 졌습니다. 시장은 두 번째 숫자를 먼저 읽었습니다.</p>
+<h2 id="s4"><span class="hn">04</span>금리라는 변수 — "내년 봄까지 몇 차례 더"</h2>
+<p>두 번째 겹침은 금리입니다. 알베르토 무살렘 미국 세인트루이스 연방준비은행 총재는 인터뷰에서 물가상승률을 목표치 2%로 되돌리려면 내년 봄까지 몇 차례 추가 금리 인상이 필요하다는 견해를 밝혔습니다. 유가가 꺾인 상황에서도 긴축 발언이 나오자, 시장은 '물가와 긴축이 언제 끝나는가'라는 질문을 다시 붙잡았습니다.</p>
+<p>금리가 더 오르면 지금의 주가를 떠받치는 할인율 가정이 흔들립니다. 특히 미래의 큰 이익을 전제로 높은 몸값을 받는 성장주일수록 타격이 큽니다. AI 인프라 기업들이 차입으로 데이터센터를 짓는 구조도 같은 지점에서 취약해집니다.</p>
+<p>이번 주 남은 일정은 두 개입니다. 15일 밤(한국시간 22시 30분) 발표된 미국 11월 생산자물가지수와, 18일 마이크론 실적입니다. 증권가는 마이크론의 실적과 가이던스가 메모리 고점 논란을 잠재우면 연말 반등의 계기가 될 수 있다고 봅니다. 반대로 예상보다 물가가 높게 나오면 긴축 우려가 한 번 더 강화됩니다.</p>
+<p>한 가지 더 짚어 둘 것이 있습니다. SK하이닉스의 자사주 매입이 사실상 끝나가고 있습니다. 10월 29일부터 이날까지 사들인 규모는 약 19조1,254억 원으로, 예고한 20조 원의 대부분입니다. 12월 들어 기타법인 순매수 9조2,000억 원 가운데 약 95%가 SK하이닉스였다는 분석도 있습니다. 그동안 외국인 매도를 받아 주던 주체가 사라지는 셈이라, 이후 누가 물량을 받아 줄지가 관건입니다.</p>
+<h2 id="s5"><span class="hn">05</span>디렉시온 CEO가 본 다음 주도주</h2>
+<p>같은 날 한국경제신문과 인터뷰한 더글러스 요네스 디렉시온 CEO의 진단은 반대편에 서 있습니다. 그는 최근 반도체 조정을 "장기 투자자에게 좋은 진입 기회"라고 평가했습니다. 하락의 원인이 실적이 아니라 실적에 대한 '인식'이기 때문이라는 논리입니다.</p>
+<p>다만 그도 변동성은 인정합니다. 내년 최대 위험 요인으로 변동성을 꼽으면서, 미국 증시의 23시간 거래가 변동성을 키울 수 있고, AI 기업이 인프라 자금의 상당 부분을 차입에 의존하는 구조가 시장 급락 시 자금 조달을 어렵게 만들 수 있다고 짚었습니다. 앞의 오라클 숫자와 정확히 같은 지점입니다.</p>
+<p>그가 제시한 차기 주도 업종은 세 가지입니다. 데이터센터를 실제로 지을 역량을 가진 기업, 전력을 안정적으로 공급하는 기업, 그리고 헬스케어·바이오입니다. AI의 가치가 빅테크를 넘어 확산된다면, 그 확산을 물리적으로 떠받치는 쪽이 다음 수혜자가 된다는 이야기입니다. 한국 증시에 대해서는 "지역 분산 관점에서 여전히 가장 주목할 만한 투자처"라고 말했습니다.</p>
+<h2 id="s6"><span class="hn">06</span>교육 — 이음교육, 교실 단위에서 이어지다</h2>
+<p>교육 쪽에서는 11일 대전에서 열린 '2026년 이음교육 연수지원자료 개발 최종보고회'와 '어린이집 5세 이음교육 선도교사 3차 연수'가 의미 있는 자리였습니다. 교육부가 추진하고 인천시교육청이 주관한 이 행사에는 오전 최종보고회에 교육부와 16개 시도교육청 담당자, 연구진 등 39명이, 오후 연수에는 어린이집과 초등학교 선도교사 150명이 참여해 모두 189명이 함께했습니다.</p>
+<p>핵심은 국립공주대학교 산학협력단이 개발한 연수지원자료입니다. 어린이집 5세 유아와 초등학교 1학년 사이의 교육과정을 어떻게 잇느냐를 교사가 실제로 연수할 수 있게 만든 자료입니다. 선도교사들은 지난 6월과 10월 연수에서 기본을 익혔고, 이번 3차 연수에서는 분임별 연구 성과와 현장 적용 방안을 나눴습니다.</p>
+<p>유보통합이 제도 이야기로만 들릴 때 학부모가 체감하기 어려운 이유는, 통합이 실제로는 교실의 하루에서 일어나기 때문입니다. 어린이집에서 하던 놀이가 초등 1학년의 교과와 어떻게 이어지는지, 두 기관의 교사가 같은 아이를 두고 어떤 언어로 대화하는지가 관건입니다. 연수자료와 선도교사는 그 대화의 도구를 만드는 작업입니다. 내년 3월 입학을 앞둔 아이를 둔 가정이라면, 우리 아이가 다니는 기관에서 이음교육을 어떻게 운영하는지 한 번 물어볼 만한 시기입니다.</p>
+<h2 id="s7"><span class="hn">07</span>부산 — 12월 31일까지 늘어난 신청 창구</h2>
+<p>부산에서는 소상공인 에너지바우처 신청 기간이 12월 31일까지로 연장됐습니다. 부산에 사업장을 둔 연매출 3억 원 이하 소상공인에게 1인당 20만 원을 동백전 정책지원금으로 지급하는 사업입니다.</p>
+<p>사용처가 넓은 것이 특징입니다. 전기·수도요금은 물론 차량 연료비, 전기차 충전요금, 택시요금까지 쓸 수 있고, 사용 기한은 2027년 6월 30일까지입니다. 신청은 동백전 앱으로 온라인에서 하거나, 온라인 신청이 어려우면 시청 1층 방문 민원센터에서 도움을 받아 접수할 수 있습니다. 연말이라 이미 마감된 줄 알고 지나친 분이 있다면, 다시 열린 창구라는 점을 확인해 두시면 좋겠습니다.</p>
+<h2 id="s8"><span class="hn">08</span>그래서 오늘, 우리 집에서 할 일</h2>
+<ul><li>이번 주 판단은 18일 마이크론 실적 이후로 미루는 편이 낫습니다. 15일 밤 미국 물가지표, 18일 마이크론, 두 날짜만 달력에 표시해 두세요.</li><li>반도체 비중이 큰 계좌라면 어제의 -2~3%를 추세로 읽기보다, 외국인 순매도가 8거래일째이고 그 누적이 10조 원대라는 사실을 기록해 두는 편이 낫습니다. 매도 주체가 바뀌는지가 다음 신호입니다.</li><li>아이가 내년에 초등학교에 간다면, 다니는 기관에 이음교육 운영 여부와 초등학교와의 교류 일정을 물어보세요. 연수자료가 현장에 퍼지는 시기라 답을 듣기 좋습니다.</li><li>부산에서 사업장을 둔 가족·지인이 있다면 에너지바우처 12월 31일 마감을 알려 주세요. 20만 원은 사용처가 넓어 체감이 큽니다.</li></ul>
+<h2 id="s9"><span class="hn">09</span>마무리</h2>
+<p>어제 시장은 'AI가 계속 돈을 쓸 수 있느냐'는 질문에 흔들렸습니다. 오라클은 수요가 있다고 답했고, 시장은 그 수요를 감당할 현금이 있느냐고 되물었습니다. 교육에서는 어린이집과 초등학교 사이를 잇는 자료가 교사 손에 들어갔고, 부산에서는 소상공인의 연료비를 덜어 주는 창구가 보름 더 열렸습니다.</p>
+<p>분야는 달라도 확인할 것은 비슷합니다. 화려한 계획은 이미 나와 있고, 남은 것은 그 계획을 지탱할 재원과 사람입니다. 숫자는 매일 바뀌지만 우리가 챙길 항목은 그리 많지 않습니다. 내일 아침에도 그 숫자들이 어떻게 움직였는지 정리해 오겠습니다.</p>
+<h2 id="s10" class="src-h"><span class="hn">10</span>출처</h2>
+<ul><li>연합뉴스, 「코스피, 2.4% 내린 5,010 마감…간신히 '5천피' 사수(종합)」 (2026-12-15) <a href="https://www.yna.co.kr/view/AKR20261215140351008" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261215140351008</a></li><li>머니투데이, 「외국인 2.8조 던지고 코스피 장중 4900대 깨져…美 PPI 부담」 (2026-12-15) <a href="https://www.mt.co.kr/stock/2026/12/15/2026121516080696803" target="_blank" rel="noopener">https://www.mt.co.kr/stock/2026/12/15/2026121516080696803</a></li><li>전자신문, 「오라클 실적 호조에도, 코스피 5000선으로 하락」 (2026-12-15) <a href="https://www.etnews.com/20261215000355" target="_blank" rel="noopener">https://www.etnews.com/20261215000355</a></li><li>시사저널e, 「미 오라클 호실적에도…국내 증시 급락」 (2026-12-15) <a href="https://www.sidae.com/article/2026121509051649351" target="_blank" rel="noopener">https://www.sidae.com/article/2026121509051649351</a></li><li>한국경제, 「"반도체주 조정, 좋은 진입 기회…변동성은 계속"」 (2026-12-15) <a href="https://www.hankyung.com/article/2026121518891" target="_blank" rel="noopener">https://www.hankyung.com/article/2026121518891</a></li><li>파이낸셜뉴스, 「오라클 호실적에도 코스피 4900선 붕괴…18일 마이크론 주목」 (2026-12-15) <a href="https://www.fnnews.com/news/202612151401289503" target="_blank" rel="noopener">https://www.fnnews.com/news/202612151401289503</a></li><li>시민일보, 「인천시교육청, 어린이집과 초등학교를 잇는 이음교육 연구 성과 공유」 (2026-12-15) <a href="https://www.siminilbo.co.kr/news/newsview.php?ncode=1160279339453802" target="_blank" rel="noopener">https://www.siminilbo.co.kr/news/newsview.php?ncode=1160279339453802</a></li><li>부산광역시, 「부산시, 소상공인 에너지바우처 신청 기간 12월 31일까지 연장」 (2026-12-14) <a href="https://www.busan.go.kr/nbtnewsBU/1767546" target="_blank" rel="noopener">https://www.busan.go.kr/nbtnewsBU/1767546</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>이슈 · 작업물 두 게시판</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><span></span><a href="2026-12-16-busan-ece-2027-plan.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">2027 부산유아교육계획, 8개 영역으로 읽는 내년 3월 — 12월에 지금 확인할 신청·모집 소식</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 세 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: 12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다
+카테고리: 📰 이슈 게시판
+발행일: 2026-12-16
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-16-morning-briefing.html
+
+## 먼저, 오늘 아침 세 줄
+
+- 오라클이 시장 예상치를 웃도는 분기 실적(매출 221억 달러, 전년 대비 38% 증가)을 냈지만, 코스피는 2.36% 내린 5,010.04로 마감했습니다. 장중에는 4,899.99까지 밀려 12거래일 만에 5,000선 아래를 찍었습니다.
+- 외국인은 유가증권시장에서 2조8,034억 원을 순매도하며 8거래일 연속 매도 우위를 이어 갔습니다. 이 기간 누적 순매도는 약 10조5,528억 원입니다.
+- 교육에서는 교육부와 16개 시도교육청이 만든 '어린이집–초등 이음교육' 연수지원자료가 최종보고회를 통해 공개됐고, 부산에서는 소상공인 에너지바우처 신청이 12월 31일까지 연장됐습니다.
+
+오늘 아침 8시에 정리한 다섯 가지 소식 가운데 네 가지를, 하루가 지난 지금의 숫자와 사실로 다시 확인했습니다. 결론부터 말하면 이렇습니다. 기업의 실적은 좋았는데 주가는 내렸습니다. 이 간극을 설명하는 말은 '실적'이 아니라 '현금흐름'과 '금리'입니다.
+
+## 1. 숫자로 본 어제의 시장
+
+15일 코스피는 전일보다 121.20포인트(2.36%) 내린 5,010.04에 장을 마쳤습니다. 5,105.12로 출발해 오전부터 약세를 보였고, 오후에는 낙폭이 4.51%까지 커지며 4,899.99를 찍었습니다. 지난달 27일 이후 12거래일 만에 장중 5,000선을 밑돈 것입니다. 이후 저점 대비 110포인트 넘게 반등하며 종가 기준으로는 5,000선을 지켜 냈습니다.
+
+| 구분 | 12월 15일 | 전일 대비 |
+| --- | --- | --- |
+| 코스피 | 5,010.04 | -2.36% |
+| 코스닥 | 740.52 | +0.86% |
+| 삼성전자 | 171,700원 | -2.17% |
+| SK하이닉스 | 1,155,000원 | -3.02% |
+| 원/달러 | 1,344.70원 | 약 22원 상승 |
+
+수급의 성격이 더 분명합니다. 외국인은 2조8,034억 원을 팔았고, 개인은 1조6,930억 원, 기관은 2,995억 원을 샀습니다. 자사주 매입이 잡히는 기타법인도 8,103억 원 매수 우위였습니다. 개인과 기관이 합쳐 2조 원 가까이 사들였는데도 지수가 밀린 이유는, 매도 규모가 그보다 컸기 때문입니다.
+
+여기에 환율이 겹쳤습니다. 원·달러 환율은 22원 넘게 올라 1,340원대에 다시 들어섰습니다. 환율이 오르면 외국인 입장에서는 원화 자산을 들고 있을 이유가 줄어듭니다. 주식 매도와 환율 상승이 같은 방향으로 움직인 날이었습니다.
+
+## 2. 오라클이 남긴 두 개의 숫자
+
+시장의 시선이 오라클에 쏠린 이유는 간단합니다. 최근 AI 관련 기업들의 자금 조달 문제가 잇따라 불거졌기 때문입니다. 엔비디아가 투자한 엔스케일이 자금난으로 데이터센터 건설을 중단했다는 소식이 대표적입니다. 그래서 'AI 수요가 실제로 돈이 되는가'를 확인할 창구로 오라클 실적이 주목받았습니다.
+
+결과는 절반의 성공이었습니다. 오라클의 2027회계연도 2분기(9~11월) 매출은 221억 달러로 시장 예상치(213억 달러)를 웃돌았습니다. 클라우드 인프라 매출은 146% 급증했고, 구글·메타 등과 420억 달러 규모의 신규 계약도 체결했습니다. 클레이 매거크 공동 CEO는 "GPU 가동률이 98%를 유지하고 있다"며 내년 1월부터 텍사스 데이터센터에서 엔비디아 차세대 플랫폼 '베라 루빈' 기반 서비스를 시작한다고 밝혔습니다. 수요가 꺾였다는 해석을 막아 주는 대목입니다.
+
+문제는 반대편 숫자입니다. 분기 설비투자액은 308억 달러로 매출의 140%에 달했고, 잉여현금흐름은 244억 달러 적자를 냈습니다. 이는 직전 회계연도 전체 적자(236억 달러)를 한 분기 만에 넘어선 규모입니다. 분기 이자비용도 15억3,100만 달러로 전년보다 45% 늘어, 영업이익(74억3,000만 달러)의 5분의 1을 이자로 쓰고 있습니다.
+
+정리하면 이렇습니다. AI 수요는 여전히 뜨거운데, 그 수요를 받아 내는 데 드는 돈이 벌어들이는 돈보다 빠르게 늘고 있습니다. 매출은 이겼고 현금흐름은 졌습니다. 시장은 두 번째 숫자를 먼저 읽었습니다.
+
+## 3. 금리라는 변수 — "내년 봄까지 몇 차례 더"
+
+두 번째 겹침은 금리입니다. 알베르토 무살렘 미국 세인트루이스 연방준비은행 총재는 인터뷰에서 물가상승률을 목표치 2%로 되돌리려면 내년 봄까지 몇 차례 추가 금리 인상이 필요하다는 견해를 밝혔습니다. 유가가 꺾인 상황에서도 긴축 발언이 나오자, 시장은 '물가와 긴축이 언제 끝나는가'라는 질문을 다시 붙잡았습니다.
+
+금리가 더 오르면 지금의 주가를 떠받치는 할인율 가정이 흔들립니다. 특히 미래의 큰 이익을 전제로 높은 몸값을 받는 성장주일수록 타격이 큽니다. AI 인프라 기업들이 차입으로 데이터센터를 짓는 구조도 같은 지점에서 취약해집니다.
+
+이번 주 남은 일정은 두 개입니다. 15일 밤(한국시간 22시 30분) 발표된 미국 11월 생산자물가지수와, 18일 마이크론 실적입니다. 증권가는 마이크론의 실적과 가이던스가 메모리 고점 논란을 잠재우면 연말 반등의 계기가 될 수 있다고 봅니다. 반대로 예상보다 물가가 높게 나오면 긴축 우려가 한 번 더 강화됩니다.
+
+한 가지 더 짚어 둘 것이 있습니다. SK하이닉스의 자사주 매입이 사실상 끝나가고 있습니다. 10월 29일부터 이날까지 사들인 규모는 약 19조1,254억 원으로, 예고한 20조 원의 대부분입니다. 12월 들어 기타법인 순매수 9조2,000억 원 가운데 약 95%가 SK하이닉스였다는 분석도 있습니다. 그동안 외국인 매도를 받아 주던 주체가 사라지는 셈이라, 이후 누가 물량을 받아 줄지가 관건입니다.
+
+## 4. 디렉시온 CEO가 본 다음 주도주
+
+같은 날 한국경제신문과 인터뷰한 더글러스 요네스 디렉시온 CEO의 진단은 반대편에 서 있습니다. 그는 최근 반도체 조정을 "장기 투자자에게 좋은 진입 기회"라고 평가했습니다. 하락의 원인이 실적이 아니라 실적에 대한 '인식'이기 때문이라는 논리입니다.
+
+다만 그도 변동성은 인정합니다. 내년 최대 위험 요인으로 변동성을 꼽으면서, 미국 증시의 23시간 거래가 변동성을 키울 수 있고, AI 기업이 인프라 자금의 상당 부분을 차입에 의존하는 구조가 시장 급락 시 자금 조달을 어렵게 만들 수 있다고 짚었습니다. 앞의 오라클 숫자와 정확히 같은 지점입니다.
+
+그가 제시한 차기 주도 업종은 세 가지입니다. 데이터센터를 실제로 지을 역량을 가진 기업, 전력을 안정적으로 공급하는 기업, 그리고 헬스케어·바이오입니다. AI의 가치가 빅테크를 넘어 확산된다면, 그 확산을 물리적으로 떠받치는 쪽이 다음 수혜자가 된다는 이야기입니다. 한국 증시에 대해서는 "지역 분산 관점에서 여전히 가장 주목할 만한 투자처"라고 말했습니다.
+
+## 5. 교육 — 이음교육, 교실 단위에서 이어지다
+
+교육 쪽에서는 11일 대전에서 열린 '2026년 이음교육 연수지원자료 개발 최종보고회'와 '어린이집 5세 이음교육 선도교사 3차 연수'가 의미 있는 자리였습니다. 교육부가 추진하고 인천시교육청이 주관한 이 행사에는 오전 최종보고회에 교육부와 16개 시도교육청 담당자, 연구진 등 39명이, 오후 연수에는 어린이집과 초등학교 선도교사 150명이 참여해 모두 189명이 함께했습니다.
+
+핵심은 국립공주대학교 산학협력단이 개발한 연수지원자료입니다. 어린이집 5세 유아와 초등학교 1학년 사이의 교육과정을 어떻게 잇느냐를 교사가 실제로 연수할 수 있게 만든 자료입니다. 선도교사들은 지난 6월과 10월 연수에서 기본을 익혔고, 이번 3차 연수에서는 분임별 연구 성과와 현장 적용 방안을 나눴습니다.
+
+유보통합이 제도 이야기로만 들릴 때 학부모가 체감하기 어려운 이유는, 통합이 실제로는 교실의 하루에서 일어나기 때문입니다. 어린이집에서 하던 놀이가 초등 1학년의 교과와 어떻게 이어지는지, 두 기관의 교사가 같은 아이를 두고 어떤 언어로 대화하는지가 관건입니다. 연수자료와 선도교사는 그 대화의 도구를 만드는 작업입니다. 내년 3월 입학을 앞둔 아이를 둔 가정이라면, 우리 아이가 다니는 기관에서 이음교육을 어떻게 운영하는지 한 번 물어볼 만한 시기입니다.
+
+## 6. 부산 — 12월 31일까지 늘어난 신청 창구
+
+부산에서는 소상공인 에너지바우처 신청 기간이 12월 31일까지로 연장됐습니다. 부산에 사업장을 둔 연매출 3억 원 이하 소상공인에게 1인당 20만 원을 동백전 정책지원금으로 지급하는 사업입니다.
+
+사용처가 넓은 것이 특징입니다. 전기·수도요금은 물론 차량 연료비, 전기차 충전요금, 택시요금까지 쓸 수 있고, 사용 기한은 2027년 6월 30일까지입니다. 신청은 동백전 앱으로 온라인에서 하거나, 온라인 신청이 어려우면 시청 1층 방문 민원센터에서 도움을 받아 접수할 수 있습니다. 연말이라 이미 마감된 줄 알고 지나친 분이 있다면, 다시 열린 창구라는 점을 확인해 두시면 좋겠습니다.
+
+## 7. 그래서 오늘, 우리 집에서 할 일
+
+- 이번 주 판단은 18일 마이크론 실적 이후로 미루는 편이 낫습니다. 15일 밤 미국 물가지표, 18일 마이크론, 두 날짜만 달력에 표시해 두세요.
+- 반도체 비중이 큰 계좌라면 어제의 -2~3%를 추세로 읽기보다, 외국인 순매도가 8거래일째이고 그 누적이 10조 원대라는 사실을 기록해 두는 편이 낫습니다. 매도 주체가 바뀌는지가 다음 신호입니다.
+- 아이가 내년에 초등학교에 간다면, 다니는 기관에 이음교육 운영 여부와 초등학교와의 교류 일정을 물어보세요. 연수자료가 현장에 퍼지는 시기라 답을 듣기 좋습니다.
+- 부산에서 사업장을 둔 가족·지인이 있다면 에너지바우처 12월 31일 마감을 알려 주세요. 20만 원은 사용처가 넓어 체감이 큽니다.
+
+## 마무리
+
+어제 시장은 'AI가 계속 돈을 쓸 수 있느냐'는 질문에 흔들렸습니다. 오라클은 수요가 있다고 답했고, 시장은 그 수요를 감당할 현금이 있느냐고 되물었습니다. 교육에서는 어린이집과 초등학교 사이를 잇는 자료가 교사 손에 들어갔고, 부산에서는 소상공인의 연료비를 덜어 주는 창구가 보름 더 열렸습니다.
+
+분야는 달라도 확인할 것은 비슷합니다. 화려한 계획은 이미 나와 있고, 남은 것은 그 계획을 지탱할 재원과 사람입니다. 숫자는 매일 바뀌지만 우리가 챙길 항목은 그리 많지 않습니다. 내일 아침에도 그 숫자들이 어떻게 움직였는지 정리해 오겠습니다.
+
+## 출처
+
+- 연합뉴스, 「코스피, 2.4% 내린 5,010 마감…간신히 '5천피' 사수(종합)」 (2026-12-15) https://www.yna.co.kr/view/AKR20261215140351008
+- 머니투데이, 「외국인 2.8조 던지고 코스피 장중 4900대 깨져…美 PPI 부담」 (2026-12-15) https://www.mt.co.kr/stock/2026/12/15/2026121516080696803
+- 전자신문, 「오라클 실적 호조에도, 코스피 5000선으로 하락」 (2026-12-15) https://www.etnews.com/20261215000355
+- 시사저널e, 「미 오라클 호실적에도…국내 증시 급락」 (2026-12-15) https://www.sidae.com/article/2026121509051649351
+- 한국경제, 「"반도체주 조정, 좋은 진입 기회…변동성은 계속"」 (2026-12-15) https://www.hankyung.com/article/2026121518891
+- 파이낸셜뉴스, 「오라클 호실적에도 코스피 4900선 붕괴…18일 마이크론 주목」 (2026-12-15) https://www.fnnews.com/news/202612151401289503
+- 시민일보, 「인천시교육청, 어린이집과 초등학교를 잇는 이음교육 연구 성과 공유」 (2026-12-15) https://www.siminilbo.co.kr/news/newsview.php?ncode=1160279339453802
+- 부산광역시, 「부산시, 소상공인 에너지바우처 신청 기간 12월 31일까지 연장」 (2026-12-14) https://www.busan.go.kr/nbtnewsBU/1767546
+
+해시태그: #코스피 #오라클 #AI투자 #마이크론 #반도체 #이음교육 #유보통합 #부산소상공인 #에너지바우처 #동백전 #아침브리핑
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
