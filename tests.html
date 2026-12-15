@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>심리·성향 테스트 랩</title>
+  <meta name="description" content="심리·성향 테스트를 한곳에 모은 테스트 허브입니다." />
+  <meta name="theme-color" content="#FFF7EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#181310" media="(prefers-color-scheme: dark)" />
+
+  <style>
+    :root {
+      --paper: #fff7ec;
+      --paper-2: #fff0dc;
+      --card: #ffffff;
+      --ink: #3d2a22;
+      --ink-2: #7c6357;
+      --line: rgba(61, 42, 34, 0.15);
+      --carrot: #ff7a45;
+      --carrot-2: #ef5a2c;
+      --mint: #2fb08a;
+      --lav: #8e7be8;
+      --bubble: #fff1de;
+      --shadow: 0 20px 44px -30px rgba(61, 42, 34, 0.6);
+      --tape: rgba(255, 199, 133, 0.62);
+      --dot: rgba(61, 42, 34, 0.07);
+      --stamp: #dd5b34;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #181310;
+        --paper-2: #241b16;
+        --card: #221a16;
+        --ink: #fbeee2;
+        --ink-2: #b6a296;
+        --line: rgba(255, 255, 255, 0.13);
+        --carrot: #ff9468;
+        --carrot-2: #ff7a45;
+        --mint: #57d8b0;
+        --lav: #a593f5;
+        --bubble: #2b201a;
+        --shadow: 0 22px 46px -26px rgba(0, 0, 0, 0.8);
+        --tape: rgba(255, 190, 120, 0.34);
+        --dot: rgba(255, 255, 255, 0.06);
+        --stamp: #ff9270;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.55;
+      word-break: keep-all;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 10% -4%, rgba(255, 122, 69, 0.18), transparent 42%),
+        radial-gradient(circle at 92% 4%, rgba(47, 176, 138, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 112%, rgba(142, 123, 232, 0.14), transparent 56%);
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.75;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 18px calc(44px + env(safe-area-inset-bottom));
+    }
+
+    /* ---------- masthead ---------- */
+    .masthead { margin: 0 0 18px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+    }
+    .brand .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--carrot);
+      box-shadow: 0 0 0 4px rgba(255, 122, 69, 0.18);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 7.2vw, 2.05rem);
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--carrot-2);
+      background: linear-gradient(transparent 62%, rgba(255, 122, 69, 0.28) 62%);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    .lede {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+
+    /* ---------- layout ---------- */
+    .stage { display: grid; gap: 16px; min-width: 0; }
+    .screens { min-width: 0; }
+
+    @media (min-width: 780px) {
+      .shell { max-width: 880px; padding-top: 40px; }
+      .stage {
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 26px;
+        align-items: start;
+      }
+      .char-stage { position: sticky; top: 28px; }
+    }
+
+    /* ---------- character stage ---------- */
+    .char-stage {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      padding: 4px 0 6px;
+    }
+
+    .bubble {
+      position: relative;
+      max-width: 270px;
+      margin: 0;
+      padding: 9px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      background: var(--bubble);
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      text-align: center;
+      transition: opacity 0.2s ease;
+    }
+    .bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 13px;
+      height: 13px;
+      transform: translateX(-50%) rotate(45deg);
+      background: var(--bubble);
+      border-right: 1.5px solid var(--line);
+      border-bottom: 1.5px solid var(--line);
+      border-radius: 0 0 3px 0;
+    }
+
+    .char-holder { width: 100%; display: grid; justify-items: center; }
+    .char-holder svg {
+      width: min(100%, 258px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 14px 18px rgba(61, 42, 34, 0.16));
+      animation: bob 4.2s ease-in-out infinite;
+    }
+    .char-holder.pop svg { animation: pop 0.4s ease, bob 4.2s ease-in-out infinite 0.4s; }
+
+    @keyframes bob { 50% { transform: translateY(-6px); } }
+    @keyframes pop {
+      0% { transform: scale(0.9) rotate(-3deg); }
+      60% { transform: scale(1.04) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* ---------- cards ---------- */
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 18px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 78px;
+      height: 20px;
+      transform: translateX(-50%) rotate(-2deg);
+      background: var(--tape);
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+    }
+
+    .intro-title {
+      margin: 2px 0 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.3rem, 5.6vw, 1.55rem);
+      line-height: 1.36;
+      text-align: center;
+    }
+
+    .intro-copy {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      text-align: center;
+    }
+
+    .intro-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    /* ---------- buttons ---------- */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--paper-2);
+      color: var(--ink);
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.985); }
+
+    .btn.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--carrot) 0%, var(--carrot-2) 100%);
+      color: #fff8f2;
+      box-shadow: 0 12px 22px -14px rgba(239, 90, 44, 0.9);
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink-2);
+    }
+    .btn.buy {
+      width: auto;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      border-color: transparent;
+      background: linear-gradient(135deg, #ffab3d, #ff7a45);
+      color: #2a1408;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .linkish {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 6px 2px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-decoration-color: var(--line);
+      text-underline-offset: 3px;
+      cursor: pointer;
+      justify-self: center;
+    }
+
+    /* ---------- progress ---------- */
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px 14px;
+    }
+    .p-track {
+      position: relative;
+      flex: 1 1 auto;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+    .p-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--carrot), var(--lav));
+      transition: width 0.35s cubic-bezier(0.3, 1.2, 0.5, 1);
+    }
+    .p-bunny {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 30px;
+      height: 33px;
+      transform: translate(-50%, -58%);
+      transition: left 0.35s cubic-bezier(0.3, 1.2, 0.5, 1);
+      pointer-events: none;
+    }
+    .p-bunny svg { width: 100%; height: 100%; display: block; }
+    .p-count {
+      flex: 0 0 auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .p-count b { color: var(--carrot-2); font-size: 1rem; }
+
+    /* ---------- question ---------- */
+    .q-eyebrow {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--carrot-2);
+    }
+    .q-topic {
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--ink-2);
+      background: var(--paper-2);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+    .q-text {
+      margin: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.15rem, 5vw, 1.34rem);
+      line-height: 1.44;
+    }
+
+    .opts { display: grid; gap: 10px; }
+
+    .opt {
+      appearance: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .opt:hover { background: var(--paper-2); }
+    .opt:active { transform: scale(0.99); }
+    .opt.picked {
+      background: var(--paper-2);
+      border-color: var(--carrot);
+      transform: scale(0.985);
+    }
+    .opt:disabled { cursor: default; opacity: 0.72; }
+
+    .chip-letter {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+    .opt.picked .chip-letter {
+      background: var(--carrot);
+      border-color: var(--carrot);
+      color: #fff8f2;
+    }
+    .opt-text { flex: 1 1 auto; min-width: 0; }
+
+    .back { justify-self: start; margin-top: 10px; }
+
+    /* ---------- result ---------- */
+    .card.result { animation: rise 0.4s ease both; gap: 13px; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stamp {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 4px 9px;
+      border: 2px solid var(--stamp);
+      border-radius: 9px;
+      color: var(--stamp);
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      transform: rotate(-8deg);
+      opacity: 0.9;
+      background: rgba(221, 91, 52, 0.08);
+    }
+
+    .res-eyebrow {
+      margin: 0;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--ink-2);
+    }
+
+    .type-name {
+      margin: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.25rem, 5.6vw, 1.5rem);
+      line-height: 1.35;
+      padding-right: 60px;
+    }
+
+    .quote {
+      position: relative;
+      margin: 0;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border-left: 5px solid var(--carrot);
+      background: var(--paper-2);
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .res-desc { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--mint);
+      background: rgba(47, 176, 138, 0.12);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .rx {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border: 1.5px dashed var(--line);
+      border-radius: 16px;
+    }
+    .rx h3 {
+      margin: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: 0.98rem;
+    }
+    .rx ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+    .rx li::marker { color: var(--carrot); font-weight: 700; }
+
+    /* ---- recommended item ---- */
+    .item {
+      display: grid;
+      gap: 9px;
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(150deg, var(--paper-2), var(--card));
+      border: 1.5px solid var(--line);
+    }
+    .item-label {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink-2);
+    }
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .item-name {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+      flex: 1 1 150px;
+      min-width: 0;
+    }
+    .item-price {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--carrot-2);
+    }
+    .item-note {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--ink-2);
+    }
+    .item-pending {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+
+    .second {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      text-align: center;
+    }
+    .second b { color: var(--lav); }
+
+    .res-actions { display: grid; gap: 9px; margin-top: 4px; }
+
+    .fallback { display: grid; gap: 7px; }
+    .fallback p { margin: 0; font-size: 0.78rem; color: var(--ink-2); }
+    .fallback textarea {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 10px;
+      font: inherit;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+
+    /* ---------- ads / footer ---------- */
+    .ad-slot {
+      margin: 18px 0;
+      padding: 14px;
+      border: 1.5px dashed var(--line);
+      border-radius: 16px;
+      text-align: center;
+      display: grid;
+      place-items: center;
+      min-height: 74px;
+    }
+    .ad-note {
+      margin: 0;
+      font-size: 0.7rem;
+      color: var(--ink-2);
+      opacity: 0.8;
+    }
+
+    .foot {
+      margin-top: 26px;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--ink-2);
+    }
+    .foot p { margin: 0; }
+    .foot .slogan {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .chan {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+    .disclosure {
+      max-width: 420px;
+      font-size: 0.68rem;
+      line-height: 1.5;
+      opacity: 0.85;
+    }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(26px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(10px);
+      z-index: 20;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(38, 26, 20, 0.94);
+      color: #fff6ec;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      max-width: calc(100% - 36px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+    /* ---------- hub list ---------- */
+    .hub-list { display: grid; gap: 10px; margin-top: 16px; }
+
+    .hub-card {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hub-card:hover { background: var(--paper-2); }
+    .hub-card:active { transform: scale(0.988); }
+    .hub-card:focus-visible { outline: 2px solid var(--carrot); outline-offset: 2px; }
+
+    .hub-badge {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      font-size: 1.35rem;
+      line-height: 1;
+      background: var(--paper-2);
+      border: 1.5px solid var(--line);
+    }
+    .hub-body { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+    .hub-title { font-size: 0.95rem; font-weight: 700; line-height: 1.35; }
+    .hub-meta { font-size: 0.75rem; color: var(--ink-2); font-weight: 500; }
+    .hub-go { flex: 0 0 auto; color: var(--ink-2); font-size: 0.95rem; }
+
+    /* ---------- emoji character ---------- */
+    .char-emoji {
+      display: grid;
+      place-items: center;
+      width: min(100%, 200px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      font-size: 4.2rem;
+      line-height: 1;
+      background: radial-gradient(circle at 32% 26%, var(--card), var(--paper-2) 78%);
+      border: 2px dashed var(--line);
+      box-shadow: inset 0 0 0 9px rgba(255, 255, 255, 0.26), var(--shadow);
+      animation: bob 4.2s ease-in-out infinite;
+    }
+    .char-holder.pop .char-emoji {
+      animation: pop 0.4s ease, bob 4.2s ease-in-out infinite 0.4s;
+    }
+
+    .p-emoji {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <p class="brand"><span class="dot"></span>HoneyTem · 테스트 모음</p>
+      <h1>심리·성향<br /><em>테스트 랩</em></h1>
+      <p class="lede">여러 테스트를 한 카테고리 안에서 골라 해 보세요</p>
+    </header>
+
+
+    <div class="stage">
+      <aside class="char-stage" aria-hidden="true">
+        <p class="bubble" id="bubble">…오늘은 어떤 테스트 해 볼까요?</p>
+        <div class="char-holder" id="charHolder"></div>
+      </aside>
+
+      <div class="screens">
+        <!-- ============ 테스트 허브 ============ -->
+        <section class="screen" id="screenHub">
+          <div class="card">
+            <span class="tape"></span>
+            <h2 class="intro-title">오늘 해 볼 테스트를<br />골라 보세요</h2>
+            <p class="intro-copy" id="hubCaption">6가지 테스트, 지금 골라 보세요</p>
+            <div class="hub-list" id="hubList"></div>
+            <a class="btn ghost" href="prompt:심리·성향 테스트 랩에 새 테스트 하나 더 추가해 줘: " style="text-decoration:none;text-align:center;margin-top:12px;">+ 새 테스트 추가 요청하기</a>
+          </div>
+        </section>
+
+        <!-- ============ 인트로 ============ -->
+        <section class="screen" id="screenIntro" hidden>
+          <div class="card">
+            <span class="tape"></span>
+            <h2 class="intro-title" id="introTitle">당신의 멘탈은<br />토끼일까요, 고양이일까요?</h2>
+            <p class="intro-copy" id="introCopy">
+              일상·육아·소비 습관 7가지를 물어볼게요.<br />
+              억울함은 얼마나 쌓이는지, 회복은 얼마나 빠른지 봐 드려요.
+            </p>
+            <button class="btn primary" id="startBtn" type="button">테스트 시작하기 <span aria-hidden="true">→</span></button>
+            <div class="intro-foot" id="introChips">
+              <span class="chip">🐰 토끼형</span>
+              <span class="chip">🐱 고양이형</span>
+              <span class="chip">4가지 결과</span>
+            </div>
+            <button class="linkish" id="lastBtn" type="button" hidden>지난번 결과 다시 보기</button>
+            <button class="linkish" id="hubBackFromIntro" type="button" style="margin-top:8px;">← 다른 테스트 목록 보기</button>
+          </div>
+        </section>
+
+        <!-- ============ 문항 ============ -->
+        <section class="screen" id="screenQuiz" hidden>
+          <div class="progress">
+            <div class="p-track">
+              <div class="p-fill" id="pFill"></div>
+              <div class="p-bunny" id="pBunny"></div>
+            </div>
+            <div class="p-count"><b id="pNow">1</b> / <span id="pTotal">7</span></div>
+          </div>
+          <div class="card">
+            <p class="q-eyebrow">Q<span id="qNum">1</span> <span class="q-topic" id="qTopic">아침</span></p>
+            <h2 class="q-text" id="qText"></h2>
+            <div class="opts" id="opts"></div>
+          </div>
+          <button class="linkish back" id="backBtn" type="button">← 이전 질문</button>
+        </section>
+
+        <!-- ============ 결과 ============ -->
+        <section class="screen" id="screenResult" hidden aria-live="polite">
+          <article class="card result">
+            <span class="tape"></span>
+            <span class="stamp" id="rStamp">멘탈 진단 완료</span>
+            <p class="res-eyebrow">당신의 유형</p>
+            <h2 class="type-name" id="rName"></h2>
+            <blockquote class="quote" id="rQuote"></blockquote>
+            <p class="res-desc" id="rDesc"></p>
+            <div class="tags" id="rTags"></div>
+            <div class="rx">
+              <h3>💊 오늘의 처방</h3>
+              <ol id="rRx"></ol>
+            </div>
+            <div class="item" id="rItem"></div>
+            <p class="second" id="rSecond" hidden></p>
+            <div class="res-actions">
+              <button class="btn primary" id="copyBtn" type="button">결과 텍스트 복사</button>
+              <button class="btn ghost" id="retryBtn" type="button">다시 하기</button>
+            </div>
+            <button class="linkish" id="hubBackFromResult" type="button" style="margin-top:10px;">← 다른 테스트 목록 보기</button>
+            <div class="fallback" id="copyFallback" hidden>
+              <p>자동 복사가 안 되면 아래 글을 길게 눌러 복사해 주세요.</p>
+              <textarea id="copyArea" readonly rows="7"></textarea>
+            </div>
+                        <a class="linkish" id="itemAskBtn" href="prompt:멘탈 테스트에서 나온 내 유형에 맞는 추천템 쿠팡 파트너스 링크 채워 줘" hidden>🛠 이 유형 추천템 링크 채워 달라고 하기</a>
+          </article>
+        </section>
+      </div>
+    </div>
+
+    
+    <footer class="foot">
+      <p class="slogan">오늘 하나쯤은 내 얘기일 거예요 🧩</p>
+      <a class="chan" href="https://www.youtube.com/@HoneyTem911" target="_blank" rel="noopener">▶ 억울한 토끼·고양이 쇼츠 보러가기</a>
+      <p class="disclosure">
+        이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </p>
+      <p>재미로 보는 테스트예요. 의학적 진단이 아닙니다.</p>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================== 캐릭터 SVG (외부 요청 없이 인라인) ===================== -->
+  <template id="tpl-intro">
+    <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(2,18) scale(0.8)">
+        <ellipse cx="90" cy="52" rx="15" ry="38" transform="rotate(-9 90 52)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+        <ellipse cx="90" cy="50" rx="5" ry="20" transform="rotate(-9 90 50)" fill="#FFC7BE"/>
+        <ellipse cx="150" cy="52" rx="15" ry="38" transform="rotate(9 150 52)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+        <ellipse cx="150" cy="50" rx="5" ry="20" transform="rotate(9 150 50)" fill="#FFC7BE"/>
+        <ellipse cx="120" cy="124" rx="60" ry="52" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+        <path d="M92 111 L112 102" stroke="#3C2A22" stroke-width="5" stroke-linecap="round"/>
+        <path d="M148 111 L128 102" stroke="#3C2A22" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="100" cy="124" r="7.5" fill="#3C2A22"/>
+        <circle cx="140" cy="124" r="7.5" fill="#3C2A22"/>
+        <circle cx="102.5" cy="121" r="2.4" fill="#FFFFFF"/>
+        <circle cx="142.5" cy="121" r="2.4" fill="#FFFFFF"/>
+        <path d="M97 133 q-7 12 0 16 q7 -4 0 -16" fill="#9BD9F6" stroke="#5FB6DE" stroke-width="3"/>
+        <ellipse cx="82" cy="143" rx="13" ry="8" fill="#FFD2C8" opacity="0.85"/>
+        <ellipse cx="158" cy="143" rx="13" ry="8" fill="#FFD2C8" opacity="0.85"/>
+        <path d="M113 150 q7 -5 14 0" stroke="#3C2A22" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M74 78 q-8 -8 -2 -18" stroke="#FFB78E" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M166 78 q8 -8 2 -18" stroke="#FFB78E" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g stroke="#EF6B45" stroke-width="4" stroke-linecap="round">
+          <path d="M186 94 l10 -10"/><path d="M186 84 l10 10"/>
+        </g>
+      </g>
+      <g transform="translate(212,18) scale(0.8)">
+        <path d="M72 88 L84 42 L112 66 Z" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M168 88 L156 42 L128 66 Z" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M82 80 L88 56 L103 70 Z" fill="#FFC7BE"/>
+        <path d="M158 80 L152 56 L137 70 Z" fill="#FFC7BE"/>
+        <ellipse cx="120" cy="126" rx="60" ry="50" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+        <path d="M86 116 q12 -9 24 0" stroke="#3C2A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M130 116 q12 -9 24 0" stroke="#3C2A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="123" r="4.6" fill="#3C2A22"/>
+        <circle cx="140" cy="123" r="4.6" fill="#3C2A22"/>
+        <path d="M114 132 h12 l-6 7 z" fill="#FF9E8A" stroke="#3C2A22" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M120 139 v4" stroke="#3C2A22" stroke-width="3" stroke-linecap="round"/>
+        <path d="M120 143 q-6 6 -11 1" stroke="#3C2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M120 143 q6 6 11 1" stroke="#3C2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g stroke="#3C2A22" stroke-width="3.4" stroke-linecap="round">
+          <path d="M58 122 L38 116"/><path d="M58 132 L36 132"/><path d="M58 142 L38 148"/>
+          <path d="M182 122 L202 116"/><path d="M182 132 L204 132"/><path d="M182 142 L202 148"/>
+        </g>
+        <rect x="146" y="146" width="58" height="48" rx="9" fill="#E9EFFA" stroke="#3C2A22" stroke-width="4"/>
+        <rect x="155" y="153" width="40" height="12" rx="3" fill="#BFE3D8"/>
+        <g fill="#8FA3C4">
+          <circle cx="160" cy="174" r="3.4"/><circle cx="175" cy="174" r="3.4"/><circle cx="190" cy="174" r="3.4"/>
+          <circle cx="160" cy="186" r="3.4"/><circle cx="175" cy="186" r="3.4"/><circle cx="190" cy="186" r="3.4"/>
+        </g>
+        <ellipse cx="146" cy="162" rx="16" ry="12" fill="#FFF6EA" stroke="#3C2A22" stroke-width="4"/>
+      </g>
+    </svg>
+  </template>
+
+  <template id="tpl-A">
+    <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="90" cy="52" rx="15" ry="38" transform="rotate(-9 90 52)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+      <ellipse cx="90" cy="50" rx="5" ry="20" transform="rotate(-9 90 50)" fill="#FFC7BE"/>
+      <ellipse cx="150" cy="52" rx="15" ry="38" transform="rotate(9 150 52)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+      <ellipse cx="150" cy="50" rx="5" ry="20" transform="rotate(9 150 50)" fill="#FFC7BE"/>
+      <ellipse cx="120" cy="124" rx="60" ry="52" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+      <path d="M92 111 L112 102" stroke="#3C2A22" stroke-width="5" stroke-linecap="round"/>
+      <path d="M148 111 L128 102" stroke="#3C2A22" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="100" cy="124" r="7.5" fill="#3C2A22"/>
+      <circle cx="140" cy="124" r="7.5" fill="#3C2A22"/>
+      <circle cx="102.5" cy="121" r="2.4" fill="#FFFFFF"/>
+      <circle cx="142.5" cy="121" r="2.4" fill="#FFFFFF"/>
+      <path d="M97 133 q-7 12 0 16 q7 -4 0 -16" fill="#9BD9F6" stroke="#5FB6DE" stroke-width="3"/>
+      <ellipse cx="82" cy="143" rx="13" ry="8" fill="#FFD2C8" opacity="0.85"/>
+      <ellipse cx="158" cy="143" rx="13" ry="8" fill="#FFD2C8" opacity="0.85"/>
+      <path d="M113 150 q7 -5 14 0" stroke="#3C2A22" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M74 78 q-8 -8 -2 -18" stroke="#FFB78E" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M166 78 q8 -8 2 -18" stroke="#FFB78E" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g stroke="#EF6B45" stroke-width="4" stroke-linecap="round">
+        <path d="M186 94 l10 -10"/><path d="M186 84 l10 10"/>
+      </g>
+    </svg>
+  </template>
+
+  <template id="tpl-B">
+    <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M72 88 L84 42 L112 66 Z" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M168 88 L156 42 L128 66 Z" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M82 80 L88 56 L103 70 Z" fill="#FFC7BE"/>
+      <path d="M158 80 L152 56 L137 70 Z" fill="#FFC7BE"/>
+      <ellipse cx="120" cy="126" rx="60" ry="50" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+      <path d="M86 112 q12 -9 24 0" stroke="#3C2A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M130 112 q12 -9 24 0" stroke="#3C2A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="121" r="4.6" fill="#3C2A22"/>
+      <circle cx="140" cy="121" r="4.6" fill="#3C2A22"/>
+      <path d="M114 132 h12 l-6 7 z" fill="#FF9E8A" stroke="#3C2A22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M120 139 v4" stroke="#3C2A22" stroke-width="3" stroke-linecap="round"/>
+      <path d="M120 143 q-6 6 -11 1" stroke="#3C2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M120 143 q6 6 11 1" stroke="#3C2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke="#3C2A22" stroke-width="3.4" stroke-linecap="round">
+        <path d="M58 122 L38 116"/><path d="M58 132 L36 132"/><path d="M58 142 L38 148"/>
+        <path d="M182 122 L202 116"/><path d="M182 132 L204 132"/><path d="M182 142 L202 148"/>
+      </g>
+      <rect x="146" y="146" width="58" height="48" rx="9" fill="#E9EFFA" stroke="#3C2A22" stroke-width="4"/>
+      <rect x="155" y="153" width="40" height="12" rx="3" fill="#BFE3D8"/>
+      <g fill="#8FA3C4">
+        <circle cx="160" cy="174" r="3.4"/><circle cx="175" cy="174" r="3.4"/><circle cx="190" cy="174" r="3.4"/>
+        <circle cx="160" cy="186" r="3.4"/><circle cx="175" cy="186" r="3.4"/><circle cx="190" cy="186" r="3.4"/>
+      </g>
+      <ellipse cx="146" cy="162" rx="16" ry="12" fill="#FFF6EA" stroke="#3C2A22" stroke-width="4"/>
+      <path d="M180 96 q-8 12 0 16 q8 -4 0 -16" fill="#BFD9EA" stroke="#6FA8C8" stroke-width="3"/>
+    </svg>
+  </template>
+
+  <template id="tpl-C">
+    <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="90" cy="52" rx="15" ry="38" transform="rotate(-9 90 52)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+      <ellipse cx="90" cy="50" rx="5" ry="20" transform="rotate(-9 90 50)" fill="#FFC7BE"/>
+      <ellipse cx="150" cy="52" rx="15" ry="38" transform="rotate(9 150 52)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+      <ellipse cx="150" cy="50" rx="5" ry="20" transform="rotate(9 150 50)" fill="#FFC7BE"/>
+      <ellipse cx="118" cy="124" rx="58" ry="50" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+      <path d="M88 118 q10 -10 20 0" stroke="#3C2A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M130 118 q10 -10 20 0" stroke="#3C2A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="82" cy="136" rx="12" ry="7" fill="#FFD2C8" opacity="0.9"/>
+      <ellipse cx="154" cy="136" rx="12" ry="7" fill="#FFD2C8" opacity="0.9"/>
+      <path d="M110 136 h12 l-6 7 z" fill="#FF9E8A" stroke="#3C2A22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M108 148 q8 8 16 0" stroke="#3C2A22" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g>
+        <path d="M148 152 h54 v44 h-54 z" fill="#FFD9A5" stroke="#3C2A22" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M158 152 v-7 a17 17 0 0 1 34 0 v7" fill="none" stroke="#3C2A22" stroke-width="5"/>
+        <path d="M166 152 l-5 -22 l18 14 z" fill="#FF8A4C" stroke="#3C2A22" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M178 128 q-2 -14 10 -18 q2 14 -10 18" fill="#5FC98E" stroke="#3C2A22" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M158 168 h34" stroke="#3C2A22" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+      </g>
+      <ellipse cx="150" cy="150" rx="14" ry="11" transform="rotate(-12 150 150)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="4"/>
+      <g fill="#FFC24B">
+        <path d="M46 62 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/>
+        <path d="M204 78 l2.4 6.5 l6.5 2.4 l-6.5 2.4 l-2.4 6.5 l-2.4 -6.5 l-6.5 -2.4 l6.5 -2.4 z"/>
+      </g>
+      <g fill="#C9B4A6" opacity="0.6">
+        <path d="M34 104 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z"/>
+      </g>
+    </svg>
+  </template>
+
+  <template id="tpl-D">
+    <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="120" cy="128" rx="60" ry="50" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5"/>
+      <path d="M66 78 q54 -30 108 0 q-4 -36 -54 -36 q-50 0 -54 36 z" fill="#CFE7FF" stroke="#3C2A22" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M120 43 v34" stroke="#9DC6EA" stroke-width="4" stroke-linecap="round"/>
+      <path d="M84 66 q36 -14 72 0" stroke="#9DC6EA" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M88 122 q10 -10 20 0" stroke="#3C2A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M130 122 q10 -10 20 0" stroke="#3C2A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M114 134 h12 l-6 7 z" fill="#FF9E8A" stroke="#3C2A22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M110 146 q10 6 20 0" stroke="#3C2A22" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="82" cy="140" rx="11" ry="6.5" fill="#FFD2C8" opacity="0.8"/>
+      <ellipse cx="156" cy="140" rx="11" ry="6.5" fill="#FFD2C8" opacity="0.8"/>
+      <g stroke="#3C2A22" stroke-width="3.4" stroke-linecap="round">
+        <path d="M62 124 L42 118"/><path d="M62 134 L40 134"/><path d="M62 144 L42 150"/>
+      </g>
+      <g>
+        <path d="M146 150 h46 l-6 30 h-34 z" fill="#FFF6EA" stroke="#3C2A22" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M192 156 q16 3 0 16" fill="none" stroke="#3C2A22" stroke-width="5"/>
+        <path d="M160 146 q-6 -10 2 -16" stroke="#B9C7D6" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M174 146 q-6 -10 2 -16" stroke="#B9C7D6" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M154 166 h32" stroke="#E0B7A0" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="150" cy="154" rx="14" ry="10" transform="rotate(-10 150 154)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="4"/>
+      <g stroke="#FFC24B" stroke-width="4" stroke-linecap="round" opacity="0.85">
+        <path d="M56 92 l-8 -8"/><path d="M48 100 l-11 0"/><path d="M186 92 l8 -8"/><path d="M194 100 l11 0"/>
+      </g>
+    </svg>
+  </template>
+
+  <template id="tpl-bunny-marker">
+    <svg viewBox="0 0 40 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="15" cy="12" rx="5" ry="11" transform="rotate(-10 15 12)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="2.6"/>
+      <ellipse cx="25" cy="12" rx="5" ry="11" transform="rotate(10 25 12)" fill="#FFF6EA" stroke="#3C2A22" stroke-width="2.6"/>
+      <circle cx="20" cy="29" r="12" fill="#FFF6EA" stroke="#3C2A22" stroke-width="2.6"/>
+      <circle cx="16" cy="28" r="1.9" fill="#3C2A22"/>
+      <circle cx="24" cy="28" r="1.9" fill="#3C2A22"/>
+      <path d="M17 33 q3 3 6 0" stroke="#3C2A22" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </template>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================================================================
+         테스트 설정
+         - 새 테스트를 추가하려면 QUIZ_CONFIGS 에 한 덩이만 추가하고
+           CONFIG_ORDER 에 id 를 넣으면 허브 카드까지 자동으로 생깁니다.
+         - 문항 가중치(w)의 key 는 그 테스트 types 의 key(A/B/C/D)와 맞춥니다.
+         ================================================================== */
+      var QUIZ_CONFIGS = {
+
+        /* ---------------- 1. 멘탈 테스트 (기존) ---------------- */
+        mental: {
+          id: "mental",
+          badge: "🐰",
+          tint: "rgba(255, 122, 69, 0.16)",
+          hubTitle: "억울한 토끼·고양이 멘탈 테스트",
+          hubMeta: "7문항 · 일상·육아·소비 성향 진단",
+          introTitle: "당신의 멘탈은<br />토끼일까요, 고양이일까요?",
+          introCopy: "일상·육아·소비 습관 7가지를 물어볼게요.<br />억울함은 얼마나 쌓이는지, 회복은 얼마나 빠른지 봐 드려요.",
+          chips: ["🐰 토끼형", "🐱 고양이형", "4가지 결과"],
+          stamp: "멘탈 진단 완료",
+          secondLabel: "은근한 부캐",
+          itemLabel: "이 유형에게 잘 맞는 힐링템",
+          askPrompt: "멘탈 테스트에서 나온 내 유형에 맞는 추천템 쿠팡 파트너스 링크 채워 줘",
+          charMode: "svg",
+          copyTitle: "🐰 억울한 토끼·고양이 멘탈 테스트",
+          copyFooter: ["7문항 테스트 · HoneyTem 억울한 토끼와 고양이", "https://www.youtube.com/@HoneyTem911"],
+          bubbles: [
+            "…왜 이렇게 다 내 얘기 같지?",
+            "어? (귀 쫑긋)",
+            "이건 좀 억울한데",
+            "아, 그거 알아요",
+            "…(한숨)",
+            "거의 다 왔어요",
+            "마지막! 솔직하게"
+          ],
+          questions: [
+            {
+              topic: "아침",
+              q: "아침, 눈 뜨자마자 \"엄마~\" 소리가 들린다.",
+              opts: [
+                { t: "\"좋은 아침~\" 하고 웃는다. (속으로 3초 운다)", w: { A: 3, C: 1 } },
+                { t: "오늘 할 일을 머릿속으로 순서대로 정렬한다", w: { B: 3, D: 1 } },
+                { t: "이불 속에서 5분만 더… 하고 눈을 감는다", w: { D: 3, C: 1 } }
+              ]
+            },
+            {
+              topic: "장보기",
+              q: "마트 계산대 앞, 100원 차이로 고민이 된다.",
+              opts: [
+                { t: "100원이면 아이 간식 하나 더 사지 뭐", w: { C: 3 } },
+                { t: "앱 최저가를 비교한다 (배송비까지 계산)", w: { B: 3 } },
+                { t: "그냥 산다. 그 시간에 집에 가서 쉬는 게 낫다", w: { D: 3 } }
+              ]
+            },
+            {
+              topic: "설거지",
+              q: "다 같이 먹은 그릇이 개수만큼 싱크대에 쌓여 있다.",
+              opts: [
+                { t: "말없이 다 치운다. 그리고 혼자 억울해서 웃음이 난다", w: { A: 3 } },
+                { t: "누가 뭘 먹었는지 하나하나 짚어 말한다", w: { B: 3 } },
+                { t: "오늘은 그릇 닦는 날이 아니라고 정하고 내일로 미룬다", w: { D: 3 } }
+              ]
+            },
+            {
+              topic: "광고",
+              q: "SNS에서 '육아 꿀템' 광고를 발견했다.",
+              opts: [
+                { t: "일단 저장. 3일 뒤에도 생각나면 산다", w: { C: 3 } },
+                { t: "리뷰 100개를 읽고 최저가까지 확인한 뒤 산다", w: { B: 3 } },
+                { t: "집에 있는 걸로 어떻게 대체할지 먼저 찾아본다", w: { D: 3 } }
+              ]
+            },
+            {
+              topic: "마트",
+              q: "아이가 마트 바닥에 누워서 운다.",
+              opts: [
+                { t: "같이 앉아서 \"많이 속상했지\" 해준다 (속은 불타는 중)", w: { A: 3, D: 1 } },
+                { t: "다른 것 보여주며 조용히 계산대로 이동시킨다", w: { B: 3, C: 1 } },
+                { t: "\"오늘은 안 사. 다음에 오자\" 하고 나온다", w: { D: 3 } }
+              ]
+            },
+            {
+              topic: "친구",
+              q: "친구가 \"너는 성격 좋아서 참 좋겠다\"고 한다.",
+              opts: [
+                { t: "\"…그 성격, 다 참아서 만든 건데요\"", w: { A: 3 } },
+                { t: "\"아니거든요?\" 하고 바로 정정한다", w: { B: 3 } },
+                { t: "그 말 들은 기념으로 뭐 하나 산다", w: { C: 3 } }
+              ]
+            },
+            {
+              topic: "잠들기 전",
+              q: "자기 전 마지막으로 하는 일은?",
+              opts: [
+                { t: "내일 아침 뭐 먹을지 냉장고 확인", w: { D: 3 } },
+                { t: "장바구니를 훑다가 잠든다", w: { C: 3 } },
+                { t: "오늘 억울했던 일을 떠올리고 \"내일은 말해보자\" 다짐", w: { A: 3, B: 1 } }
+              ]
+            }
+          ],
+          types: {
+            A: {
+              id: "A",
+              name: "참다 터진 억울한 토끼형",
+              emoji: "🐰",
+              quote: "\"네… 제가 다 하면 되죠. (억울)\"",
+              desc: "겉으로는 웃으면서 \"괜찮아요\"를 먼저 말하는 사람. 참는 게 습관이라 어느 순간 눈물이 먼저 나오고, 그 눈물조차 미안해서 혼자 닦아요. 억울함을 조용히 쌓아 두었다가 한 번에 터뜨리는 타입이라, 주변이 늘 놀라요.",
+              tags: ["#속으론_3초_운다", "#거절_연습_필요", "#다_내가_함", "#한번_말하면_폭발"],
+              rx: [
+                "하루 한 번, \"지금 나 억울해\"를 소리 내 말해 보기",
+                "거절 문장 하나 정해 두기 — \"오늘은 어려워\"",
+                "자기 전 3분 불멍으로 감정 배출하기"
+              ],
+              item: {
+                name: "불멍 LED 벽난로 무드등 (B형)",
+                price: "19,700원 · 무료배송",
+                url: "https://link.coupang.com/a/joQzWXDBi8",
+                note: "불만 끄고 3분만 멍때리기 — 처방 3번에 딱 맞는 아이템이에요."
+              }
+            },
+            B: {
+              id: "B",
+              name: "계산기 두드리는 예민 고양이형",
+              emoji: "🐱",
+              quote: "\"그 100원이 어디로 갔는지 알아요?\"",
+              desc: "머릿속에 늘 계산기가 켜져 있는 사람. 손해 보는 건 싫고 낭비는 더 싫어서 남들보다 두 배로 꼼꼼하고, 두 배로 피곤해요. 그 예민함 덕분에 살림은 늘 정확하지만, 정작 본인은 쉬는 법을 잘 몰라요.",
+              tags: ["#가성비_장인", "#영수증_검사", "#계획형_인간", "#예민보스"],
+              rx: [
+                "하루 한 번 계산기 끄기 — \"무계산 시간\" 30분",
+                "비교는 3분 타이머 정하고 그만두기",
+                "아낀 돈 일부는 \"그냥 쓰는 돈\"으로 정해 두기"
+              ],
+              item: null
+            },
+            C: {
+              id: "C",
+              name: "소확행 지름신 토끼형",
+              emoji: "🐰🛍️",
+              quote: "\"이거 사면 인생이 조금 나아질 것 같아.\"",
+              desc: "큰돈은 아끼는데 3천 원짜리 소확행에는 인생이 걸려 있는 사람. 장바구니에 담아 두고 잊었다가 다음 날 또 담고, 결국 할인 알림에 지는 타입이에요. 작은 것에서 기쁨을 찾는 능력만큼은 최고예요.",
+              tags: ["#장바구니_단골", "#소확행_수집가", "#감정소비_주의", "#할인_알림_켜둠"],
+              rx: [
+                "장바구니는 3일 룰 — 3일 뒤에도 생각나면 사기",
+                "위시리스트에 적어 두고 한 달에 하나만 고르기",
+                "산 물건은 사진으로 남겨 \"잘 쓰고 있음\" 확인하기"
+              ],
+              item: null
+            },
+            D: {
+              id: "D",
+              name: "해탈한 육아·살림 고수 고양이형",
+              emoji: "🐱🍵",
+              quote: "\"안 해도 되는 건, 안 해도 돼.\"",
+              desc: "집안일의 우선순위를 아는 사람. 무리하지 않고 요령으로 사는 달인이라 가끔은 \"대충 사는 줄\" 오해받아요. 사실은 가장 효율적인 길을 먼저 찾아낸 거예요. 덕분에 혼자만의 시간을 만들어 내는 능력이 뛰어나요.",
+              tags: ["#요령_장인", "#우선순위_장인", "#혼자만의_시간", "#무던함_최고"],
+              rx: [
+                "잘하고 있는 것 하나, 매일 스스로 칭찬하기",
+                "\"안 해도 되는 일\" 목록을 만들어 지우기",
+                "나만의 요령을 한 줄씩 기록해 두기"
+              ],
+              item: null
+            }
+          }
+        },
+
+        /* ---------------- 2. 부수입·N잡러 (기존 문항 + 전용 결과) ---------------- */
+        sidejob: {
+          id: "sidejob",
+          badge: "💸",
+          tint: "rgba(47, 176, 138, 0.16)",
+          hubTitle: "나의 부수입·N잡러 유형 테스트",
+          hubMeta: "4문항 · 30초 컷! 나한테 딱 맞는 수익 스타일",
+          introTitle: "나의 부수입·N잡러<br />유형 테스트",
+          introCopy: "4문항 30초 컷! 나한테 딱 맞는 수익화 스타일을 골라 드려요.",
+          chips: ["💸 4문항", "수익 스타일 4가지", "30초 컷"],
+          stamp: "수익 유형 진단 완료",
+          secondLabel: "숨은 부캐",
+          itemLabel: "이 유형에게 잘 맞는 추천템",
+          askPrompt: "부수입 유형 테스트에서 나온 내 유형에 맞는 추천템 쿠팡 파트너스 링크 채워 줘",
+          charMode: "emoji",
+          copyTitle: "💸 나의 부수입·N잡러 유형 테스트",
+          copyFooter: ["4문항 테스트 · 심리·성향 테스트 랩", "HoneyTem 테스트 랩"],
+          bubbles: [
+            "…이거 내 얘기인데",
+            "어? (귀 쫑긋)",
+            "돈 얘기 나오면 진지해짐",
+            "마지막! 솔직하게"
+          ],
+          questions: [
+            { topic: "기회 포착", q: "무료 기프티콘 이벤트 글이 떴을 때 나는?", opts: [
+              { t: "마감 전에 일단 다 넣고 발표일 캘린더에 적어둔다", w: { A: 3, B: 1, D: 1 } },
+              { t: "이거 쇼츠나 릴스 소재로 쓰면 조회수 나오겠는데? 먼저 생각한다", w: { B: 3, C: 1, D: 1 } },
+              { t: "우리 집 살림에 꼭 필요한 거면 참여하고 아니면 패스", w: { C: 3, A: 1, D: 1 } },
+              { t: "일단 비서한테 맡겨 두고 결과만 받아본다", w: { D: 3, A: 1, B: 1 } }
+            ] },
+            { topic: "리뷰 스타일", q: "새로 산 물건 후기를 남길 때 가장 자신 있는 건?", opts: [
+              { t: "실사용 장단점을 700자 이상 정성껏 조목조목 적기", w: { A: 3, C: 2 } },
+              { t: "짧고 임팩트 있는 15초 영상·릴스로 시선 끌기", w: { B: 3, D: 1 } },
+              { t: "사진 몇 장 깔끔하게 찍어서 솔직한 한 줄 요약", w: { C: 3, A: 1 } },
+              { t: "느낀 점만 툭 던져 두고 정리·등록은 자동화하기", w: { D: 3, B: 1 } }
+            ] },
+            { topic: "꾸준함", q: "제일 지치지 않고 오래 갈 수 있는 방식은?", opts: [
+              { t: "하루 10분 루틴으로 출석·설문·적립 조금씩 쌓기", w: { A: 3, C: 2 } },
+              { t: "터지는 거 하나 제대로 잡아서 크게 키우기", w: { B: 3, D: 1 } },
+              { t: "체험단으로 생활비 줄이는 재미 느끼기", w: { C: 3, A: 1 } },
+              { t: "대시보드 보면서 숫자 오르는 맛으로 굴리기", w: { D: 3, B: 1 } }
+            ] },
+            { topic: "목표", q: "올해 말까지 제일 먼저 이루고 싶은 건?", opts: [
+              { t: "소소한 기프티콘·포인트 모아 쏠쏠한 용돈 만들기", w: { A: 3, C: 1 } },
+              { t: "유튜브·인스타·KDP 채널 하나 제대로 수익화하기", w: { B: 3, D: 1 } },
+              { t: "쿠팡·체험단으로 집 안 살림 알뜰하게 채우기", w: { C: 3, A: 1 } },
+              { t: "손 안 대고 굴러가는 자동화 파이프라인 완성하기", w: { D: 3, B: 1 } }
+            ] }
+          ],
+          types: {
+            A: {
+              id: "A",
+              name: "쌓아서 이기는 성실 적립러",
+              emoji: "🎁",
+              quote: "\"1,000원도 백 번 모이면 10만 원이니까.\"",
+              desc: "출석·설문·포인트 적립을 하루 루틴으로 돌리는 타입이에요. 큰 한 방보다 빠지지 않고 꾸준히 쌓는 힘이 훨씬 강해서, 한 달만 지나도 조용히 용돈이 만들어져 있어요. 다만 마감일을 놓치면 그동안 쌓은 게 날아가니 알림 하나는 꼭 켜 두세요.",
+              tags: ["#출석_개근", "#포인트_수집가", "#루틴_성실파"],
+              rx: [
+                "적립 루틴은 3개만 정하고 알람 걸기",
+                "마감일·발표일은 캘린더에 한 번에 넣기",
+                "한 달 모인 포인트를 표로 눈으로 확인하기"
+              ],
+              item: null
+            },
+            B: {
+              id: "B",
+              name: "콘텐츠로 키우는 크리에이터형",
+              emoji: "📈",
+              quote: "\"조회수 한 번 터지는 게 적립 백 번보다 크니까.\"",
+              desc: "이벤트도, 리뷰도, 살림도 전부 '이게 콘텐츠가 되나?'부터 보는 사람. 릴스·쇼츠 소재를 찾아내는 눈이 빨라서 하나가 터지면 채널 전체가 같이 커져요. 대신 꾸준함이 느슨해지면 채널이 조용해지니, 업로드 요일 하나만 정해 두세요.",
+              tags: ["#릴스_소재_사냥꾼", "#채널_수익화", "#한방_승부"],
+              rx: [
+                "주 1회 업로드 요일 고정하기",
+                "터진 소재 하나 골라 3편으로 쪼개기",
+                "조회수보다 저장·공유 수 먼저 보기"
+              ],
+              item: null
+            },
+            C: {
+              id: "C",
+              name: "생활비를 깎는 알뜰 체험단형",
+              emoji: "🛒",
+              quote: "\"안 쓰는 돈이 제일 큰 수익이니까.\"",
+              desc: "체험단·리뷰로 집 안 살림을 채우는 타입. 물건을 살 때 '이걸 후기로 남길 수 있나'를 먼저 생각하고, 생활비가 줄어드는 재미로 오래 갈 수 있어요. 선정만 되고 후기를 미루면 다음 응모에 불리하니, 후기 마감은 따로 적어 두세요.",
+              tags: ["#체험단_신청러", "#살림_절약", "#내돈내산_후기"],
+              rx: [
+                "응모는 몰아서, 후기는 마감 2일 전에",
+                "후기 사진은 찍자마자 정리 폴더로",
+                "선정 결과는 발표일 캘린더에 적기"
+              ],
+              item: null
+            },
+            D: {
+              id: "D",
+              name: "손 안 대도 굴러가는 자동화형",
+              emoji: "⚙️",
+              quote: "\"사람이 안 붙어도 돌아가면 그게 제일 편하니까.\"",
+              desc: "같은 일을 두 번 하기 싫어서 대시보드와 자동화를 만드는 타입. 수익 줄기를 여러 개 깔아 놓고 숫자만 보면서 굴리는 걸 좋아해요. 다만 시스템을 만드는 데 시간을 다 쓰면 정작 돌릴 시간이 없어지니, 오늘은 하나만 손보세요.",
+              tags: ["#자동화_설계", "#대시보드_덕후", "#시스템_사고"],
+              rx: [
+                "새 도구는 하나만, 나머지는 그대로 두기",
+                "자동화는 '주 1회 확인'으로 충분한 것부터",
+                "이번 주 수익 한 줄만 기록하기"
+              ],
+              item: null
+            }
+          }
+        },
+
+        /* ---------------- 3. 크리스마스 홈파티 ---------------- */
+        xmas: {
+          id: "xmas",
+          badge: "🎄",
+          tint: "rgba(214, 61, 61, 0.14)",
+          hubTitle: "크리스마스 홈파티 캐릭터 테스트",
+          hubMeta: "5문항 · 트리파부터 힐링파까지",
+          introTitle: "크리스마스 홈파티,<br />나는 어떤 캐릭터?",
+          introCopy: "트리·메뉴·순서·분위기, 5가지만 물어볼게요.<br />당신의 홈파티 캐릭터를 찾아 드려요.",
+          chips: ["🎄 5문항", "홈파티 캐릭터 4가지", "1분 컷"],
+          stamp: "홈파티 캐릭터 완료",
+          secondLabel: "은근한 부캐",
+          itemLabel: "이 유형에게 잘 맞는 파티템",
+          askPrompt: "크리스마스 홈파티 캐릭터 테스트에서 나온 내 유형에 맞는 추천템 쿠팡 파트너스 링크 채워 줘",
+          charMode: "emoji",
+          copyTitle: "🎄 크리스마스 홈파티 캐릭터 테스트",
+          copyFooter: ["5문항 테스트 · 심리·성향 테스트 랩", "HoneyTem 테스트 랩"],
+          bubbles: [
+            "…벌써 트리 생각난다",
+            "어? (전구 반짝)",
+            "이건 취향 갈릴 듯",
+            "거의 다 왔어요",
+            "마지막! 솔직하게"
+          ],
+          questions: [
+            {
+              topic: "초대",
+              q: "12월 24일, 집에서 홈파티를 하기로 했다. 제일 먼저 하는 일은?",
+              opts: [
+                { t: "트리부터 세운다. 조명 색도 이미 정해 뒀다", w: { A: 3, D: 1 } },
+                { t: "메뉴부터 정한다. 배달이냐 직접 요리냐", w: { B: 3, C: 1 } },
+                { t: "몇 명 부를지 정하고 순서표를 짠다", w: { C: 3, D: 1 } }
+              ]
+            },
+            {
+              topic: "장보기",
+              q: "파티 전날 마트, 카트가 벌써 넘친다.",
+              opts: [
+                { t: "장식 코너부터 돈다. 루돌프 머리띠 발견", w: { A: 3, B: 1 } },
+                { t: "치즈·과일·케이크. 먹거리부터 채운다", w: { B: 3, C: 2 } },
+                { t: "일단 필요한 것만 사고, 나머진 그때그때", w: { D: 3, A: 1 } }
+              ]
+            },
+            {
+              topic: "손님 도착",
+              q: "초인종이 울린다. 문을 여는 순간 나는?",
+              opts: [
+                { t: "먼저 불 켜고 \"여기 봐, 트리!\" 하고 자랑한다", w: { A: 3, D: 1 } },
+                { t: "오늘 순서를 먼저 설명한다. \"게임은 8시에\"", w: { C: 3, B: 1 } },
+                { t: "조명 낮추고 각자 편하게 있게 둔다", w: { D: 3, B: 1 } }
+              ]
+            },
+            {
+              topic: "한밤중",
+              q: "밤 11시, 다들 앉아 있는데 다음은?",
+              opts: [
+                { t: "준비한 게임을 꺼낸다. 상품도 있다", w: { C: 3, B: 1 } },
+                { t: "먹고 떠드는 게 제일 재밌다. 게임은 패스", w: { B: 3, D: 1 } },
+                { t: "조용히 음악 틀고 각자 있게 둔다", w: { D: 3, C: 2 } }
+              ]
+            },
+            {
+              topic: "정리",
+              q: "자정이 넘고 손님이 일어선다. 마지막에 드는 생각은?",
+              opts: [
+                { t: "사진 잘 나왔나 앨범부터 확인한다", w: { A: 3, C: 2 } },
+                { t: "남은 음식 싸 줄 거 챙긴다. 내일 아침도 든든", w: { B: 3, D: 1 } },
+                { t: "다음엔 조용히, 사람 줄여서 하자", w: { D: 3, A: 1 } }
+              ]
+            }
+          ],
+          types: {
+            A: {
+              id: "A",
+              name: "트리부터 세우는 장식 총괄형",
+              emoji: "🎄",
+              quote: "\"불 좀 껐다 켜 봐. 훨씬 예뻐.\"",
+              desc: "홈파티가 정해지면 메뉴보다 트리부터 떠오르는 사람. 조명 색과 테이블 세팅까지 집 전체를 무드로 바꾸고, 사진이 잘 나올 자리를 먼저 계산해요. 덕분에 집에만 있어도 \"어디서 찍었냐\"는 말을 듣지만, 장식에 힘을 다 쓰면 정작 손님과 이야기할 시간이 없어져요.",
+              tags: ["#트리_장식_총괄", "#조명_한_번_더", "#포토존_필수"],
+              rx: [
+                "장식은 3곳만 정하고 나머지는 비워 두기",
+                "조명은 따뜻한 전구 색 하나로 통일하기",
+                "파티 끝나고 다 같이 사진 한 장 남기기"
+              ],
+              item: null
+            },
+            B: {
+              id: "B",
+              name: "메뉴가 곧 파티인 먹방형",
+              emoji: "🍗",
+              quote: "\"장식은 잠깐이지만, 맛은 기억에 남으니까.\"",
+              desc: "파티 공지보다 메뉴가 먼저 정해지는 사람. 어떤 음식이 몇 인분 필요한지, 남으면 어떻게 싸 줄지까지 생각해서 손님이 배고플 틈을 안 줘요. 준비가 넉넉한 만큼 혼자 다 만들다 지치기 쉬우니, 한두 개는 꼭 사 오는 걸로 정해 두세요.",
+              tags: ["#메뉴_먼저_정함", "#양_넉넉_주의", "#남은_음식_포장"],
+              rx: [
+                "메뉴는 직접 2개 + 사 오는 2개로 나누기",
+                "음료와 안주는 전날 미리 준비하기",
+                "포장 용기는 미리 사 두기"
+              ],
+              item: null
+            },
+            C: {
+              id: "C",
+              name: "타임테이블 없으면 불안한 기획형",
+              emoji: "📋",
+              quote: "\"몇 시에 뭐 하는지 정해 두면 다들 편해져.\"",
+              desc: "초대 인원, 준비물, 게임 순서까지 머릿속에 표가 그려지는 사람. 덕분에 파티가 늘 매끄럽게 굴러가고 아무도 어색하게 서 있지 않아요. 다만 계획대로 안 흘러가면 속이 답답해지니, 한 칸은 일부러 비워 두면 훨씬 편해져요.",
+              tags: ["#타임테이블_필수", "#준비물_체크리스트", "#진행_총괄"],
+              rx: [
+                "타임테이블은 모임·게임·정리 3칸만",
+                "준비물은 체크리스트 하나로 모으기",
+                "한 가지 순서는 일부러 비워 두기"
+              ],
+              item: null
+            },
+            D: {
+              id: "D",
+              name: "조용한 저녁이 좋은 힐링형",
+              emoji: "☕",
+              quote: "\"시끄러운 파티보다 오래 웃는 저녁이 좋아.\"",
+              desc: "사람이 많고 왁자한 것보다 몇 명이 편하게 오래 있는 쪽을 고르는 타입. 음악을 낮게 틀고, 따뜻한 차를 내고, 일찍 끝내는 것까지 배려로 챙겨요. 덕분에 모임이 끝나도 피로가 남지 않지만, 초대를 미루다 혼자 보내는 크리스마스가 되지 않게 한 명은 먼저 연락해 보세요.",
+              tags: ["#소수정예", "#조용한_저녁", "#일찍_끝내기"],
+              rx: [
+                "초대는 4명 이하로 정하기",
+                "음악 볼륨 낮추고 대화 자리 만들기",
+                "끝나는 시간을 미리 말해 두기"
+              ],
+              item: null
+            }
+          }
+        },
+
+        /* ---------------- 4. 육아·일상 에너지 ---------------- */
+        energy: {
+          id: "energy",
+          badge: "🧸",
+          tint: "rgba(142, 123, 232, 0.16)",
+          hubTitle: "육아·일상 에너지 유형 테스트",
+          hubMeta: "5문항 · 체력·감성·체계·유연성",
+          introTitle: "우리 집 에너지,<br />어떤 타입일까요?",
+          introCopy: "아침부터 잘 때까지 5가지만 물어볼게요.<br />나에게 맞는 보호자 에너지를 알려 드려요.",
+          chips: ["🧸 5문항", "보호자 유형 4가지", "솔직하게"],
+          stamp: "에너지 진단 완료",
+          secondLabel: "숨은 에너지",
+          itemLabel: "이 유형에게 잘 맞는 육아템",
+          askPrompt: "육아·일상 에너지 유형 테스트에서 나온 내 유형에 맞는 추천템 쿠팡 파트너스 링크 채워 줘",
+          charMode: "emoji",
+          copyTitle: "🧸 육아·일상 에너지 유형 테스트",
+          copyFooter: ["5문항 테스트 · 심리·성향 테스트 랩", "HoneyTem 테스트 랩"],
+          bubbles: [
+            "…오늘도 힘냈다",
+            "어? (고개 끄덕)",
+            "이건 좀 찔리는데",
+            "거의 다 왔어요",
+            "마지막! 솔직하게"
+          ],
+          questions: [
+            {
+              topic: "아침",
+              q: "아침 7시, 아이가 일어나서 칭얼거린다.",
+              opts: [
+                { t: "일단 창문 열고 밖 보여 주며 기분 전환", w: { A: 3, B: 1 } },
+                { t: "\"많이 졸렸지\" 하고 안아서 마음을 먼저 눌러 준다", w: { B: 3, A: 1 } },
+                { t: "정해진 순서대로 세수·옷·밥. 흔들리지 않는다", w: { C: 3, D: 1 } }
+              ]
+            },
+            {
+              topic: "오후",
+              q: "오후, 에너지가 바닥이다. 그때 나는?",
+              opts: [
+                { t: "그래도 나가서 한 바퀴 돈다. 집에 있으면 더 힘들다", w: { A: 3, D: 1 } },
+                { t: "아이랑 이불 깔고 그림책 한 권", w: { B: 3, C: 1 } },
+                { t: "낮잠은 각자 하고 싶은 대로. 나도 눕는다", w: { D: 3, C: 2 } }
+              ]
+            },
+            {
+              topic: "돌발 상황",
+              q: "계획에 없던 일이 생겼다. (갑자기 비, 갑자기 손님)",
+              opts: [
+                { t: "아이에게 미리 설명하고 순서를 다시 짠다", w: { C: 3, B: 1 } },
+                { t: "일단 나가려던 걸 취소하고 실내 놀이로 바꾼다", w: { D: 3, A: 1 } },
+                { t: "기분부터 달래고 나서 생각한다", w: { B: 3, D: 2 } }
+              ]
+            },
+            {
+              topic: "저녁",
+              q: "아이를 재우고 남은 30분, 제일 하고 싶은 건?",
+              opts: [
+                { t: "그냥 앉아서 아무것도 안 하기", w: { D: 3, B: 1 } },
+                { t: "내일 준비 미리 해 두기", w: { C: 3, A: 1 } },
+                { t: "가볍게 스트레칭이나 산책", w: { A: 3, C: 1 } }
+              ]
+            },
+            {
+              topic: "주말",
+              q: "주말 하루가 비었다. 우리 집은?",
+              opts: [
+                { t: "아이 데리고 밖으로. 공원이든 키즈카페든", w: { A: 3, B: 1 } },
+                { t: "집에서 조용히. 블록, 그림, 요리 놀이", w: { B: 3, C: 1 } },
+                { t: "아이가 하고 싶은 대로 따라가 본다", w: { D: 3, C: 2 } }
+              ]
+            }
+          ],
+          types: {
+            A: {
+              id: "A",
+              name: "몸으로 뛰는 체력 에너자이저",
+              emoji: "🏃",
+              quote: "\"일단 나가서 뛰면 절반은 해결돼요.\"",
+              desc: "아이가 칭얼거리면 설명보다 먼저 신발을 신기는 사람. 놀이터, 산책, 계단 오르기처럼 몸을 쓰면 기분이 풀린다는 걸 몸으로 아는 타입이에요. 덕분에 집에 갇힌 날이 없지만, 본인 체력이 바닥나면 갑자기 훅 지치니 하루 한 번은 앉아서 쉬는 시간을 꼭 챙기세요.",
+              tags: ["#밖으로_나가는_보호자", "#체력_만렙", "#놀이터_단골"],
+              rx: [
+                "나가기 전 물·간식 5분 준비 루틴",
+                "오후엔 20분이라도 앉아서 쉬기",
+                "비 오는 날용 실내 놀이 3개 정해 두기"
+              ],
+              item: null
+            },
+            B: {
+              id: "B",
+              name: "마음을 먼저 읽는 감성 보호자",
+              emoji: "🎨",
+              quote: "\"왜 우는지부터 알고 싶어요.\"",
+              desc: "울음소리를 들으면 '뭐가 속상했을까'부터 생각하는 사람. 그림책, 표정 놀이, 마음 이야기로 아이 감정을 같이 들여다보는 데 능해요. 그만큼 아이 마음이 먼저 커지지만, 본인 감정은 뒤로 미루기 쉬우니 오늘 있었던 속상한 일 하나는 꼭 꺼내 놓으세요.",
+              tags: ["#공감_우선", "#그림책_육아", "#마음_관찰자"],
+              rx: [
+                "하루 한 권, 마음 이야기 그림책 읽기",
+                "아이 감정에 이름 붙여 주기 (\"속상했구나\")",
+                "내 감정도 하루 한 번 말로 꺼내기"
+              ],
+              item: null
+            },
+            C: {
+              id: "C",
+              name: "계획으로 하루를 잡는 체계 보호자",
+              emoji: "🗓️",
+              quote: "\"루틴이 있어야 애도 나도 편해요.\"",
+              desc: "기상·식사·낮잠 시간이 정해져 있어야 마음이 놓이는 타입. 체크리스트와 시간표로 하루를 잡아 두면 아이도 예측 가능해서 훨씬 안정돼요. 다만 계획이 한 번 틀어지면 하루 종일 마음이 무거우니, '비상 30분'을 미리 비워 두면 훨씬 든든해져요.",
+              tags: ["#루틴_설계자", "#시간표_지키미", "#체크리스트"],
+              rx: [
+                "루틴은 3개만 정해 벽에 붙이기",
+                "계획이 틀어질 때 쓸 '비상 30분' 확보",
+                "잘 지킨 것 하나만 저녁에 체크하기"
+              ],
+              item: null
+            },
+            D: {
+              id: "D",
+              name: "흘러가는 대로 잘 맞추는 유연 보호자",
+              emoji: "🌊",
+              quote: "\"계획이 틀어져도 결국 다 잘 돼요.\"",
+              desc: "아이가 갑자기 토라지거나 일정이 밀려도 금방 다른 길을 찾는 사람. 즉흥 놀이와 눈치 빠른 적응력으로 그 순간을 살려내는 재주가 있어요. 덕분에 집안 분위기가 편안하지만, 미뤄 둔 일이 조용히 쌓이니 하루에 하나만 '꼭 하는 일'로 정해 보세요.",
+              tags: ["#즉흥_놀이", "#눈치_빠른_적응", "#마음_넓은_편"],
+              rx: [
+                "하루 한 가지 '꼭 하는 일'만 정하기",
+                "밀린 집안일은 10분 타이머로 하나씩",
+                "아이와 즉흥 놀이 5분, 하루 한 번"
+              ],
+              item: null
+            }
+          }
+        },
+
+        /* ---------------- 5. 커플·가족 케미 ---------------- */
+        chemi: {
+          id: "chemi",
+          badge: "💕",
+          tint: "rgba(233, 92, 140, 0.15)",
+          hubTitle: "커플·가족 케미 밸런스 테스트",
+          hubMeta: "5문항 · 소통·이벤트·현실·애정 표현",
+          introTitle: "우리 사이 케미,<br />어떤 밸런스일까요?",
+          introCopy: "커플도 가족도 좋아요. 5가지만 물어볼게요.<br />우리 사이를 편하게 만드는 방식을 찾아 드려요.",
+          chips: ["💕 5문항", "케미 유형 4가지", "둘이 같이 해도"],
+          stamp: "케미 진단 완료",
+          secondLabel: "숨은 케미",
+          itemLabel: "이 유형에게 잘 맞는 케미템",
+          askPrompt: "커플·가족 케미 밸런스 테스트에서 나온 내 유형에 맞는 추천템 쿠팡 파트너스 링크 채워 줘",
+          charMode: "emoji",
+          copyTitle: "💕 커플·가족 케미 밸런스 테스트",
+          copyFooter: ["5문항 테스트 · 심리·성향 테스트 랩", "HoneyTem 테스트 랩"],
+          bubbles: [
+            "…우리 얘기 같지?",
+            "어? (눈 맞춤)",
+            "이건 취향 차이",
+            "거의 다 왔어요",
+            "마지막! 솔직하게"
+          ],
+          questions: [
+            {
+              topic: "주말",
+              q: "주말 오후, 둘이 집에 있다. 제일 좋은 모습은?",
+              opts: [
+                { t: "옆에 앉아 이런저런 이야기하며 시간을 보낸다", w: { A: 3, D: 2 } },
+                { t: "작은 케이크 사 와서 커피 타임", w: { B: 3, C: 1 } },
+                { t: "각자 할 일 하다가 저녁에 같이 장보기", w: { C: 3, D: 1 } }
+              ]
+            },
+            {
+              topic: "기념일",
+              q: "기념일이 다가온다. 나는?",
+              opts: [
+                { t: "미리 선물 리스트를 훔쳐본다. 뭘 좋아할까", w: { B: 3, A: 1 } },
+                { t: "그날 하루는 상대가 하고 싶은 대로 다 해 주고 싶다", w: { D: 3, B: 1 } },
+                { t: "굳이 챙겨야 하나. 평소처럼 지내는 게 편하다", w: { C: 3, A: 1 } }
+              ]
+            },
+            {
+              topic: "다툼",
+              q: "사소한 일로 서운한 마음이 생겼다.",
+              opts: [
+                { t: "바로 말한다. \"나 이거 서운했어\"", w: { A: 3, C: 1 } },
+                { t: "일단 안아 주고 나서 이야기한다", w: { D: 3, B: 1 } },
+                { t: "혼자 정리되고 나면 그냥 넘어간다", w: { C: 3, D: 1 } }
+              ]
+            },
+            {
+              topic: "챙김",
+              q: "상대가 나를 챙겨 준다는 걸 느끼는 순간은?",
+              opts: [
+                { t: "오늘 있었던 일을 끝까지 들어 줄 때", w: { A: 3, B: 1 } },
+                { t: "말없이 좋아하는 간식이 채워져 있을 때", w: { C: 3, D: 2 } },
+                { t: "별것 아닌 날에도 작은 이벤트를 해 줄 때", w: { B: 3, A: 1 } }
+              ]
+            },
+            {
+              topic: "하루 끝",
+              q: "잘 자러 가기 전, 우리 둘은?",
+              opts: [
+                { t: "오늘 하루 이야기 조금 하고 잔다", w: { A: 3, D: 1 } },
+                { t: "장난치고 웃다가 잔다", w: { D: 3, B: 1 } },
+                { t: "내일 뭐 할지 정하다 잔다", w: { B: 3, C: 1 } }
+              ]
+            }
+          ],
+          types: {
+            A: {
+              id: "A",
+              name: "말로 맞추는 대화형 케미",
+              emoji: "💬",
+              quote: "\"안 말하면 모르니까, 말로 해요.\"",
+              desc: "기분이 상했거나 좋았을 때 말로 확인해야 마음이 놓이는 사람. 오래 듣고 되물어 주는 힘이 있어서 함께 있으면 답답한 게 풀려요. 다만 대화가 길어지면 결론 없이 밤을 새우기 쉬우니, 30분 안에 '오늘은 여기까지'를 정해 두세요.",
+              tags: ["#대화_우선", "#감정_이야기", "#오래_듣는_편"],
+              rx: [
+                "하루 10분, 폰 내려놓고 이야기하기",
+                "싸움이 길어지면 30분 타이머 정하기",
+                "고마운 것 한 가지는 말로 전하기"
+              ],
+              item: null
+            },
+            B: {
+              id: "B",
+              name: "기념일로 마음을 새기는 이벤트형",
+              emoji: "🎉",
+              quote: "\"기억에 남는 하루가 관계를 오래 가게 해요.\"",
+              desc: "생일, 기념일, 크리스마스처럼 날을 정해 뭔가 해 주는 게 자연스러운 사람. 작은 서프라이즈와 사진으로 마음을 남기는 데 능해요. 그만큼 기대도 같이 커지니, 상대가 원하는 방식이 뭔지 한 번 물어보면 서운할 일이 줄어요.",
+              tags: ["#기념일_챙김", "#서프라이즈", "#사진_남기기"],
+              rx: [
+                "다가오는 기념일 하나는 미리 메모",
+                "서프라이즈는 작게, 자주",
+                "상대가 원하는 방식 한 번 물어보기"
+              ],
+              item: null
+            },
+            C: {
+              id: "C",
+              name: "생활로 챙기는 현실형 케미",
+              emoji: "🧾",
+              quote: "\"장바구니가 먼저 채워지는 게 애정이죠.\"",
+              desc: "말보다 행동으로 챙기는 사람. 좋아하는 간식, 필요한 생활용품, 밀린 집안일을 조용히 해 두는 방식으로 마음을 표현해요. 그 마음이 잘 전해지려면 한 번씩은 말로도 꺼내 주세요. 해 둔 일은 상대가 모르면 그냥 지나가니까요.",
+              tags: ["#생활_챙김", "#말없는_배려", "#실속_파트너"],
+              rx: [
+                "오늘 한 배려는 말로도 한 번 전하기",
+                "장보기 목록은 같이 쓰기",
+                "고마운 일은 바로 그 자리에서 말하기"
+              ],
+              item: null
+            },
+            D: {
+              id: "D",
+              name: "손잡는 게 먼저인 애정 표현형",
+              emoji: "🫶",
+              quote: "\"말 안 해도 손 잡으면 다 알 거예요.\"",
+              desc: "안아 주고, 손잡고, 옆에 붙어 있는 것으로 마음이 확인되는 사람. 애정 표현이 빠르고 자연스러워서 상대가 외롭지 않게 해요. 다만 기분이 상했을 때도 말 대신 몸으로 넘기려 하면 오해가 쌓이니, 한 번은 말로 설명해 주세요.",
+              tags: ["#스킨십_표현", "#다정한_손길", "#애정_직진"],
+              rx: [
+                "하루 한 번, 말로도 애정 표현하기",
+                "기분 상한 날은 스킨십 전에 한마디",
+                "상대의 표현 방식도 물어보기"
+              ],
+              item: null
+            }
+          }
+        },
+
+        /* ---------------- 6. 장바구니·쇼핑 본능 ---------------- */
+        shopping: {
+          id: "shopping",
+          badge: "🛒",
+          tint: "rgba(255, 171, 61, 0.18)",
+          hubTitle: "장바구니·쇼핑 본능 테스트",
+          hubMeta: "5문항 · 지름신부터 신중파까지",
+          introTitle: "장바구니 앞에서<br />나는 어떤 사람?",
+          introCopy: "쇼핑 습관 5가지만 물어볼게요.<br />결제 버튼 앞에서의 진짜 본능을 봐 드려요.",
+          chips: ["🛒 5문항", "쇼핑 본능 4가지", "1분 컷"],
+          stamp: "쇼핑 본능 완료",
+          secondLabel: "숨은 본능",
+          itemLabel: "이 유형에게 잘 맞는 쇼핑템",
+          askPrompt: "장바구니·쇼핑 본능 테스트에서 나온 내 유형에 맞는 추천템 쿠팡 파트너스 링크 채워 줘",
+          charMode: "emoji",
+          copyTitle: "🛒 장바구니·쇼핑 본능 테스트",
+          copyFooter: ["5문항 테스트 · 심리·성향 테스트 랩", "HoneyTem 테스트 랩"],
+          bubbles: [
+            "…장바구니 생각난다",
+            "어? (손가락 멈춤)",
+            "이건 좀 찔리는데",
+            "거의 다 왔어요",
+            "마지막! 솔직하게"
+          ],
+          questions: [
+            {
+              topic: "새벽",
+              q: "자기 전, 핸드폰을 들었다. 가장 먼저 여는 건?",
+              opts: [
+                { t: "쇼핑 앱. 장바구니부터 확인", w: { A: 3, C: 2 } },
+                { t: "최저가 비교 사이트, 할인 알림", w: { B: 3, A: 1 } },
+                { t: "저장해 둔 위시리스트만 훑고 끈다", w: { D: 3, C: 1 } }
+              ]
+            },
+            {
+              topic: "장바구니",
+              q: "장바구니에 3만 원어치가 담겨 있다. 결제 버튼 앞에서?",
+              opts: [
+                { t: "일단 결제. 필요하면 나중에 또 산다", w: { A: 3, B: 1 } },
+                { t: "한 개씩 빼 본다. 이거 없어도 되지?", w: { B: 3, D: 1 } },
+                { t: "3일 뒤에 다시 보기로 하고 닫는다", w: { D: 3, C: 1 } }
+              ]
+            },
+            {
+              topic: "검색",
+              q: "사고 싶은 물건이 생겼다. 제일 먼저 하는 건?",
+              opts: [
+                { t: "후기부터. 사진 후기 정독", w: { C: 3, D: 1 } },
+                { t: "가격 비교. 배송비까지 계산", w: { B: 3, C: 1 } },
+                { t: "일단 담아 두고 잊는다", w: { D: 3, A: 1 } }
+              ]
+            },
+            {
+              topic: "할인",
+              q: "카톡에 \"오늘만 50%\" 알림이 왔다.",
+              opts: [
+                { t: "바로 들어가서 산다. 놓치면 아깝다", w: { A: 3, C: 2 } },
+                { t: "정말 필요한 건지부터 본다. 아니면 패스", w: { D: 3, B: 1 } },
+                { t: "일단 저장하고 후기·가격 확인", w: { C: 3, B: 1 } }
+              ]
+            },
+            {
+              topic: "택배",
+              q: "물건이 도착했다. 포장을 뜯는 순간?",
+              opts: [
+                { t: "사진부터 찍는다. 후기 쓸 생각", w: { C: 3, A: 1 } },
+                { t: "일단 써 보고, 마음에 들면 그때 생각", w: { A: 3, B: 1 } },
+                { t: "영수증·가격 다시 확인. 더 싸게 살 수 있었나", w: { B: 3, D: 1 } }
+              ]
+            }
+          ],
+          types: {
+            A: {
+              id: "A",
+              name: "장바구니에서 못 나오는 지름신형",
+              emoji: "🛍️",
+              quote: "\"이거 사면 인생이 조금 나아질 것 같아.\"",
+              desc: "보는 순간 사고 싶어지는 사람. 새벽에 장바구니를 훑다가 잠들고, 다음 날 할인 알림에 또 흔들려요. 작은 것에서 기쁨을 찾는 능력은 최고지만, 결제 버튼이 너무 가까운 게 문제예요. 3일만 참아도 절반은 안 사게 됩니다.",
+              tags: ["#장바구니_단골", "#새벽_쇼핑", "#할인_알림_켜둠"],
+              rx: [
+                "장바구니는 3일 룰로 숙성하기",
+                "결제 전 '이거 없으면 불편한가?' 한 번 묻기",
+                "이번 달 지른 것 목록 한 번 적어 보기"
+              ],
+              item: null
+            },
+            B: {
+              id: "B",
+              name: "최저가를 찾아내는 가성비 헌터",
+              emoji: "🔍",
+              quote: "\"같은 물건이면 100원이라도 싸게 사야죠.\"",
+              desc: "가격 비교, 배송비 계산, 카드 할인까지 다 따져 보고 사는 사람. 덕분에 같은 물건을 늘 가장 싸게 사지만, 비교하다 지쳐서 결국 안 사는 일도 많아요. 3분 안에 못 정하면 오늘은 사지 말고 내일 다시 보세요.",
+              tags: ["#최저가_사냥", "#배송비_계산", "#카드할인_꿀팁"],
+              rx: [
+                "비교는 3분 타이머 정하고 끝내기",
+                "'오늘 안 사도 되는 목록' 따로 적기",
+                "아낀 돈은 한 곳에 모아 두기"
+              ],
+              item: null
+            },
+            C: {
+              id: "C",
+              name: "후기 백 개를 읽는 리뷰 장인",
+              emoji: "📝",
+              quote: "\"별점보다 후기 사진이 진짜니까.\"",
+              desc: "사기 전에 후기를 끝까지 읽고, 사진 후기와 최신순까지 확인하는 사람. 덕분에 실패가 적고, 산 물건 후기도 정성스럽게 남겨요. 다만 후기를 다 읽다 보면 정작 필요한 걸 놓치니, 찾는 조건 세 개만 적고 들어가세요.",
+              tags: ["#후기_정독", "#사진_후기_신봉", "#꼼꼼_구매"],
+              rx: [
+                "찾는 조건 3개 적고 후기 보기",
+                "후기는 최신순 20개까지만",
+                "산 물건 후기는 3일 안에 남기기"
+              ],
+              item: null
+            },
+            D: {
+              id: "D",
+              name: "3일 숙성 후 결제하는 신중파",
+              emoji: "🐢",
+              quote: "\"급하게 산 건 꼭 안 쓰더라고요.\"",
+              desc: "사고 싶어도 일단 저장하고 며칠 두는 사람. 충동이 지나면 필요 없는 걸 잘 걸러 내서 지출도 깔끔해요. 다만 진짜 필요한 것까지 미루다 보면 더 비싸게 사거나 품절을 보게 되니, '진짜 필요'는 바로 사도 된다는 규칙을 하나 두세요.",
+              tags: ["#3일_숙성", "#충동_차단", "#지출_깔끔"],
+              rx: [
+                "정말 필요한 것 하나는 미루지 않기",
+                "장바구니는 주 1회만 열기",
+                "산 이유를 한 줄 적어 두기"
+              ],
+              item: null
+            }
+          }
+        }
+      };
+
+      var CONFIG_ORDER = ["mental", "sidejob", "xmas", "energy", "chemi", "shopping"];
+      var LETTERS = ["A", "B", "C", "D"];
+
+      var el = {
+        bubble: document.getElementById("bubble"),
+        charHolder: document.getElementById("charHolder"),
+        screenHub: document.getElementById("screenHub"),
+        screenIntro: document.getElementById("screenIntro"),
+        screenQuiz: document.getElementById("screenQuiz"),
+        screenResult: document.getElementById("screenResult"),
+        hubList: document.getElementById("hubList"),
+        hubCaption: document.getElementById("hubCaption"),
+        hubBackFromIntro: document.getElementById("hubBackFromIntro"),
+        hubBackFromResult: document.getElementById("hubBackFromResult"),
+        introTitle: document.getElementById("introTitle"),
+        introCopy: document.getElementById("introCopy"),
+        introChips: document.getElementById("introChips"),
+        startBtn: document.getElementById("startBtn"),
+        lastBtn: document.getElementById("lastBtn"),
+        pFill: document.getElementById("pFill"),
+        pBunny: document.getElementById("pBunny"),
+        pNow: document.getElementById("pNow"),
+        pTotal: document.getElementById("pTotal"),
+        qNum: document.getElementById("qNum"),
+        qTopic: document.getElementById("qTopic"),
+        qText: document.getElementById("qText"),
+        opts: document.getElementById("opts"),
+        backBtn: document.getElementById("backBtn"),
+        rStamp: document.getElementById("rStamp"),
+        rName: document.getElementById("rName"),
+        rQuote: document.getElementById("rQuote"),
+        rDesc: document.getElementById("rDesc"),
+        rTags: document.getElementById("rTags"),
+        rRx: document.getElementById("rRx"),
+        rItem: document.getElementById("rItem"),
+        rSecond: document.getElementById("rSecond"),
+        copyBtn: document.getElementById("copyBtn"),
+        retryBtn: document.getElementById("retryBtn"),
+        copyFallback: document.getElementById("copyFallback"),
+        copyArea: document.getElementById("copyArea"),
+        itemAskBtn: document.getElementById("itemAskBtn"),
+        toast: document.getElementById("toast")
+      };
+
+      var activeId = "mental";
+      var answers = [];
+      var idx = 0;
+      var current = null;
+      var toastTimer = null;
+
+      function cfg() { return QUIZ_CONFIGS[activeId] || QUIZ_CONFIGS.mental; }
+
+      /* ---------- helpers ---------- */
+      function fromTemplate(id, target) {
+        var tpl = document.getElementById(id);
+        if (!tpl || !target) return;
+        target.innerHTML = tpl.innerHTML;
+      }
+
+      function show(name) {
+        ["screenHub", "screenIntro", "screenQuiz", "screenResult"].forEach(function (k) {
+          if (el[k]) el[k].hidden = k !== name;
+        });
+      }
+
+      function toast(msg) {
+        el.toast.textContent = msg;
+        el.toast.hidden = false;
+        el.toast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.toast.classList.remove("show");
+          toastTimer = setTimeout(function () { el.toast.hidden = true; }, 250);
+        }, 1900);
+      }
+
+      function setBubble(text) {
+        el.bubble.textContent = text;
+      }
+
+      function popChar() {
+        el.charHolder.classList.remove("pop");
+        void el.charHolder.offsetWidth;
+        el.charHolder.classList.add("pop");
+      }
+
+      function toTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderMarker(config) {
+        if (!el.pBunny) return;
+        if (config.charMode === "svg") {
+          fromTemplate("tpl-bunny-marker", el.pBunny);
+        } else {
+          el.pBunny.innerHTML = '<span class="p-emoji" aria-hidden="true"></span>';
+          el.pBunny.querySelector(".p-emoji").textContent = config.badge;
+        }
+      }
+
+      function setCharEmoji(glyph) {
+        el.charHolder.innerHTML = "";
+        var sticker = document.createElement("span");
+        sticker.className = "char-emoji";
+        sticker.setAttribute("aria-hidden", "true");
+        sticker.textContent = glyph;
+        el.charHolder.appendChild(sticker);
+      }
+
+      /* ---------- 허브 ---------- */
+      function buildHub() {
+        if (!el.hubList) return;
+        el.hubList.innerHTML = "";
+        CONFIG_ORDER.forEach(function (id) {
+          var c = QUIZ_CONFIGS[id];
+          if (!c) return;
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hub-card";
+
+          var badge = document.createElement("span");
+          badge.className = "hub-badge";
+          badge.setAttribute("aria-hidden", "true");
+          badge.textContent = c.badge;
+          if (c.tint) badge.style.background = c.tint;
+
+          var body = document.createElement("span");
+          body.className = "hub-body";
+          var title = document.createElement("b");
+          title.className = "hub-title";
+          title.textContent = c.hubTitle;
+          var meta = document.createElement("small");
+          meta.className = "hub-meta";
+          meta.textContent = c.hubMeta;
+          body.appendChild(title);
+          body.appendChild(meta);
+
+          var go = document.createElement("span");
+          go.className = "hub-go";
+          go.setAttribute("aria-hidden", "true");
+          go.textContent = "→";
+
+          btn.appendChild(badge);
+          btn.appendChild(body);
+          btn.appendChild(go);
+          btn.addEventListener("click", function () { openQuiz(id); });
+          el.hubList.appendChild(btn);
+        });
+
+        if (el.hubCaption) {
+          el.hubCaption.textContent = CONFIG_ORDER.length + "가지 테스트, 지금 골라 보세요";
+        }
+      }
+
+      function openQuiz(id) {
+        activeId = QUIZ_CONFIGS[id] ? id : "mental";
+        var c = cfg();
+
+        el.introTitle.innerHTML = c.introTitle;
+        el.introCopy.innerHTML = c.introCopy;
+
+        el.introChips.innerHTML = "";
+        (c.chips || []).forEach(function (label) {
+          var chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = label;
+          el.introChips.appendChild(chip);
+        });
+        el.introChips.hidden = !(c.chips && c.chips.length);
+
+        var saved = readLast();
+        el.lastBtn.hidden = !(saved && saved.quiz === activeId);
+
+        setBubble(c.badge + " " + c.hubTitle + " 해 볼까요?");
+        renderMarker(c);
+        if (c.charMode === "svg") {
+          fromTemplate("tpl-intro", el.charHolder);
+        } else {
+          setCharEmoji(c.badge);
+        }
+        show("screenIntro");
+        toTop();
+      }
+
+      function showHub(msg) {
+        fromTemplate("tpl-intro", el.charHolder);
+        renderMarker(QUIZ_CONFIGS.mental);
+        setBubble(msg || "…오늘은 어떤 테스트 해 볼까요?");
+        show("screenHub");
+        toTop();
+      }
+
+      /* ---------- quiz flow ---------- */
+      function start() {
+        answers = [];
+        idx = 0;
+        el.lastBtn.hidden = true;
+        renderMarker(cfg());
+        show("screenQuiz");
+        renderQuestion();
+        toTop();
+      }
+
+      function renderQuestion() {
+        var config = cfg();
+        var qList = config.questions;
+        var q = qList[idx];
+
+        el.qNum.textContent = String(idx + 1);
+        el.qTopic.textContent = q.topic;
+        el.qText.textContent = q.q;
+
+        el.pNow.textContent = String(idx + 1);
+        el.pTotal.textContent = String(qList.length);
+        var pct = Math.round((idx / qList.length) * 100);
+        el.pFill.style.width = pct + "%";
+        el.pBunny.style.left = pct + "%";
+
+        setBubble(config.bubbles[Math.min(idx, config.bubbles.length - 1)]);
+
+        el.opts.innerHTML = "";
+        q.opts.forEach(function (opt, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+
+          var letter = document.createElement("span");
+          letter.className = "chip-letter";
+          letter.textContent = LETTERS[i] || String(i + 1);
+
+          var text = document.createElement("span");
+          text.className = "opt-text";
+          text.textContent = opt.t;
+
+          btn.appendChild(letter);
+          btn.appendChild(text);
+          if (answers[idx] === i) btn.classList.add("picked");
+          btn.addEventListener("click", function () { choose(i, btn); });
+          el.opts.appendChild(btn);
+        });
+
+        el.backBtn.hidden = idx === 0;
+      }
+
+      function choose(i, btn) {
+        if (el.opts.dataset.busy === "1") return;
+        el.opts.dataset.busy = "1";
+        btn.classList.add("picked");
+        Array.prototype.forEach.call(el.opts.querySelectorAll(".opt"), function (b) {
+          b.disabled = true;
+        });
+
+        answers[idx] = i;
+
+        setTimeout(function () {
+          el.opts.dataset.busy = "0";
+          var qList = cfg().questions;
+          if (idx === qList.length - 1) {
+            finish();
+          } else {
+            idx += 1;
+            renderQuestion();
+          }
+        }, 210);
+      }
+
+      function tally() {
+        var config = cfg();
+        var qList = config.questions;
+        var score = { A: 0, B: 0, C: 0, D: 0 };
+        answers.forEach(function (choice, i) {
+          if (choice == null || !qList[i] || !qList[i].opts[choice]) return;
+          var w = qList[i].opts[choice].w;
+          Object.keys(w).forEach(function (k) {
+            if (score[k] == null) score[k] = 0;
+            score[k] += w[k];
+          });
+        });
+        var order = config.order || ["A", "B", "C", "D"];
+        var ranked = order.slice().sort(function (x, y) {
+          if (score[y] !== score[x]) return score[y] - score[x];
+          return order.indexOf(x) - order.indexOf(y);
+        });
+        return { score: score, top: ranked[0], second: ranked[1] };
+      }
+
+      function finish() {
+        var config = cfg();
+        var res = tally();
+        var type = config.types[res.top];
+        var second = config.types[res.second];
+        var showSecond = res.score[res.second] > 0 && res.score[res.top] - res.score[res.second] <= 3;
+
+        current = { type: type, second: showSecond ? second : null, config: config };
+        paintResult(current.type, current.second, config);
+        saveLast({
+          quiz: activeId,
+          type: current.type.id,
+          second: current.second ? current.second.id : null
+        });
+
+        el.pFill.style.width = "100%";
+        el.pBunny.style.left = "100%";
+        show("screenResult");
+        toTop();
+      }
+
+      function paintResult(type, second, config) {
+        config = config || cfg();
+
+        if (config.charMode === "svg") {
+          el.charHolder.innerHTML = "";
+          fromTemplate("tpl-" + type.id, el.charHolder);
+        } else {
+          setCharEmoji(type.emoji);
+        }
+        popChar();
+        setBubble(type.emoji + " " + type.name);
+
+        if (el.rStamp) el.rStamp.textContent = config.stamp;
+        el.rName.textContent = type.name;
+        el.rQuote.textContent = type.quote;
+        el.rDesc.textContent = type.desc;
+
+        el.rTags.innerHTML = "";
+        (type.tags || []).forEach(function (tag) {
+          var s = document.createElement("span");
+          s.className = "tag";
+          s.textContent = tag;
+          el.rTags.appendChild(s);
+        });
+
+        el.rRx.innerHTML = "";
+        (type.rx || []).forEach(function (line) {
+          var li = document.createElement("li");
+          li.textContent = line;
+          el.rRx.appendChild(li);
+        });
+
+        paintItem(type, config);
+
+        if (second) {
+          el.rSecond.hidden = false;
+          el.rSecond.textContent = (config.secondLabel || "은근한 부캐") + ": ";
+          var b = document.createElement("b");
+          b.textContent = second.name;
+          el.rSecond.appendChild(b);
+        } else {
+          el.rSecond.hidden = true;
+        }
+
+        el.copyFallback.hidden = true;
+      }
+
+      function paintItem(type, config) {
+        config = config || cfg();
+        el.rItem.innerHTML = "";
+
+        if (config.askPrompt && el.itemAskBtn) {
+          el.itemAskBtn.href = "prompt:" + config.askPrompt;
+        }
+
+        var label = document.createElement("p");
+        label.className = "item-label";
+        label.textContent = config.itemLabel || "이 유형에게 잘 맞는 추천템";
+
+        if (type.item) {
+          var row = document.createElement("div");
+          row.className = "item-row";
+
+          var info = document.createElement("div");
+          var name = document.createElement("p");
+          name.className = "item-name";
+          name.textContent = type.item.name;
+          var price = document.createElement("p");
+          price.className = "item-price";
+          price.textContent = type.item.price;
+          info.appendChild(name);
+          info.appendChild(price);
+
+          var buy = document.createElement("a");
+          buy.className = "btn buy";
+          buy.href = type.item.url;
+          buy.target = "_blank";
+          buy.rel = "noopener sponsored";
+          buy.textContent = "쿠팡에서 보기 →";
+
+          row.appendChild(info);
+          row.appendChild(buy);
+
+          var note = document.createElement("p");
+          note.className = "item-note";
+          note.textContent = type.item.note;
+
+          if (el.itemAskBtn) el.itemAskBtn.hidden = true;
+          el.rItem.appendChild(label);
+          el.rItem.appendChild(row);
+          el.rItem.appendChild(note);
+
+          var aff = document.createElement("p");
+          aff.className = "item-note";
+          aff.textContent = "이 링크는 쿠팡 파트너스 활동의 일환으로, 일정액의 수수료를 제공받습니다.";
+          el.rItem.appendChild(aff);
+        } else {
+          var pend = document.createElement("p");
+          pend.className = "item-pending";
+          pend.textContent = "🛒 이 유형 추천템은 다음 편에서 공개돼요. 조금만 기다려 주세요!";
+
+          el.rItem.appendChild(label);
+          el.rItem.appendChild(pend);
+
+          if (el.itemAskBtn) el.itemAskBtn.hidden = false;
+        }
+      }
+
+      /* ---------- copy ---------- */
+      function resultText(type, second, config) {
+        config = config || cfg();
+        var lines = [];
+        lines.push(config.copyTitle);
+        lines.push("");
+        lines.push("나의 유형: " + type.name);
+        lines.push(type.quote);
+        lines.push("");
+        lines.push(type.desc);
+        lines.push("");
+        lines.push("💊 오늘의 처방");
+        (type.rx || []).forEach(function (r, i) { lines.push((i + 1) + ". " + r); });
+        if (second) {
+          lines.push("");
+          lines.push((config.secondLabel || "은근한 부캐") + ": " + second.name);
+        }
+        lines.push("");
+        (config.copyFooter || []).forEach(function (line) { lines.push(line); });
+        return lines.join("\n");
+      }
+
+      /* 브라우저에서 결과를 클립보드로 넘기고, 안 되면 직접 고를 수 있게 펼칩니다. */
+      function copyResult() {
+        if (!current) return;
+        var text = resultText(current.type, current.second, current.config);
+
+        function reveal() {
+          el.copyArea.value = text;
+          el.copyFallback.hidden = false;
+          try {
+            el.copyArea.scrollIntoView({ block: "center", behavior: "smooth" });
+          } catch (e) { /* noop */ }
+        }
+        reveal();
+        toast("아래 글을 길게 눌러 복사해 주세요");
+      }
+
+      /* ---------- saved last result (quiz:last) ---------- */
+      function saveLast(obj) {
+        try {
+          obj.at = Date.now();
+          localStorage.setItem("quiz:last", JSON.stringify(obj));
+        } catch (e) { /* 저장 실패는 무시 */ }
+      }
+
+      function readLast() {
+        try {
+          var raw = localStorage.getItem("quiz:last");
+          if (!raw) return null;
+          var obj = JSON.parse(raw);
+          if (!obj || !obj.type) return null;
+
+          var quizId = obj.quiz && QUIZ_CONFIGS[obj.quiz] ? obj.quiz : "mental";
+          var config = QUIZ_CONFIGS[quizId];
+          var type = config.types[obj.type];
+          if (!type) return null;   /* 예전 저장값이 지금 없는 유형이면 무시 */
+          var second = obj.second && config.types[obj.second] ? config.types[obj.second] : null;
+
+          return { quiz: quizId, type: type, second: second, config: config };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      /* ---------- events ---------- */
+      el.hubBackFromIntro.addEventListener("click", function () {
+        showHub("…오늘은 어떤 테스트 해 볼까요?");
+      });
+      el.hubBackFromResult.addEventListener("click", function () {
+        showHub("…또 해 볼 테스트 있나요?");
+      });
+
+      el.startBtn.addEventListener("click", start);
+
+      el.backBtn.addEventListener("click", function () {
+        if (idx === 0 || el.opts.dataset.busy === "1") return;
+        idx -= 1;
+        renderQuestion();
+      });
+
+      el.retryBtn.addEventListener("click", start);
+      el.copyBtn.addEventListener("click", copyResult);
+
+      el.lastBtn.addEventListener("click", function () {
+        var last = readLast();
+        if (!last || last.quiz !== activeId) return;
+        current = { type: last.type, second: last.second, config: last.config };
+        paintResult(last.type, last.second, last.config);
+        show("screenResult");
+        toTop();
+      });
+
+      /* ---------- init ---------- */
+      buildHub();
+      showHub("…오늘은 어떤 테스트 해 볼까요?");
+    })();
+  </script>
+</body>
+</html>
