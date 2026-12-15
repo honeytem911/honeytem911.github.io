@@ -103,6 +103,13 @@ footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
   padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
 @media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
 </style>
 </head>
@@ -282,20 +289,32 @@ Mireu Studio는 인쇄용 컬러링 도안을 파는 작은 스토어입니다. 
 <script>
 (function(){
   var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
-  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},1800);}
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
   function fallback(t){
     var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
-    document.body.appendChild(ta);ta.select();
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
     var ok=false;try{ok=document.execCommand('copy');}catch(e){}
     document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
   }
   btn.addEventListener('click',function(){
     var t=document.getElementById('src').textContent;
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(t).then(function(){say('복사됐어요. 티스토리에 붙여넣으세요.');},
-        function(){say(fallback(t)?'복사됐어요.':'복사가 막혔어요. 길게 눌러 선택하세요.');});
-    } else { say(fallback(t)?'복사됐어요.':'복사가 막혔어요.'); }
+        function(){ if(fallback(t)){say('복사됐어요. 티스토리에 붙여넣으세요.');} else {say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { say('아래 칸에서 복사해 주세요.');sheet(t); }
   });
+  document.body.setAttribute('data-copy', 'ready');
 })();
 </script>
 </body>
