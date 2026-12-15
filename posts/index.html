@@ -146,6 +146,30 @@ footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(
 .shelf a small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
 .shelf .r{color:var(--faint)}
 h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:26px 0 0}
+.secn{font-weight:800;letter-spacing:0;font-size:.72rem;color:var(--faint);margin-left:6px}
+.sgrid{display:grid;gap:12px;margin:12px 0 0}
+.series{display:block;text-decoration:none;background:var(--sheet);border:1px solid var(--rule2);
+  border-left:3px solid #7a3f8f;border-radius:14px;padding:15px 15px 13px;box-shadow:var(--shadow)}
+.s-head{display:flex;align-items:center;gap:8px}
+.badge.novel{background:rgba(122,63,143,.12);color:#7a3f8f}
+@media (prefers-color-scheme: dark){ .badge.novel{background:rgba(198,140,220,.18);color:#d6a8e6} }
+.s-no{font-size:.68rem;font-weight:800;color:var(--faint);margin-left:auto}
+.s-title{font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;font-size:1.1rem;font-weight:900;
+  line-height:1.45;letter-spacing:-.02em;margin:9px 0 0}
+.s-genre{font-size:.74rem;font-weight:800;color:#7a3f8f;margin:6px 0 0}
+@media (prefers-color-scheme: dark){ .s-genre{color:#d6a8e6} }
+.s-lead{font-size:.85rem;line-height:1.68;color:var(--ink2);margin:7px 0 0;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.s-eps{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px;margin:12px 0 0}
+.s-eps a{display:flex;align-items:center;gap:7px;flex:1 1 0;min-width:130px;text-decoration:none;
+  border:1px solid var(--rule2);border-radius:10px;padding:8px 10px;background:var(--paper)}
+.s-eps a:hover{border-color:#7a3f8f}
+.epno{font-size:.68rem;font-weight:900;border-radius:5px;padding:2px 6px;background:rgba(122,63,143,.12);color:#7a3f8f}
+@media (prefers-color-scheme: dark){ .epno{background:rgba(198,140,220,.18);color:#d6a8e6} }
+.ept{font-size:.78rem;font-weight:800;line-height:1.3;flex:1;min-width:0;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.epm{font-size:.66rem;font-weight:700;color:var(--faint);white-space:nowrap}
+.eparrow{align-self:center;color:var(--faint);font-size:.8rem;font-weight:800}
 </style>
 </head>
 <body>
@@ -160,15 +184,16 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
     <p class="mh-kicker">DAILY RECORD · 2026</p>
     <h1 class="mh-title">게시판</h1>
     <p class="mh-sub">매일 아침 세 편 — 오늘의 이슈, 부산 유아교육, 그리고 만든 것들의 기록</p>
-    <div class="mh-rule mono">2026.12.15 발행 · 3편</div>
+    <div class="mh-rule mono">2026.12.15 · 글 3편 + 웹소설 4편 8화</div>
   </header>
 
   <div class="tabs" role="group" aria-label="게시판 카테고리">
     <button type="button" data-cat="all" aria-pressed="true">전체</button>
     <button type="button" data-cat="issue" aria-pressed="false">📰 이슈 게시판</button>
     <button type="button" data-cat="works" aria-pressed="false">📂 작업물 게시판</button>
+    <button type="button" data-cat="novel" aria-pressed="false">📚 웹소설 · 시리즈</button>
   </div>
-  <p class="count" id="count">3편</p>
+  <p class="count" id="count">글 3편 · 웹소설 4편(8화)</p>
 
   <main class="list" id="list">
     <a class="card issue" href="2026-12-15-morning-briefing.html" data-cat="issue">
@@ -203,8 +228,58 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
     </a>
   </main>
 
+  <section id="novel" aria-labelledby="novel-h">
+    <h2 class="sec" id="novel-h">📚 웹소설 · 시리즈<span class="secn mono">4편 · 8화</span></h2>
+    <div class="sgrid">
+      <article class="series" data-cat="novel">
+        <div class="s-head"><span class="badge novel">📚 웹소설 · 시리즈</span><span class="s-no mono">시리즈 01</span></div>
+        <h3 class="s-title">🔥 버린 건 너인데, 왜 내 발밑에서 울어?</h3>
+        <p class="s-genre">현대 로맨스 · 복수 · 사이다</p>
+        <p class="s-lead">7년을 갈아 넣어 남편을 성공시킨 밤, 그가 나에게 던진 건 이혼 서류 한 장이었다. 그 서류에 도장을 찍지도 못한 새벽, 재계 1위 태강그룹의 비서실장이 빗속에서 내 앞에 무릎을 꿇었다. "아가씨, 이제 돌아오십시오."</p>
+        <div class="s-eps">
+          <a href="novel-01-01.html"><span class="epno mono">1화</span><span class="ept">1화. 계약 만료</span><span class="epm mono">3,104자</span></a>
+          <span class="eparrow" aria-hidden="true">→</span>
+          <a href="novel-01-02.html"><span class="epno mono">2화</span><span class="ept">2화. 삼백억의 주인</span><span class="epm mono">3,154자</span></a>
+        </div>
+      </article>
+      <article class="series" data-cat="novel">
+        <div class="s-head"><span class="badge novel">📚 웹소설 · 시리즈</span><span class="s-no mono">시리즈 02</span></div>
+        <h3 class="s-title">👑 독배를 마신 밤, 폭군의 곁으로 돌아왔다</h3>
+        <p class="s-genre">동양풍 · 궁중 · 회귀 로판</p>
+        <p class="s-lead">믿었던 황제와 여동생에게 독을 마시고 피를 토하며 죽던 폐후가 눈을 뜨니, 혼례 전날 밤이었다. 이번 생에 그녀가 먼저 찾아간 곳은 황제의 침전이 아니라, 적국의 미친 왕자가 사슬에 묶여 있던 폐궁이었다.</p>
+        <div class="s-eps">
+          <a href="novel-02-01.html"><span class="epno mono">1화</span><span class="ept">1화. 다시, 혼례 전날</span><span class="epm mono">3,111자</span></a>
+          <span class="eparrow" aria-hidden="true">→</span>
+          <a href="novel-02-02.html"><span class="epno mono">2화</span><span class="ept">2화. 붉은 봄</span><span class="epm mono">3,164자</span></a>
+        </div>
+      </article>
+      <article class="series" data-cat="novel">
+        <div class="s-head"><span class="badge novel">📚 웹소설 · 시리즈</span><span class="s-no mono">시리즈 03</span></div>
+        <h3 class="s-title">💔 이혼 서류에 도장 찍은 날, 그가 무릎을 꿇었다</h3>
+        <p class="s-genre">재벌 · 계약결혼 · 후회남</p>
+        <p class="s-lead">3년 계약의 마지막 1초에 그녀는 이혼 서류와 반지를 놓고 저택을 떠났다. 텅 빈 거실에 남은 손바닥만 한 상자 하나가, 그가 3년 동안 한 번도 보지 못한 진실을 쏟아냈다.</p>
+        <div class="s-eps">
+          <a href="novel-03-01.html"><span class="epno mono">1화</span><span class="ept">1화. 계약 만료</span><span class="epm mono">3,219자</span></a>
+          <span class="eparrow" aria-hidden="true">→</span>
+          <a href="novel-03-02.html"><span class="epno mono">2화</span><span class="ept">2화. 보호자 없는 사람</span><span class="epm mono">3,169자</span></a>
+        </div>
+      </article>
+      <article class="series" data-cat="novel">
+        <div class="s-head"><span class="badge novel">📚 웹소설 · 시리즈</span><span class="s-no mono">시리즈 04</span></div>
+        <h3 class="s-title">🥗 다이어트 일기, 인생역전</h3>
+        <p class="s-genre">다이어트 · 인생역전 · 실화체</p>
+        <p class="s-lead">친구 결혼식에서 "얘는 사진에서 빼 주세요"라는 말을 웃으면서 들어야 했던 날, 나는 집에 돌아와 라면 봉지를 뜯지 않고 노트를 폈다. 82.4kg에서 시작한 180일의 기록.</p>
+        <div class="s-eps">
+          <a href="novel-04-01.html"><span class="epno mono">1화</span><span class="ept">1화. 2026년 3월 14일, 첫 줄</span><span class="epm mono">2,729자</span></a>
+          <span class="eparrow" aria-hidden="true">→</span>
+          <a href="novel-04-02.html"><span class="epno mono">2화</span><span class="ept">2화. 10월 17일, 하객 명단</span><span class="epm mono">2,941자</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <div class="note">
-    <b>티스토리에 같이 올리시나요?</b> 글마다 아래 <b>📋 티스토리용 원고 복사</b> 버튼이 있습니다. 누르면 제목·카테고리·본문·해시태그까지 서식 없이 복사되고, 티스토리 글쓰기 화면에 그대로 붙여넣으면 됩니다. 사진은 따로 올리셔야 합니다.
+    <b>티스토리·포스타입에 같이 올리시나요?</b> 이슈·작업물 글에는 <b>📋 티스토리용 원고 복사</b>, 웹소설 회차에는 <b>📋 포스타입·티스토리 복사</b> 버튼이 있습니다. 누르면 제목·회차·본문·해시태그까지 서식 없이 복사되고, 글쓰기 화면에 그대로 붙여넣으면 됩니다. 사진은 따로 올리셔야 합니다.
   </div>
 
   <h2 class="sec">다른 곳으로</h2>
@@ -223,21 +298,27 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
 <script>
 (function(){
   var btns=[].slice.call(document.querySelectorAll('.tabs button'));
-  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var cards=[].slice.call(document.querySelectorAll('.card, .series'));
   var count=document.getElementById('count');
+  var novelSec=document.getElementById('novel');
+  var novelCount=cards.filter(function(c){return c.classList.contains('series');}).length;
   function apply(cat){
-    var n=0;
+    var n=0, m=0;
     cards.forEach(function(c){
       var on=(cat==='all'||c.getAttribute('data-cat')===cat);
-      c.style.display=on?'':'none'; if(on)n++;
+      c.style.display=on?'':'none';
+      if(on){ if(c.classList.contains('series')) m++; else n++; }
     });
-    count.textContent=n+(cat==='all'?'편':'편');
+    if(novelSec) novelSec.style.display=(cat==='all'||cat==='novel')?'':'none';
+    if(cat==='all'){ count.textContent='글 '+n+'편 · 웹소설 '+m+'편('+(m*2)+'화)'; }
+    else if(cat==='novel'){ count.textContent='웹소설 '+m+'편 · '+(m*2)+'화'; }
+    else { count.textContent=n+'편'; }
     btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-cat')===cat));});
     try{history.replaceState(null,'',cat==='all'?location.pathname:('#'+cat));}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-cat'));});});
   var h=(location.hash||'').replace('#','');
-  apply(h==='issue'||h==='works'?h:'all');
+  apply(h==='issue'||h==='works'||h==='novel'?h:'all');
 })();
 </script>
 </body>
