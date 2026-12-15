@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>HONEYTEM 꿀템 쇼룸</title>
-<meta name="description" content="영상에 나온 꿀템을 사진으로 한눈에. 크리스마스·육아·살림 아이템을 번호로 찾아보세요." />
+<meta name="description" content="영상에 나온 꿀템을 사진으로 한눈에. 크리스마스·육아·살림 아이템을 번호와 가격대로 찾아보세요." />
 <meta property="og:title" content="HONEYTEM 꿀템 쇼룸" />
-<meta property="og:description" content="영상에 나온 꿀템을 사진으로 한눈에. 번호로 찾아보세요." />
+<meta property="og:description" content="영상에 나온 꿀템을 사진으로 한눈에. 번호와 가격대로 찾아보세요." />
 <meta property="og:image" content="https://honeytem911.github.io/img/coupang-sprite.webp" />
 <meta name="theme-color" content="#FFF7EC" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#181310" media="(prefers-color-scheme: dark)" />
@@ -50,6 +50,7 @@
   .chips::-webkit-scrollbar{display:none}
   .chips button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:.79rem;font-weight:800;border-radius:999px;padding:6px 12px;cursor:pointer}
   .chips button[aria-pressed="true"]{background:var(--carrot);border-color:var(--carrot);color:#fff}
+  .chiplabel{flex:0 0 auto;align-self:center;font-size:.68rem;font-weight:900;letter-spacing:.04em;color:var(--ink2);opacity:.75;padding:0 2px 0 3px}
   .count{margin:7px 4px 0;font-size:.76rem;color:var(--ink2);font-weight:700}
 
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
@@ -70,9 +71,17 @@
   .meta{display:block;padding:9px 10px 12px}
   .nm{display:block;font-size:.9rem;font-weight:800;letter-spacing:-.01em;line-height:1.3;
       display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
-  .pr{display:block;margin-top:5px;font-size:.8rem;color:var(--ink2)}
-  .pr b{color:var(--carrot2);font-weight:900;font-size:.95rem;letter-spacing:-.01em}
-  .pr s{margin-left:5px;font-size:.72rem;opacity:.65}
+  .band{display:inline-block;margin-top:5px;font-size:.7rem;font-weight:900;letter-spacing:-.01em;border-radius:8px;padding:3px 8px;background:var(--chip);color:var(--ink2)}
+  .band.b1{background:#e5f5ed;color:#1c7955}
+  .band.b2{background:#fff0e0;color:#ab4f1a}
+  .band.b3{background:#efebfa;color:#5a46a5}
+  .band.b4{background:#fdeaea;color:#a33c3c}
+  @media (prefers-color-scheme: dark){
+    .band.b1{background:rgba(47,176,138,.18);color:#7fdabb}
+    .band.b2{background:rgba(255,148,104,.18);color:#ffb28a}
+    .band.b3{background:rgba(142,123,232,.20);color:#bdb1fa}
+    .band.b4{background:rgba(255,120,120,.18);color:#ffa3a3}
+  }
   .empty{grid-column:1/-1;text-align:center;padding:34px 10px;color:var(--ink2);font-size:.9rem}
 
   .cta{margin:20px 0 0;display:grid;gap:9px}
@@ -108,144 +117,152 @@
       <button type="button" data-tag="살림" aria-pressed="false">🏠 살림·생활</button>
       <button type="button" data-tag="선물" aria-pressed="false">🎁 선물</button>
     </div>
+    <div class="chips" id="bandChips" role="group" aria-label="가격대 빠른 선택">
+      <span class="chiplabel">가격대</span>
+      <button type="button" data-band="all" aria-pressed="true">가격 전체</button>
+      <button type="button" data-band="b1" aria-pressed="false">1만원 이하</button>
+      <button type="button" data-band="b2" aria-pressed="false">1~3만원대</button>
+      <button type="button" data-band="b3" aria-pressed="false">3~5만원대</button>
+      <button type="button" data-band="b4" aria-pressed="false">5만원 이상</button>
+    </div>
     <p class="count" id="count">31개 상품</p>
   </div>
 
   <main class="grid" id="grid">
 
-    <a class="card main" href="https://link.coupang.com/a/jptwiDbxhQ" target="_blank" rel="noopener sponsored" data-ep="1" data-tags="크리스마스 육아" data-search="1 01 ep1 글라스데코 창문 스티커 썬데코 아모스 크리스마스 육아 놀이">
+    <a class="card main" href="https://link.coupang.com/a/jptwiDbxhQ" target="_blank" rel="noopener sponsored" data-ep="1" data-band="b2" data-tags="크리스마스 육아" data-search="1 01 ep1 글라스데코 창문 스티커 썬데코 아모스 크리스마스 육아 놀이">
       <span class="thumb"><span class="ph" role="img" aria-label="글라스데코 세트" style="background-position:0% 0%"></span><span class="num">#01</span></span>
-      <span class="meta"><span class="nm">글라스데코 세트</span><span class="pr"><b>10,960원</b><s>13,000원</s></span></span>
+      <span class="meta"><span class="nm">글라스데코 세트</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrRRVkhCWO" target="_blank" rel="noopener sponsored" data-ep="1" data-tags="크리스마스 육아" data-search="1 01 ep1 창문 정전기 스티커 조아조아 크리스마스 30종">
+    <a class="card" href="https://link.coupang.com/a/jrRRVkhCWO" target="_blank" rel="noopener sponsored" data-ep="1" data-band="b2" data-tags="크리스마스 육아" data-search="1 01 ep1 창문 정전기 스티커 조아조아 크리스마스 30종">
       <span class="thumb"><span class="ph" role="img" aria-label="창문 정전기 스티커" style="background-position:20% 0%"></span><span class="num">#01</span></span>
-      <span class="meta"><span class="nm">창문 정전기 스티커</span><span class="pr"><b>12,250원</b></span></span>
+      <span class="meta"><span class="nm">창문 정전기 스티커</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrRTIYjIT6" target="_blank" rel="noopener sponsored" data-ep="1" data-tags="크리스마스 육아" data-search="1 01 ep1 미술 앞치마 토시 아트조이 어린이 물감놀이">
+    <a class="card" href="https://link.coupang.com/a/jrRTIYjIT6" target="_blank" rel="noopener sponsored" data-ep="1" data-band="b1" data-tags="크리스마스 육아" data-search="1 01 ep1 미술 앞치마 토시 아트조이 어린이 물감놀이">
       <span class="thumb"><span class="ph" role="img" aria-label="미술 앞치마 세트" style="background-position:40% 0%"></span><span class="num">#01</span></span>
-      <span class="meta"><span class="nm">미술 앞치마 세트</span><span class="pr"><b>6,900원</b></span></span>
+      <span class="meta"><span class="nm">미술 앞치마 세트</span><span class="band b1">1만원 이하</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/jpKDXDIbiS" target="_blank" rel="noopener sponsored" data-ep="2" data-tags="육아 살림" data-search="2 02 ep2 물병 물통 350ml 코멧 눈금 4개">
+    <a class="card main" href="https://link.coupang.com/a/jpKDXDIbiS" target="_blank" rel="noopener sponsored" data-ep="2" data-band="b1" data-tags="육아 살림" data-search="2 02 ep2 물병 물통 350ml 코멧 눈금 4개">
       <span class="thumb"><span class="ph" role="img" aria-label="눈금 물병 4개" style="background-position:60% 0%"></span><span class="num">#02</span></span>
-      <span class="meta"><span class="nm">눈금 물병 4개</span><span class="pr"><b>8,790원</b><s>12,800원</s></span></span>
+      <span class="meta"><span class="nm">눈금 물병 4개</span><span class="band b1">1만원 이하</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrRVlTzgei" target="_blank" rel="noopener sponsored" data-ep="2" data-tags="육아 살림" data-search="2 02 ep2 물병 세척 스펀지 브러쉬 올릭 2개">
+    <a class="card" href="https://link.coupang.com/a/jrRVlTzgei" target="_blank" rel="noopener sponsored" data-ep="2" data-band="b1" data-tags="육아 살림" data-search="2 02 ep2 물병 세척 스펀지 브러쉬 올릭 2개">
       <span class="thumb"><span class="ph" role="img" aria-label="물병 세척 브러쉬" style="background-position:80% 0%"></span><span class="num">#02</span></span>
-      <span class="meta"><span class="nm">물병 세척 브러쉬</span><span class="pr"><b>3,960원</b></span></span>
+      <span class="meta"><span class="nm">물병 세척 브러쉬</span><span class="band b1">1만원 이하</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrRXOchyii" target="_blank" rel="noopener sponsored" data-ep="2" data-tags="육아 살림" data-search="2 02 ep2 이름스티커 방수 네임코코 A4 어린이집">
+    <a class="card" href="https://link.coupang.com/a/jrRXOchyii" target="_blank" rel="noopener sponsored" data-ep="2" data-band="b1" data-tags="육아 살림" data-search="2 02 ep2 이름스티커 방수 네임코코 A4 어린이집">
       <span class="thumb"><span class="ph" role="img" aria-label="방수 이름스티커" style="background-position:100% 0%"></span><span class="num">#02</span></span>
-      <span class="meta"><span class="nm">방수 이름스티커</span><span class="pr"><b>8,900원</b></span></span>
+      <span class="meta"><span class="nm">방수 이름스티커</span><span class="band b1">1만원 이하</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/jpKCeAKttA" target="_blank" rel="noopener sponsored" data-ep="3" data-tags="살림" data-search="3 03 ep3 모니터암 모니터 세로 2단 엔산마운트 책상정리 재택근무">
+    <a class="card main" href="https://link.coupang.com/a/jpKCeAKttA" target="_blank" rel="noopener sponsored" data-ep="3" data-band="b4" data-tags="살림" data-search="3 03 ep3 모니터암 모니터 세로 2단 엔산마운트 책상정리 재택근무">
       <span class="thumb"><span class="ph" role="img" aria-label="세로 2단 모니터암" style="background-position:0% 20%"></span><span class="num">#03</span></span>
-      <span class="meta"><span class="nm">세로 2단 모니터암</span><span class="pr"><b>52,110원</b></span></span>
+      <span class="meta"><span class="nm">세로 2단 모니터암</span><span class="band b4">5만원 이상</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrRZlOLnVY" target="_blank" rel="noopener sponsored" data-ep="3" data-tags="살림" data-search="3 03 ep3 선정리 트레이 케이블 덱스탑 책상정리">
+    <a class="card" href="https://link.coupang.com/a/jrRZlOLnVY" target="_blank" rel="noopener sponsored" data-ep="3" data-band="b2" data-tags="살림" data-search="3 03 ep3 선정리 트레이 케이블 덱스탑 책상정리">
       <span class="thumb"><span class="ph" role="img" aria-label="선정리 트레이" style="background-position:20% 20%"></span><span class="num">#03</span></span>
-      <span class="meta"><span class="nm">선정리 트레이</span><span class="pr"><b>18,400원</b></span></span>
+      <span class="meta"><span class="nm">선정리 트레이</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrR0UAlmdo" target="_blank" rel="noopener sponsored" data-ep="3" data-tags="살림" data-search="3 03 ep3 장패드 데스크 아이리버 대형 게이밍">
+    <a class="card" href="https://link.coupang.com/a/jrR0UAlmdo" target="_blank" rel="noopener sponsored" data-ep="3" data-band="b2" data-tags="살림" data-search="3 03 ep3 장패드 데스크 아이리버 대형 게이밍">
       <span class="thumb"><span class="ph" role="img" aria-label="대형 데스크 장패드" style="background-position:40% 20%"></span><span class="num">#03</span></span>
-      <span class="meta"><span class="nm">대형 데스크 장패드</span><span class="pr"><b>18,080원</b></span></span>
+      <span class="meta"><span class="nm">대형 데스크 장패드</span><span class="band b2">1~3만원대</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/jrpmO5FNMy" target="_blank" rel="noopener sponsored" data-ep="4" data-tags="육아 살림" data-search="4 04 ep4 매트리스 메모리폼 싱글 아이침대 지누스 그린티">
+    <a class="card main" href="https://link.coupang.com/a/jrpmO5FNMy" target="_blank" rel="noopener sponsored" data-ep="4" data-band="b4" data-tags="육아 살림" data-search="4 04 ep4 매트리스 메모리폼 싱글 아이침대 지누스 그린티">
       <span class="thumb"><span class="ph" role="img" aria-label="싱글 메모리폼 매트리스" style="background-position:60% 20%"></span><span class="num">#04</span></span>
-      <span class="meta"><span class="nm">싱글 메모리폼 매트리스</span><span class="pr"><b>108,900원</b><s>207,900원</s></span></span>
+      <span class="meta"><span class="nm">싱글 메모리폼 매트리스</span><span class="band b4">5만원 이상</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrR2KUZZwz" target="_blank" rel="noopener sponsored" data-ep="4" data-tags="육아 살림" data-search="4 04 ep4 매트리스 커버 방수 코멧 화이트">
+    <a class="card" href="https://link.coupang.com/a/jrR2KUZZwz" target="_blank" rel="noopener sponsored" data-ep="4" data-band="b1" data-tags="육아 살림" data-search="4 04 ep4 매트리스 커버 방수 코멧 화이트">
       <span class="thumb"><span class="ph" role="img" aria-label="방수 매트리스 커버" style="background-position:80% 20%"></span><span class="num">#04</span></span>
-      <span class="meta"><span class="nm">방수 매트리스 커버</span><span class="pr"><b>7,750원</b></span></span>
+      <span class="meta"><span class="nm">방수 매트리스 커버</span><span class="band b1">1만원 이하</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrR4nQBKCa" target="_blank" rel="noopener sponsored" data-ep="4" data-tags="육아 살림" data-search="4 04 ep4 무드등 토끼 말랑 컴포어 LED 실리콘">
+    <a class="card" href="https://link.coupang.com/a/jrR4nQBKCa" target="_blank" rel="noopener sponsored" data-ep="4" data-band="b2" data-tags="육아 살림" data-search="4 04 ep4 무드등 토끼 말랑 컴포어 LED 실리콘">
       <span class="thumb"><span class="ph" role="img" aria-label="토끼 무드등" style="background-position:100% 20%"></span><span class="num">#04</span></span>
-      <span class="meta"><span class="nm">토끼 무드등</span><span class="pr"><b>15,800원</b></span></span>
+      <span class="meta"><span class="nm">토끼 무드등</span><span class="band b2">1~3만원대</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/jrppphXV92" target="_blank" rel="noopener sponsored" data-ep="5" data-tags="살림" data-search="5 05 ep5 수납선반 앵글선반 4단 베란다 정리 흰색">
+    <a class="card main" href="https://link.coupang.com/a/jrppphXV92" target="_blank" rel="noopener sponsored" data-ep="5" data-band="b3" data-tags="살림" data-search="5 05 ep5 수납선반 앵글선반 4단 베란다 정리 흰색">
       <span class="thumb"><span class="ph" role="img" aria-label="4단 수납선반" style="background-position:0% 40%"></span><span class="num">#05</span></span>
-      <span class="meta"><span class="nm">4단 수납선반</span><span class="pr"><b>42,900원</b><s>58,900원</s></span></span>
+      <span class="meta"><span class="nm">4단 수납선반</span><span class="band b3">3~5만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrR5XaFW4i" target="_blank" rel="noopener sponsored" data-ep="5" data-tags="살림" data-search="5 05 ep5 바스켓 다용도 정리함 코멧 6개">
+    <a class="card" href="https://link.coupang.com/a/jrR5XaFW4i" target="_blank" rel="noopener sponsored" data-ep="5" data-band="b1" data-tags="살림" data-search="5 05 ep5 바스켓 다용도 정리함 코멧 6개">
       <span class="thumb"><span class="ph" role="img" aria-label="다용도 바스켓 6개" style="background-position:20% 40%"></span><span class="num">#05</span></span>
-      <span class="meta"><span class="nm">다용도 바스켓 6개</span><span class="pr"><b>6,970원</b></span></span>
+      <span class="meta"><span class="nm">다용도 바스켓 6개</span><span class="band b1">1만원 이하</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jrR7xFY4EC" target="_blank" rel="noopener sponsored" data-ep="5" data-tags="살림" data-search="5 05 ep5 라벨 스티커 방수 지음앤 정리">
+    <a class="card" href="https://link.coupang.com/a/jrR7xFY4EC" target="_blank" rel="noopener sponsored" data-ep="5" data-band="b1" data-tags="살림" data-search="5 05 ep5 라벨 스티커 방수 지음앤 정리">
       <span class="thumb"><span class="ph" role="img" aria-label="방수 라벨 스티커" style="background-position:40% 40%"></span><span class="num">#05</span></span>
-      <span class="meta"><span class="nm">방수 라벨 스티커</span><span class="pr"><b>5,900원</b></span></span>
+      <span class="meta"><span class="nm">방수 라벨 스티커</span><span class="band b1">1만원 이하</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/js4DrQieZw" target="_blank" rel="noopener sponsored" data-ep="6" data-tags="크리스마스" data-search="6 06 ep6 트리 크리스마스트리 솔트리 120cm 하우쎈스 반자동">
+    <a class="card main" href="https://link.coupang.com/a/js4DrQieZw" target="_blank" rel="noopener sponsored" data-ep="6" data-band="b3" data-tags="크리스마스" data-search="6 06 ep6 트리 크리스마스트리 솔트리 120cm 하우쎈스 반자동">
       <span class="thumb"><span class="ph" role="img" aria-label="반자동 솔트리 120cm" style="background-position:60% 40%"></span><span class="num">#06</span></span>
-      <span class="meta"><span class="nm">반자동 솔트리 120cm</span><span class="pr"><b>35,910원</b></span></span>
+      <span class="meta"><span class="nm">반자동 솔트리 120cm</span><span class="band b3">3~5만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/js4Gsl8rro" target="_blank" rel="noopener sponsored" data-ep="6" data-tags="크리스마스" data-search="6 06 ep6 트리전구 전구 LED 츄리구 200구 조명">
+    <a class="card" href="https://link.coupang.com/a/js4Gsl8rro" target="_blank" rel="noopener sponsored" data-ep="6" data-band="b2" data-tags="크리스마스" data-search="6 06 ep6 트리전구 전구 LED 츄리구 200구 조명">
       <span class="thumb"><span class="ph" role="img" aria-label="LED 트리전구 200구" style="background-position:80% 40%"></span><span class="num">#06</span></span>
-      <span class="meta"><span class="nm">LED 트리전구 200구</span><span class="pr"><b>18,700원</b></span></span>
+      <span class="meta"><span class="nm">LED 트리전구 200구</span><span class="band b2">1~3만원대</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/js4LzZdH64" target="_blank" rel="noopener sponsored" data-ep="7" data-tags="크리스마스 선물" data-search="7 07 ep7 홈파티 파티 풍선 세트 로엔드 크리스마스">
+    <a class="card main" href="https://link.coupang.com/a/js4LzZdH64" target="_blank" rel="noopener sponsored" data-ep="7" data-band="b2" data-tags="크리스마스 선물" data-search="7 07 ep7 홈파티 파티 풍선 세트 로엔드 크리스마스">
       <span class="thumb"><span class="ph" role="img" aria-label="파티 풍선 세트" style="background-position:100% 40%"></span><span class="num">#07</span></span>
-      <span class="meta"><span class="nm">파티 풍선 세트</span><span class="pr"><b>12,900원</b></span></span>
+      <span class="meta"><span class="nm">파티 풍선 세트</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/js4Oiayhk4" target="_blank" rel="noopener sponsored" data-ep="7" data-tags="크리스마스 선물" data-search="7 07 ep7 머리띠 뽀글이 양털 오소사소 5종 홈파티">
+    <a class="card" href="https://link.coupang.com/a/js4Oiayhk4" target="_blank" rel="noopener sponsored" data-ep="7" data-band="b2" data-tags="크리스마스 선물" data-search="7 07 ep7 머리띠 뽀글이 양털 오소사소 5종 홈파티">
       <span class="thumb"><span class="ph" role="img" aria-label="뽀글이 머리띠 5종" style="background-position:0% 60%"></span><span class="num">#07</span></span>
-      <span class="meta"><span class="nm">뽀글이 머리띠 5종</span><span class="pr"><b>12,900원</b></span></span>
+      <span class="meta"><span class="nm">뽀글이 머리띠 5종</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/js4QZbMJwG" target="_blank" rel="noopener sponsored" data-ep="7" data-tags="크리스마스 선물" data-search="7 07 ep7 테이블 세팅 파티해 셋팅 패키지 10인용 홈파티">
+    <a class="card" href="https://link.coupang.com/a/js4QZbMJwG" target="_blank" rel="noopener sponsored" data-ep="7" data-band="b2" data-tags="크리스마스 선물" data-search="7 07 ep7 테이블 세팅 파티해 셋팅 패키지 10인용 홈파티">
       <span class="thumb"><span class="ph" role="img" aria-label="파티 테이블 세팅" style="background-position:20% 60%"></span><span class="num">#07</span></span>
-      <span class="meta"><span class="nm">파티 테이블 세팅</span><span class="pr"><b>12,750원</b></span></span>
+      <span class="meta"><span class="nm">파티 테이블 세팅</span><span class="band b2">1~3만원대</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/jtS6GtFmeG" target="_blank" rel="noopener sponsored" data-ep="8" data-tags="육아 선물" data-search="8 08 ep8 자석블록 자석블럭 마그네틱타일 교구 미마루 100p">
+    <a class="card main" href="https://link.coupang.com/a/jtS6GtFmeG" target="_blank" rel="noopener sponsored" data-ep="8" data-band="b3" data-tags="육아 선물" data-search="8 08 ep8 자석블록 자석블럭 마그네틱타일 교구 미마루 100p">
       <span class="thumb"><span class="ph" role="img" aria-label="자석블록 100p" style="background-position:40% 60%"></span><span class="num">#08</span></span>
-      <span class="meta"><span class="nm">자석블록 100p</span><span class="pr"><b>45,000원</b><s>58,900원</s></span></span>
+      <span class="meta"><span class="nm">자석블록 100p</span><span class="band b3">3~5만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jtTaaxfkDk" target="_blank" rel="noopener sponsored" data-ep="8" data-tags="육아 선물" data-search="8 08 ep8 미니 자석블록 틴케이스 42p 미마루 휴대용">
+    <a class="card" href="https://link.coupang.com/a/jtTaaxfkDk" target="_blank" rel="noopener sponsored" data-ep="8" data-band="b2" data-tags="육아 선물" data-search="8 08 ep8 미니 자석블록 틴케이스 42p 미마루 휴대용">
       <span class="thumb"><span class="ph" role="img" aria-label="미니 자석블록 42p" style="background-position:60% 60%"></span><span class="num">#08</span></span>
-      <span class="meta"><span class="nm">미니 자석블록 42p</span><span class="pr"><b>19,700원</b><s>39,800원</s></span></span>
+      <span class="meta"><span class="nm">미니 자석블록 42p</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jtTceUlbmm" target="_blank" rel="noopener sponsored" data-ep="8" data-tags="육아 선물" data-search="8 08 ep8 자석블록 보관함 타일 교구 경찰 자동차">
+    <a class="card" href="https://link.coupang.com/a/jtTceUlbmm" target="_blank" rel="noopener sponsored" data-ep="8" data-band="b2" data-tags="육아 선물" data-search="8 08 ep8 자석블록 보관함 타일 교구 경찰 자동차">
       <span class="thumb"><span class="ph" role="img" aria-label="자석블록 보관함" style="background-position:80% 60%"></span><span class="num">#08</span></span>
-      <span class="meta"><span class="nm">자석블록 보관함</span><span class="pr"><b>17,200원</b><s>36,800원</s></span></span>
+      <span class="meta"><span class="nm">자석블록 보관함</span><span class="band b2">1~3만원대</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/jtTdQTGx9o" target="_blank" rel="noopener sponsored" data-ep="9" data-tags="육아 선물" data-search="9 09 ep9 주방놀이 소꿉놀이 물나오는 키저스 쁘띠쉐프">
+    <a class="card main" href="https://link.coupang.com/a/jtTdQTGx9o" target="_blank" rel="noopener sponsored" data-ep="9" data-band="b3" data-tags="육아 선물" data-search="9 09 ep9 주방놀이 소꿉놀이 물나오는 키저스 쁘띠쉐프">
       <span class="thumb"><span class="ph" role="img" aria-label="물 나오는 주방놀이" style="background-position:100% 60%"></span><span class="num">#09</span></span>
-      <span class="meta"><span class="nm">물 나오는 주방놀이</span><span class="pr"><b>39,600원</b><s>59,000원</s></span></span>
+      <span class="meta"><span class="nm">물 나오는 주방놀이</span><span class="band b3">3~5만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jtTeM1TXcy" target="_blank" rel="noopener sponsored" data-ep="9" data-tags="육아 선물" data-search="9 09 ep9 과일 자르기 소꿉놀이 플레이맥스 세트">
+    <a class="card" href="https://link.coupang.com/a/jtTeM1TXcy" target="_blank" rel="noopener sponsored" data-ep="9" data-band="b2" data-tags="육아 선물" data-search="9 09 ep9 과일 자르기 소꿉놀이 플레이맥스 세트">
       <span class="thumb"><span class="ph" role="img" aria-label="과일 자르기 소꿉놀이" style="background-position:0% 80%"></span><span class="num">#09</span></span>
-      <span class="meta"><span class="nm">과일 자르기 소꿉놀이</span><span class="pr"><b>15,900원</b><s>30,000원</s></span></span>
+      <span class="meta"><span class="nm">과일 자르기 소꿉놀이</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/jtTfCqs8Zg" target="_blank" rel="noopener sponsored" data-ep="9" data-tags="육아 선물" data-search="9 09 ep9 양념소스 세트 꼬마 캐스비 소꿉놀이">
+    <a class="card" href="https://link.coupang.com/a/jtTfCqs8Zg" target="_blank" rel="noopener sponsored" data-ep="9" data-band="b2" data-tags="육아 선물" data-search="9 09 ep9 양념소스 세트 꼬마 캐스비 소꿉놀이">
       <span class="thumb"><span class="ph" role="img" aria-label="꼬마 양념소스 세트" style="background-position:20% 80%"></span><span class="num">#09</span></span>
-      <span class="meta"><span class="nm">꼬마 양념소스 세트</span><span class="pr"><b>16,740원</b><s>26,400원</s></span></span>
+      <span class="meta"><span class="nm">꼬마 양념소스 세트</span><span class="band b2">1~3만원대</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/juKK0eOWxU" target="_blank" rel="noopener sponsored" data-ep="10" data-tags="크리스마스 선물" data-search="10 10 ep10 벽트리 펠트 트리 DIY 115cm 전구 좁은집 원룸">
+    <a class="card main" href="https://link.coupang.com/a/juKK0eOWxU" target="_blank" rel="noopener sponsored" data-ep="10" data-band="b2" data-tags="크리스마스 선물" data-search="10 10 ep10 벽트리 펠트 트리 DIY 115cm 전구 좁은집 원룸">
       <span class="thumb"><span class="ph" role="img" aria-label="115cm 펠트 벽트리" style="background-position:40% 80%"></span><span class="num">#10</span></span>
-      <span class="meta"><span class="nm">115cm 펠트 벽트리</span><span class="pr"><b>14,900원</b><s>20,000원</s></span></span>
+      <span class="meta"><span class="nm">115cm 펠트 벽트리</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/juKMLSe8oS" target="_blank" rel="noopener sponsored" data-ep="10" data-tags="크리스마스 선물" data-search="10 10 ep10 펠트 장식 만들기 키트 로열스테디 4개 DIY">
+    <a class="card" href="https://link.coupang.com/a/juKMLSe8oS" target="_blank" rel="noopener sponsored" data-ep="10" data-band="b1" data-tags="크리스마스 선물" data-search="10 10 ep10 펠트 장식 만들기 키트 로열스테디 4개 DIY">
       <span class="thumb"><span class="ph" role="img" aria-label="펠트 장식 키트 4개" style="background-position:60% 80%"></span><span class="num">#10</span></span>
-      <span class="meta"><span class="nm">펠트 장식 키트 4개</span><span class="pr"><b>6,700원</b></span></span>
+      <span class="meta"><span class="nm">펠트 장식 키트 4개</span><span class="band b1">1만원 이하</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/juKN372P3Q" target="_blank" rel="noopener sponsored" data-ep="10" data-tags="크리스마스 선물" data-search="10 10 ep10 루돌프 가랜드 프렌티 벽장식">
+    <a class="card" href="https://link.coupang.com/a/juKN372P3Q" target="_blank" rel="noopener sponsored" data-ep="10" data-band="b1" data-tags="크리스마스 선물" data-search="10 10 ep10 루돌프 가랜드 프렌티 벽장식">
       <span class="thumb"><span class="ph" role="img" aria-label="루돌프 가랜드" style="background-position:80% 80%"></span><span class="num">#10</span></span>
-      <span class="meta"><span class="nm">루돌프 가랜드</span><span class="pr"><b>3,500원</b><s>20,000원</s></span></span>
+      <span class="meta"><span class="nm">루돌프 가랜드</span><span class="band b1">1만원 이하</span></span>
     </a>
 
-    <a class="card main" href="https://link.coupang.com/a/juKQYtsMRE" target="_blank" rel="noopener sponsored" data-ep="11" data-tags="육아 크리스마스 선물" data-search="11 11 ep11 잠옷 내의 파자마 루돌프 9부 유니프랜드 아동">
+    <a class="card main" href="https://link.coupang.com/a/juKQYtsMRE" target="_blank" rel="noopener sponsored" data-ep="11" data-band="b2" data-tags="육아 크리스마스 선물" data-search="11 11 ep11 잠옷 내의 파자마 루돌프 9부 유니프랜드 아동">
       <span class="thumb"><span class="ph" role="img" aria-label="루돌프 9부 내의" style="background-position:100% 80%"></span><span class="num">#11</span></span>
-      <span class="meta"><span class="nm">루돌프 9부 내의</span><span class="pr"><b>11,300원</b><s>11,900원</s></span></span>
+      <span class="meta"><span class="nm">루돌프 9부 내의</span><span class="band b2">1~3만원대</span></span>
     </a>
-    <a class="card" href="https://link.coupang.com/a/juKS5LKZvo" target="_blank" rel="noopener sponsored" data-ep="11" data-tags="육아 크리스마스 선물" data-search="11 11 ep11 수면양말 양말 5켤레 여성 선물 쇼핑백 겨울">
+    <a class="card" href="https://link.coupang.com/a/juKS5LKZvo" target="_blank" rel="noopener sponsored" data-ep="11" data-band="b2" data-tags="육아 크리스마스 선물" data-search="11 11 ep11 수면양말 양말 5켤레 여성 선물 쇼핑백 겨울">
       <span class="thumb"><span class="ph" role="img" aria-label="수면양말 5켤레" style="background-position:0% 100%"></span><span class="num">#11</span></span>
-      <span class="meta"><span class="nm">수면양말 5켤레</span><span class="pr"><b>12,900원</b><s>18,900원</s></span></span>
+      <span class="meta"><span class="nm">수면양말 5켤레</span><span class="band b2">1~3만원대</span></span>
     </a>
 
     <p class="empty" id="empty" hidden>검색 결과가 없어요 🐰<br>번호(1~11)나 다른 이름으로 찾아보세요.</p>
@@ -285,10 +302,12 @@
   var empty = document.getElementById("empty");
   var count = document.getElementById("count");
   var clearBtn = document.getElementById("clearBtn");
-  var chips = Array.prototype.slice.call(document.querySelectorAll("#chips button"));
+  var tagChips = Array.prototype.slice.call(document.querySelectorAll("#chips button"));
+  var bandChips = Array.prototype.slice.call(document.querySelectorAll("#bandChips button"));
   var cards = Array.prototype.slice.call(grid.querySelectorAll("a.card"));
   var total = cards.length;
   var activeTag = "all";
+  var activeBand = "all";
 
   function normalize(s){
     return (s || "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -300,25 +319,35 @@
     cards.forEach(function(card){
       var hay = normalize(card.getAttribute("data-search"));
       var tags = (card.getAttribute("data-tags") || "").split(" ");
+      var band = card.getAttribute("data-band") || "";
       var okTerm = !term || (numTerm ? parseInt(card.getAttribute("data-ep"), 10) === numTerm : hay.indexOf(term) !== -1);
       var okTag = activeTag === "all" || tags.indexOf(activeTag) !== -1;
-      var show = okTerm && okTag;
+      var okBand = activeBand === "all" || band === activeBand;
+      var show = okTerm && okTag && okBand;
       card.hidden = !show;
       if (show) shown++;
     });
+    var filtered = !!term || activeTag !== "all" || activeBand !== "all";
     empty.hidden = shown !== 0;
     clearBtn.hidden = !q.value;
-    count.textContent = (term || activeTag !== "all")
+    count.textContent = filtered
       ? shown + "개 찾았어요"
       : total + "개 상품 · 영상 " + new Set(cards.map(function(c){ return c.getAttribute("data-ep"); })).size + "편";
   }
   q.addEventListener("input", apply);
   q.addEventListener("search", apply);
   clearBtn.addEventListener("click", function(){ q.value = ""; apply(); q.focus(); });
-  chips.forEach(function(btn){
+  tagChips.forEach(function(btn){
     btn.addEventListener("click", function(){
       activeTag = btn.getAttribute("data-tag");
-      chips.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      tagChips.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      apply();
+    });
+  });
+  bandChips.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      activeBand = btn.getAttribute("data-band");
+      bandChips.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
       apply();
     });
   });
