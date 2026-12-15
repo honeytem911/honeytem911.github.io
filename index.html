@@ -94,6 +94,13 @@
   footer .disc{display:block;background:var(--chip);border-radius:11px;padding:10px 11px;margin:0 0 11px;font-weight:700;color:var(--ink2);font-size:.71rem}
   footer a{color:var(--ink2)}
   .sns{display:flex;justify-content:center;gap:13px;margin:9px 0 5px;font-weight:800}
+  .boardnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 2px}
+  .boardnav a{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;background:var(--card);
+    border:1.5px solid var(--line);border-radius:13px;padding:11px 8px;font-size:.82rem;font-weight:900;color:var(--ink);box-shadow:var(--shadow)}
+  .boardnav a:active{transform:scale(.99)}
+  .boardnav a.iss{border-color:rgba(178,59,38,.35)}
+  .boardnav a.wrk{border-color:rgba(31,98,107,.35)}
+  .boardnav b{font-size:.95rem}
 </style>
 </head>
 <body>
@@ -103,6 +110,11 @@
     <h1 class="logo">HONEYTEM<small>꿀템 쇼룸</small></h1>
     <p class="tagline">영상에 나온 꿀템, <b>사진</b>으로 한눈에 🐱</p>
   </header>
+
+  <nav class="boardnav" aria-label="게시판 바로가기">
+    <a class="iss" href="posts/index.html#issue"><b>📰</b> 이슈 게시판</a>
+    <a class="wrk" href="posts/index.html#works"><b>📂</b> 작업물 게시판</a>
+  </nav>
 
   <div class="searchwrap">
     <div class="searchbox">
@@ -269,7 +281,11 @@
   </main>
 
   <div class="cta">
-    <a class="hi" href="tests.html">
+    <a class="hi" href="posts/index.html">
+      <span>📰 이슈·작업물 게시판<span class="s">매일 아침 세 편 · 오늘 3편 발행</span></span>
+      <span class="r">→</span>
+    </a>
+    <a href="tests.html">
       <span>🧪 심리테스트 해보기<span class="s">토끼·고양이 6가지 테스트 · 30초</span></span>
       <span class="r">→</span>
     </a>
