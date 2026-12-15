@@ -332,13 +332,15 @@ footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(
     close.addEventListener('click',function(){document.body.removeChild(d);});
     d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
   }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
   btn.addEventListener('click',function(){
+    mark('clicked');
     var t=document.getElementById('src').textContent;
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(function(){say('복사됐어요. 티스토리에 붙여넣으세요.');},
-        function(){ if(fallback(t)){say('복사됐어요. 티스토리에 붙여넣으세요.');} else {say('아래 칸에서 복사해 주세요.');sheet(t);} });
-    } else if(fallback(t)){ say('복사됐어요. 티스토리에 붙여넣으세요.'); }
-    else { say('아래 칸에서 복사해 주세요.');sheet(t); }
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
   });
   document.body.setAttribute('data-copy', 'ready');
 })();
