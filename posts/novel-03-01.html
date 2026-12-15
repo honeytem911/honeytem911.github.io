@@ -132,11 +132,11 @@ article.novel blockquote p{font-size:.98rem;line-height:1.8;color:var(--ink2);ma
 .hookbox p{margin:0;font-size:.95rem;line-height:1.75;color:var(--ink)}
 .shelf2{margin:18px 0 0;border:1px solid var(--rule2);border-radius:12px;background:var(--sheet);padding:13px 15px}
 .shelf2 .s2h{font-size:.68rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 10px}
-.s2row{display:block;text-decoration:none;border-top:1px solid var(--rule);padding:9px 0 8px}
+.s2row{display:block;border-top:1px solid var(--rule);padding:9px 0 8px}
 .s2row:first-of-type{border-top:0}
-.s2row .s2t{display:block;font-size:.88rem;font-weight:800;line-height:1.45}
-.s2row[aria-current="true"] .s2t{color:#7a3f8f}
-@media (prefers-color-scheme: dark){ .s2row[aria-current="true"] .s2t{color:#d6a8e6} }
+.s2row .s2t{display:block;text-decoration:none;font-size:.88rem;font-weight:800;line-height:1.45}
+.s2row[data-cur="1"] .s2t{color:#7a3f8f}
+@media (prefers-color-scheme: dark){ .s2row[data-cur="1"] .s2t{color:#d6a8e6} }
 .s2eps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 .s2eps a,.s2eps span{font-size:.72rem;font-weight:800;text-decoration:none;border:1px solid var(--rule2);
   border-radius:999px;padding:3px 9px;color:var(--ink2)}
@@ -254,10 +254,10 @@ article.novel blockquote p{font-size:.98rem;line-height:1.8;color:var(--ink2);ma
   </div>
   <div class="pager"><span></span><a href="novel-03-02.html" style="text-align:right"><span class="lab">다음 화 →</span><span class="tt">보호자 없는 사람</span></a></div>
 
-  <nav class="shelf2" aria-label="같은 시리즈 목록"><p class="s2h">같은 시리즈 · 전체 4편</p><a class="s2row" href="novel-01-01.html"><span class="s2t">🔥 버린 건 너인데, 왜 내 발밑에서 울어?</span><span class="s2eps"><a href="novel-01-01.html">1화</a><a href="novel-01-02.html">2화</a></span></a>
-<a class="s2row" href="novel-02-01.html"><span class="s2t">👑 독배를 마신 밤, 폭군의 곁으로 돌아왔다</span><span class="s2eps"><a href="novel-02-01.html">1화</a><a href="novel-02-02.html">2화</a></span></a>
-<a class="s2row" href="novel-03-01.html" aria-current="true"><span class="s2t">💔 이혼 서류에 도장 찍은 날, 그가 무릎을 꿇었다</span><span class="s2eps"><a href="novel-03-01.html" aria-current="page">1화</a><a href="novel-03-02.html">2화</a></span></a>
-<a class="s2row" href="novel-04-01.html"><span class="s2t">🥗 다이어트 일기, 인생역전</span><span class="s2eps"><a href="novel-04-01.html">1화</a><a href="novel-04-02.html">2화</a></span></a></nav>
+  <nav class="shelf2" aria-label="같은 시리즈 목록"><p class="s2h">같은 시리즈 · 전체 4편</p><div class="s2row"><a class="s2t" href="novel-01-01.html">🔥 버린 건 너인데, 왜 내 발밑에서 울어?</a><span class="s2eps"><a href="novel-01-01.html">1화</a><a href="novel-01-02.html">2화</a></span></div>
+<div class="s2row"><a class="s2t" href="novel-02-01.html">👑 독배를 마신 밤, 폭군의 곁으로 돌아왔다</a><span class="s2eps"><a href="novel-02-01.html">1화</a><a href="novel-02-02.html">2화</a></span></div>
+<div class="s2row" data-cur="1"><a class="s2t" href="novel-03-01.html">💔 이혼 서류에 도장 찍은 날, 그가 무릎을 꿇었다</a><span class="s2eps"><a href="novel-03-01.html" aria-current="page">1화</a><a href="novel-03-02.html">2화</a></span></div>
+<div class="s2row"><a class="s2t" href="novel-04-01.html">🥗 다이어트 일기, 인생역전</a><span class="s2eps"><a href="novel-04-01.html">1화</a><a href="novel-04-02.html">2화</a></span></div></nav>
 
   <footer class="pf">
     <div>HONEYTEM 웹소설 · 창작 연재 · <a href="index.html">게시판</a> · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a></div>
