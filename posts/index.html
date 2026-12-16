@@ -180,6 +180,12 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
   display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .epm{font-size:.66rem;font-weight:700;color:var(--faint);white-space:nowrap}
 .eparrow{align-self:center;color:var(--faint);font-size:.8rem;font-weight:800}
+
+.storelinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.storelinks a{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:.78rem;font-weight:900;
+  padding:10px 8px;border-radius:11px;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);box-shadow:var(--shadow)}
+.storelinks a:hover{border-color:var(--ink2)}
+.storelinks a b{font-size:.92rem}
 </style>
 </head>
 <body>
@@ -194,8 +200,13 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
     <p class="mh-kicker">DAILY RECORD · 2026</p>
     <h1 class="mh-title">게시판</h1>
     <p class="mh-sub">매일 아침 세 편 — 오늘의 이슈, 부산 유아교육, 만든 것들의 기록<br>그리고 웹소설 4편 · 1~2화</p>
-    <div class="mh-rule mono">2026.12.16 · 글 6편 + 웹소설 4편 8화</div>
+    <div class="mh-rule mono">2026.12.16 · 글 7편 + 웹소설 4편 8화</div>
   </header>
+
+  <nav class="storelinks" aria-label="Mireu Studio 도안 스토어 바로가기">
+    <a href="https://mireustudio.gumroad.com" target="_blank" rel="noopener"><b>🎨</b> Gumroad 도안 20종 →</a>
+    <a href="https://www.etsy.com/shop/MireuStudio" target="_blank" rel="noopener"><b>🛍️</b> Etsy 샵 11종 →</a>
+  </nav>
 
   <div class="tabs" role="group" aria-label="게시판 카테고리">
     <button type="button" data-cat="all" aria-pressed="true">전체</button>
@@ -203,11 +214,21 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
     <button type="button" data-cat="works" aria-pressed="false">📂 작업물 게시판</button>
     <button type="button" data-cat="novel" aria-pressed="false">📚 웹소설 · 시리즈</button>
   </div>
-  <p class="count" id="count">글 6편 · 웹소설 4편(8화)</p>
+  <p class="count" id="count">글 7편 · 웹소설 4편(8화)</p>
 
   <main class="list" id="list">
-    <a class="card issue" href="2026-12-16-morning-briefing.html" data-cat="issue">
+    <a class="card works" href="2026-12-16-mireu-studio-lineup.html" data-cat="works">
       <span class="cno mono">01</span>
+      <span class="cbody">
+        <span class="badge works">📂 작업물 게시판</span>
+        <span class="ctitle">Mireu Studio 도안 20종·Etsy 11종 한눈에 보기 — 2027 달력·지브리풍·새해 파티</span>
+        <span class="clead">Mireu Studio는 인쇄용(PDF) 컬러링 도안 스튜디오입니다. 결제 즉시 내려받아 집·교실 프린터로 뽑아 쓰며, Gumroad 20종·Etsy 11종을 팝니다.</span>
+        <span class="cmeta mono">2026.12.16 · 3,536자 · 약 7분</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card issue" href="2026-12-16-morning-briefing.html" data-cat="issue">
+      <span class="cno mono">02</span>
       <span class="cbody">
         <span class="badge issue">📰 이슈 게시판</span>
         <span class="ctitle">12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다</span>
@@ -217,7 +238,7 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
       <span class="arrow">→</span>
     </a>
     <a class="card issue" href="2026-12-16-busan-ece-2027-plan.html" data-cat="issue">
-      <span class="cno mono">02</span>
+      <span class="cno mono">03</span>
       <span class="cbody">
         <span class="badge issue">📰 이슈 게시판</span>
         <span class="ctitle">2027 부산유아교육계획, 8개 영역으로 읽는 내년 3월 — 12월에 지금 확인할 신청·모집 소식</span>
@@ -227,7 +248,7 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
       <span class="arrow">→</span>
     </a>
     <a class="card works" href="2026-12-16-mireustory-channel.html" data-cat="works">
-      <span class="cno mono">03</span>
+      <span class="cno mono">04</span>
       <span class="cbody">
         <span class="badge works">📂 작업물 게시판</span>
         <span class="ctitle">미르토리 — 포스타입 도파민 웹소설 채널 오픈 노트 (4편 8화, 1화 무료·2화 300P)</span>
@@ -237,7 +258,7 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
       <span class="arrow">→</span>
     </a>
     <a class="card issue" href="2026-12-15-morning-briefing.html" data-cat="issue">
-      <span class="cno mono">04</span>
+      <span class="cno mono">05</span>
       <span class="cbody">
         <span class="badge issue">📰 이슈 게시판</span>
         <span class="ctitle">12월 15일 아침 브리핑 — 코스피 5,000선 턱걸이, AI 투자와 유보통합이 흔들리는 자리</span>
@@ -247,7 +268,7 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
       <span class="arrow">→</span>
     </a>
     <a class="card issue" href="2026-12-15-busan-ece-innovation.html" data-cat="issue">
-      <span class="cno mono">05</span>
+      <span class="cno mono">06</span>
       <span class="cbody">
         <span class="badge issue">📰 이슈 게시판</span>
         <span class="ctitle">부산 유아교육·보육혁신, 2026년 12월 지금 어디까지 왔나 — 학부모와 교사를 위한 정리</span>
@@ -257,7 +278,7 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
       <span class="arrow">→</span>
     </a>
     <a class="card works" href="2026-12-15-mireu-studio-works.html" data-cat="works">
-      <span class="cno mono">06</span>
+      <span class="cno mono">07</span>
       <span class="cbody">
         <span class="badge works">📂 작업물 게시판</span>
         <span class="ctitle">Mireu Studio 작업 노트 — 2027 색칠 달력부터 연필 스케치 도안, 성가 유리 패턴집까지</span>
@@ -324,8 +345,8 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
 
   <h2 class="sec">다른 곳으로</h2>
   <div class="shelf">
-    <a href="https://mireustudio.gumroad.com" target="_blank" rel="noopener"><span>🎨 Mireu Studio 도안<small>Gumroad · 인쇄용 컬러링 PDF</small></span><span class="r">→</span></a>
-    <a href="https://www.etsy.com/shop/MireuStudio" target="_blank" rel="noopener"><span>🛍️ Etsy 샵<small>MireuStudio</small></span><span class="r">→</span></a>
+    <a href="https://mireustudio.gumroad.com" target="_blank" rel="noopener"><span>🎨 Mireu Studio 도안 20종<small>Gumroad · 인쇄용 컬러링 PDF</small></span><span class="r">→</span></a>
+    <a href="https://www.etsy.com/shop/MireuStudio" target="_blank" rel="noopener"><span>🛍️ Mireu Studio Etsy 샵 11종<small>MireuStudio</small></span><span class="r">→</span></a>
     <a href="https://honeytem911.github.io/"><span>🐱 꿀템 쇼룸<small>영상에 나온 아이템 31개 · 가격대별</small></span><span class="r">→</span></a>
     <a href="https://honeytem911.github.io/tests.html"><span>🧩 심리테스트<small>토끼·고양이 6가지</small></span><span class="r">→</span></a>
   </div>

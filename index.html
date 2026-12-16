@@ -112,6 +112,14 @@
   .boardnav a.iss{border-color:rgba(178,59,38,.35)}
   .boardnav a.wrk{border-color:rgba(31,98,107,.35)}
   .boardnav b{font-size:.95rem}
+
+  .storenav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}
+  .storenav a{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;background:var(--card);
+    border:1.5px dashed var(--line);border-radius:13px;padding:10px 8px;font-size:.8rem;font-weight:900;color:var(--ink);box-shadow:var(--shadow)}
+  .storenav a:active{transform:scale(.99)}
+  .storenav a.gum{border-color:rgba(255,122,69,.5)}
+  .storenav a.etsy{border-color:rgba(188,96,58,.5)}
+  .storenav b{font-size:.95rem}
 </style>
 </head>
 <body>
@@ -125,6 +133,11 @@
   <nav class="boardnav" aria-label="게시판 바로가기">
     <a class="iss" href="posts/index.html#issue"><b>📰</b> 이슈 게시판</a>
     <a class="wrk" href="posts/index.html#works"><b>📂</b> 작업물 게시판</a>
+  </nav>
+
+  <nav class="storenav" aria-label="Mireu Studio 도안 스토어">
+    <a class="gum" href="https://mireustudio.gumroad.com" target="_blank" rel="noopener"><b>🎨</b> Gumroad 도안 20종</a>
+    <a class="etsy" href="https://www.etsy.com/shop/MireuStudio" target="_blank" rel="noopener"><b>🛍️</b> Etsy 샵 11종</a>
   </nav>
 
   <div class="searchwrap">
@@ -292,8 +305,12 @@
   </main>
 
   <div class="cta">
+    <a href="posts/2026-12-16-mireu-studio-lineup.html">
+      <span>🗂️ Mireu Studio 도안 전체 라인업<span class="s">Gumroad 20종 · Etsy 11종 · 카테고리별 구매 링크</span></span>
+      <span class="r">→</span>
+    </a>
     <a class="hi" href="posts/index.html">
-      <span>📰 이슈·작업물 게시판<span class="s">매일 아침 세 편 · 오늘 3편 발행</span></span>
+      <span>📰 이슈·작업물 게시판<span class="s">매일 아침 세 편 · 오늘 4편 발행</span></span>
       <span class="r">→</span>
     </a>
     <a href="tests.html">
@@ -301,11 +318,11 @@
       <span class="r">→</span>
     </a>
     <a href="https://mireustudio.gumroad.com" target="_blank" rel="noopener">
-      <span>🎨 Mireu Studio 컬러링북·도안<span class="s">Gumroad에서 구경하기</span></span>
+      <span>🎨 Mireu Studio 도안 20종<span class="s">Gumroad · 인쇄용 컬러링 PDF</span></span>
       <span class="r">→</span>
     </a>
     <a href="https://www.etsy.com/shop/MireuStudio" target="_blank" rel="noopener">
-      <span>🛍️ Mireu Studio Etsy 샵<span class="s">Printable 도안 둘러보기</span></span>
+      <span>🛍️ Mireu Studio Etsy 샵 11종<span class="s">Printable 도안 둘러보기</span></span>
       <span class="r">→</span>
     </a>
   </div>
