@@ -5,7 +5,7 @@
 - 쇼룸 — https://honeytem911.github.io/
 - 심리·성향 테스트 — https://honeytem911.github.io/tests.html
 - 게시판 (AI·경제 · IT · 교육·유보통합 · 부산 유아교육 · 사회이슈 · 웹소설) — https://honeytem911.github.io/posts/
-- Mireu Studio 도안 라인업 (Gumroad 20종 · Etsy 11종) — https://honeytem911.github.io/posts/2026-12-16-mireu-studio-lineup.html
+- Mireu Studio 도안 스토어 (Gumroad · Etsy) — https://mireustudio.gumroad.com
 
 ## 무엇이 있나
 
