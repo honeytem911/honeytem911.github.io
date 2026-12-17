@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>107분 만에 찾아오는 공격, AI가 막는 방어 — 제미나이 티타늄·AWS Continuum·포티에이전트 · HONEYTEM 게시판</title>
+<meta name="description" content="IT · 107분 만에 찾아오는 공격, AI가 막는 방어 — 제미나이 티타늄·AWS Continuum·포티에이전트">
+<meta property="og:title" content="107분 만에 찾아오는 공격, AI가 막는 방어 — 제미나이 티타늄·AWS Continuum·포티에이전트">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-18-it-security.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge it">💻 IT 게시판</span></p>
+  <h1 class="title">107분 만에 찾아오는 공격, AI가 막는 방어 — 제미나이 티타늄·AWS Continuum·포티에이전트</h1>
+  <div class="meta mono">
+    <span>2026.12.18</span><span class="dot">·</span><span>약 9분</span><span class="dot">·</span><span>4,806자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">숫자로 본 위협 — 68만 건에서 620만 건으로</a></li><li><a href="#s3">구글 제미나이 티타늄 — 공격자를 막는 모델</a></li><li><a href="#s4">AWS Continuum — 발견이 아니라 '검증'을 자동화</a></li><li><a href="#s5">포티넷 포티에이전트와 '사람의 승인' 설계</a></li><li><a href="#s6">국내 — 개인정보위 기술포럼과 PET</a></li><li><a href="#s7">오늘 확인할 세 줄</a></li><li><a href="#s8">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>12월 17일 구글 딥마인드는 사이버 방어 특화 모델 '제미나이 티타늄'을 공개했습니다. 승인된 핵심 인프라 기관·우방국 정부·공인 레드팀만 쓰는 '페어윈드 비컨(Fairwind Beacon)' 등급으로 제공됩니다.</li><li>아마존웹서비스(AWS)는 허니팟 네트워크 MadPot의 12개월 분석에서 인터넷에 노출된 AI 시스템의 취약점 악용 시도가 1분기 68만 건에서 3분기 620만 건으로 약 800% 늘었다고 밝혔습니다. 새 시스템이 첫 공격을 받기까지 걸리는 중간 시간은 2024년 19.5시간에서 2026년 107분으로 줄었습니다.</li><li>같은 날 포티넷은 네트워크·보안 운영을 한 에이전트로 묶는 '포티에이전트'를, 개인정보보호위원회는 '에이전트·피지컬 AI 환경의 개인정보 위험 분석보고서' 등 기술포럼 성과를 내놨습니다.</li></ul>
+<p>12월 셋째 주의 IT 보안 뉴스는 한 방향으로 모입니다. 공격자는 에이전트로 속도를 내고, 방어자도 에이전트로 맞선다는 것입니다. 달라진 점은 방어 도구가 '경고를 띄우는 것'에서 '조사하고 고치자고 제안하는 것'으로 넘어갔고, 그 제안을 실행하기 전에 사람이 승인하는 장치가 제품의 핵심 사양이 됐다는 사실입니다.</p>
+<h2 id="s2"><span class="hn">02</span>숫자로 본 위협 — 68만 건에서 620만 건으로</h2>
+<p>AWS가 re:Invent 2026에서 공개한 MadPot 분석은 올해 AI 보안을 설명하는 가장 또렷한 숫자입니다. MadPot은 전 세계에 흩어진 수만 개의 가짜 시스템(허니팟)으로 의심스러운 트래픽을 기록하는 네트워크로, 하루 약 20억 건의 위협 상호작용을 관찰합니다. 이 가운데 인터넷에서 직접 접근할 수 있는 AI 시스템의 이미 알려진 취약점을 노린 시도가 1분기 약 68만 건에서 3분기 약 620만 건으로 늘었습니다. 약 9배, 800% 증가입니다. 같은 기간 다른 기술군에 대한 시도는 약 80% 늘어나는 데 그쳤습니다.</p>
+<p>속도도 달라졌습니다. 새로 켠 가짜 시스템에 첫 공격 시도가 들어오기까지의 중간 시간은 2024년 19.5시간에서 2026년 107분으로 짧아졌고, 가장 빠른 시도는 시스템을 켠 지 87초 만에 기록됐습니다. AWS는 12.7분 동안 94차례의 동작을 이어 간 침입 시도도 포착했는데, 사람의 개입 없이 AI 에이전트가 수행했을 가능성을 '중간 정도의 확신'으로 평가했습니다. 물론 이는 실제 고객 환경이 아닌 가짜 시스템에서 관찰된 시도이고, 성공한 침해 건수도 아닙니다. 그래도 사고 대응에서 사람이 경고를 보고 판단할 시간을 벌어 주던 구간이 얼마나 짧아졌는지를 보여주는 지표로 읽힙니다.</p>
+<p>취약점이 나오면 패치를 기다리는 사이가 아니라, 서비스가 외부에 열리는 그 순간부터 공격 시도가 들어온다고 보는 편이 안전합니다. AWS가 권고하는 것도 모델을 배포하기 전에 사용자 신원 확인, 네트워크 접근 제한, 최소 권한 부여를 갖추고 AI 인프라를 정기 취약점 점검 대상에 넣으라는 것입니다.</p>
+<h2 id="s3"><span class="hn">03</span>구글 제미나이 티타늄 — 공격자를 막는 모델</h2>
+<p>구글이 17일 공개한 제미나이 티타늄은 범용 챗봇용 모델이 아니라 사이버 방어만을 위한 특화 모델입니다. 구글은 취약점 탐지, 취약점 악용 검증, 모의 해킹, 패치, 악성코드 리버스 엔지니어링, 보안 운영 지원, AI 레드팀까지 7가지 역량을 묶은 '종합 사이버 보안 엔진'이라고 설명했습니다.</p>
+<p>공개된 벤치마크도 공격 쪽 성능에 맞춰져 있습니다. 크롬의 자바스크립트 엔진 버그를 악용해 네이티브 코드를 실행할 수 있는지 측정하는 ExploitBench PLUS에서 임의 코드 실행 성공률 63.5%를 기록했고, 이전 버전인 ExploitBench V8에서는 100%(역량 도달 기준)를 냈습니다. 블랙박스 모의 해킹 벤치마크(WebExploitBench v1.2와 구글 내부 평가)에서는 제미나이 4 네온보다 14.6%포인트 높은 성적을 냈고, 프롬프트 인젝션 레드팀 평가에서는 65.3%, 사이버 탈옥 평가에서는 58.4%의 공격 성공률을 기록했습니다.</p>
+<p>제미나이 티타늄은 아무나 쓸 수는 없습니다. 구글의 파트너 보안 프로그램인 페어윈드 안에 새로 만든 '페어윈드 비컨' 등급을 통해서만 제공됩니다. 핵심 인프라 운영 기관, 우방국 정부, 공인된 레드팀·보안 연구 기관 가운데 추가 심사를 통과한 곳만 접근할 수 있습니다. 양날의 칼이기 때문입니다. 취약점을 찾아 고치는 데 특화된 모델은 그 자체로 공격 도구가 될 수 있어서, 구글은 강한 거버넌스와 안전장치를 조건으로 붙였습니다.</p>
+<h2 id="s4"><span class="hn">04</span>AWS Continuum — 발견이 아니라 '검증'을 자동화</h2>
+<p>AWS는 같은 행사에서 AI 보안 서비스 'Continuum'의 업그레이드를 발표했습니다. Continuum은 취약점을 찾아 알려주는 데서 끝나지 않고, 탐지(Discovery)→검증(Validation)→조치(Remediation) 단계를 나눠 단계마다 다른 에이전트가 맡도록 만든 서비스입니다. 코드에 수상한 줄이 있다는 것과 실제 환경에서 그 취약점이 악용 가능하다는 것은 다른 이야기이고, 버그를 고친 뒤 그것이 정말 문제를 없앴는지 확인하는 일도 따로 필요하기 때문입니다.</p>
+<p>이번에 나온 네 가지 변화는 이렇습니다. 소프트웨어 공급망을 차단하는 기능이 공개 미리보기로, 조직 내 AI 에이전트를 찾아내고 위협을 조사하는 기능이 제한된 미리보기로 열렸습니다. 지속적인 침투 테스트와 위협 모델링은 정식 제공(GA)으로 전환됐습니다. AWS는 CyberGym-E2E 벤치마크에서 Continuum이 90분 제한 안에 819개 과제를 통과해 종단 간 통과율 89.0%를 기록했다고 밝혔습니다. 이는 공개 과제에 대한 벤더 자체 평가입니다.</p>
+<p>'Continuum for agents'는 AWS뿐 아니라 마이크로소프트 애저와 구글 클라우드까지 포함해, 개발자가 등록하지 않은 AI 워크로드까지 찾아내는 기능입니다. 어떤 에이전트가 어떤 권한과 모델, 도구를 쓰는지 목록화합니다. AWS는 경비 서비스인 GuardDuty, CloudTrail, AWS Config의 findings를 인프라·사업 맥락과 합쳐 우선순위를 정하고 대응책을 제안하며, 승인된 설정에 따라 일부 대응은 스스로 수행한다고 설명했습니다. 또 오픈AI와의 사이버 보안 협력을 넓혀 Amazon Bedrock에서 GPT-6 Cyber를 쓸 수 있게 하고 Continuum을 OpenAI Daybreak와 연동한다고 밝혔습니다.</p>
+<h2 id="s5"><span class="hn">05</span>포티넷 포티에이전트와 '사람의 승인' 설계</h2>
+<p>보안 장비 업체 포티넷은 17일 에이전틱 AI 작업 공간 '포티에이전트(FortiAgent)'를 내놨습니다. 네트워크 운영센터(NOC)와 보안 운영센터(SOC)가 따로 보던 콘솔을 하나로 묶어, "내 VPN이 왜 연결되지 않나요?" 같은 자연어 질문 한 번으로 관련 제품을 찾고 증거를 모아 원인을 분석하고 변경안을 제안하는 방식입니다. 관리자는 결과를 검토하고 제안된 변경을 승인한 뒤에야 조치가 실행됩니다. 민감한 데이터는 포티넷의 호스팅 추론 서비스로 보내기 전에 마스킹하고, 제품 자격 증명은 관리자의 기기에 남깁니다. 포티게이트, 포티스위치, 포티이더넥스터, 포티AP, 포티애널라이저에서 바로 쓸 수 있고 FortiOS 7.4 이상을 지원합니다. 보안 API와 MCP(모델 컨텍스트 프로토콜) 연결을 통해 승인된 조치를 실행하고 활동 기록을 남깁니다.</p>
+<p>같은 날 엔드포인트 보안 업체 타니움은 자사 '타니움 클라우드'가 앤스로픽의 '클로드 마켓플레이스'에 올라갔다고 밝혔습니다. 기업이 클로드 안에서 바로 장치 상태, 패치 준수, 소프트웨어 목록을 물어보고 조치할 수 있고, 그 과정은 기록·감사 가능합니다. 이미 앤스로픽에 약정한 지출의 일부를 타니움 사용료에 돌릴 수 있다는 점도 함께 안내했습니다. 보안 도구가 '따로 열어 보는 관제 화면'에서 'AI가 일하는 창 안으로' 들어오는 흐름이 뚜렷해졌습니다.</p>
+<p>다만 AWS 연구진은 도구가 받아들이는 정보 자체가 공격 대상이 될 수 있다고도 경고했습니다. 에이전트가 외부 도구를 불러오는 MCP 같은 통로를 통해 받은 정보는 시스템 정책과 같은 권위를 갖지 않는다는 점을 늘 구분해야 합니다.</p>
+<h2 id="s6"><span class="hn">06</span>국내 — 개인정보위 기술포럼과 PET</h2>
+<p>국내 움직임도 같은 날 있었습니다. 개인정보보호위원회는 17일 서울 서초구 엘타워에서 제4기 '개인정보 기술포럼' 총회·성과보고회를 열었습니다. 이 자리에서는 '개인정보를 노리는 AI, 능력과 약점'과 'AI·양자컴퓨팅 시대의 암호 위협'을 주제로 발제가 진행됐고, 3개 분과가 '개인정보 유출 예방 가이드라인'과 '에이전트·피지컬 AI 환경에서의 개인정보 위험 분석보고서' 등을 공유했습니다.</p>
+<p>개인정보위는 내년 연구개발(R&amp;D) 예산을 올해 133억 원에서 182억 원으로 36.7% 늘렸습니다. 행사장에서는 딥페이크 억제 기술(노이즈 주입형)과 멀티모달 AI 기반 개인정보 탐지·추적·비식별화 기술 시연 부스도 운영됐습니다. 기업 비밀번호를 관리하는 유출 신고 건수가 아니라, 개인정보를 노리는 AI 공격에 기술로 먼저 대응하겠다는 방향입니다.</p>
+<h2 id="s7"><span class="hn">07</span>오늘 확인할 세 줄</h2>
+<ul><li>새 AI 에이전트에 권한을 줄 때는 결제·예약 확정처럼 되돌리기 어려운 단계에 사람의 승인이 있는지 확인하세요. 포티에이전트도 AWS Continuum도 승인 단계를 제품의 기본값으로 두고 있습니다.</li><li>회사에서 쓰는 AI 에이전트의 권한·모델·도구 목록을 한 번은 적어 보세요. '등록하지 않은 에이전트'가 오히려 위험하다는 것이 AWS의 진단입니다.</li><li>외부 도구(MCP)로 들어온 정보는 명령이 아니라 데이터로 다뤄야 합니다. 도구 설명을 바꾸려는 시도 자체가 공격일 수 있습니다.</li></ul>
+<h2 id="s8"><span class="hn">08</span>마무리</h2>
+<p>12월 셋째 주의 AI 보안은 '더 똑똑한 모델' 하나로 요약되지 않습니다. 107분 만에 찾아오는 공격을 막으려면 취약점을 검증하고 고치는 속도, 에이전트가 쓸 수 있는 권한의 범위, 그리고 사람이 승인하는 지점의 설계가 함께 맞아야 합니다. 구글은 모델을 특수 등급으로 좁혔고, AWS는 검증을 제품으로 만들었고, 포티넷은 작업 공간 안에 승인 절차를 넣었습니다. 사람이 개입할 시간을 어디에 남겨 둘 것인지가 올해 겨울 보안 제품의 공통 질문입니다.</p>
+<h2 id="s9" class="src-h"><span class="hn">09</span>출처</h2>
+<ul><li>Google Blog, 「제미나이 티타늄(Gemini Titanium)으로 최첨단 사이버 방어 역량 강화」 (2026-12-17) <a href="https://blog.google/intl/ko-kr/company-news/technology/gemini-titanium-frontier-cyber-defense-kr/" target="_blank" rel="noopener">https://blog.google/intl/ko-kr/company-news/technology/gemini-titanium-frontier-cyber-defense-kr/</a></li><li>GPTs24, 「AWS Greenlight and Continuum Put AI Agent Security Beyond the Model at re:Invent」 (2026-12-17) <a href="https://www.gpts24.com/en/news/aws-greenlight-and-continuum-put-ai-agent-security-beyond-the-model-at-re-invent" target="_blank" rel="noopener">https://www.gpts24.com/en/news/aws-greenlight-and-continuum-put-ai-agent-security-beyond-the-model-at-re-invent</a></li><li>Ink, 「AWS: Roughly 800% increase in cyberattack attempts against AI systems」 (2026-12-16) <a href="https://ink.com/en/articles/692245/aws-roughly-800-increase-cyberattack-attempts-against-ai-systems" target="_blank" rel="noopener">https://ink.com/en/articles/692245/aws-roughly-800-increase-cyberattack-attempts-against-ai-systems</a></li><li>세이브티커, 「포티넷, 보안 패브릭 전반의 네트워크 및 보안 운영 통합 위해 포티에이전트 출시」 (2026-12-17) <a href="https://www.saveticker.com/news/news_298571" target="_blank" rel="noopener">https://www.saveticker.com/news/news_298571</a></li><li>Tanium, 「Tanium Cloud Is Now Available on the Claude Marketplace」 (2026-12-17) <a href="https://kr.tanium.com/press-releases/tanium-cloud-is-now-available-on-the-claude-marketplace" target="_blank" rel="noopener">https://kr.tanium.com/press-releases/tanium-cloud-is-now-available-on-the-claude-marketplace</a></li><li>개인정보보호위원회, 「인공지능·양자컴퓨팅 시대, 개인정보 현안을 기술 전문가들과 함께 풀어간다」 (2026-12-17) <a href="https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&amp;mCode=C020010000&amp;nttId=12739" target="_blank" rel="noopener">https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&amp;mCode=C020010000&amp;nttId=12739</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-18-ai-economy.html"><span class="lab">← 이전 글</span><span class="tt">AI 권리장전이 데이터센터를 멈추지 않은 날 — 마이크론 636억 달러와 코스피 5,153.66</span></a><a href="2026-12-18-education-integration.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">'어린이집 이해하기'와 온맘미소 수업컨설팅 — 2027 유보통합을 준비하는 교육청들의 12월</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: 107분 만에 찾아오는 공격, AI가 막는 방어 — 제미나이 티타늄·AWS Continuum·포티에이전트
+카테고리: 💻 IT 게시판
+발행일: 2026-12-18
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-18-it-security.html
+
+## 오늘 아침 세 줄
+
+- 12월 17일 구글 딥마인드는 사이버 방어 특화 모델 '제미나이 티타늄'을 공개했습니다. 승인된 핵심 인프라 기관·우방국 정부·공인 레드팀만 쓰는 '페어윈드 비컨(Fairwind Beacon)' 등급으로 제공됩니다.
+- 아마존웹서비스(AWS)는 허니팟 네트워크 MadPot의 12개월 분석에서 인터넷에 노출된 AI 시스템의 취약점 악용 시도가 1분기 68만 건에서 3분기 620만 건으로 약 800% 늘었다고 밝혔습니다. 새 시스템이 첫 공격을 받기까지 걸리는 중간 시간은 2024년 19.5시간에서 2026년 107분으로 줄었습니다.
+- 같은 날 포티넷은 네트워크·보안 운영을 한 에이전트로 묶는 '포티에이전트'를, 개인정보보호위원회는 '에이전트·피지컬 AI 환경의 개인정보 위험 분석보고서' 등 기술포럼 성과를 내놨습니다.
+
+12월 셋째 주의 IT 보안 뉴스는 한 방향으로 모입니다. 공격자는 에이전트로 속도를 내고, 방어자도 에이전트로 맞선다는 것입니다. 달라진 점은 방어 도구가 '경고를 띄우는 것'에서 '조사하고 고치자고 제안하는 것'으로 넘어갔고, 그 제안을 실행하기 전에 사람이 승인하는 장치가 제품의 핵심 사양이 됐다는 사실입니다.
+
+## 1. 숫자로 본 위협 — 68만 건에서 620만 건으로
+
+AWS가 re:Invent 2026에서 공개한 MadPot 분석은 올해 AI 보안을 설명하는 가장 또렷한 숫자입니다. MadPot은 전 세계에 흩어진 수만 개의 가짜 시스템(허니팟)으로 의심스러운 트래픽을 기록하는 네트워크로, 하루 약 20억 건의 위협 상호작용을 관찰합니다. 이 가운데 인터넷에서 직접 접근할 수 있는 AI 시스템의 이미 알려진 취약점을 노린 시도가 1분기 약 68만 건에서 3분기 약 620만 건으로 늘었습니다. 약 9배, 800% 증가입니다. 같은 기간 다른 기술군에 대한 시도는 약 80% 늘어나는 데 그쳤습니다.
+
+속도도 달라졌습니다. 새로 켠 가짜 시스템에 첫 공격 시도가 들어오기까지의 중간 시간은 2024년 19.5시간에서 2026년 107분으로 짧아졌고, 가장 빠른 시도는 시스템을 켠 지 87초 만에 기록됐습니다. AWS는 12.7분 동안 94차례의 동작을 이어 간 침입 시도도 포착했는데, 사람의 개입 없이 AI 에이전트가 수행했을 가능성을 '중간 정도의 확신'으로 평가했습니다. 물론 이는 실제 고객 환경이 아닌 가짜 시스템에서 관찰된 시도이고, 성공한 침해 건수도 아닙니다. 그래도 사고 대응에서 사람이 경고를 보고 판단할 시간을 벌어 주던 구간이 얼마나 짧아졌는지를 보여주는 지표로 읽힙니다.
+
+취약점이 나오면 패치를 기다리는 사이가 아니라, 서비스가 외부에 열리는 그 순간부터 공격 시도가 들어온다고 보는 편이 안전합니다. AWS가 권고하는 것도 모델을 배포하기 전에 사용자 신원 확인, 네트워크 접근 제한, 최소 권한 부여를 갖추고 AI 인프라를 정기 취약점 점검 대상에 넣으라는 것입니다.
+
+## 2. 구글 제미나이 티타늄 — 공격자를 막는 모델
+
+구글이 17일 공개한 제미나이 티타늄은 범용 챗봇용 모델이 아니라 사이버 방어만을 위한 특화 모델입니다. 구글은 취약점 탐지, 취약점 악용 검증, 모의 해킹, 패치, 악성코드 리버스 엔지니어링, 보안 운영 지원, AI 레드팀까지 7가지 역량을 묶은 '종합 사이버 보안 엔진'이라고 설명했습니다.
+
+공개된 벤치마크도 공격 쪽 성능에 맞춰져 있습니다. 크롬의 자바스크립트 엔진 버그를 악용해 네이티브 코드를 실행할 수 있는지 측정하는 ExploitBench PLUS에서 임의 코드 실행 성공률 63.5%를 기록했고, 이전 버전인 ExploitBench V8에서는 100%(역량 도달 기준)를 냈습니다. 블랙박스 모의 해킹 벤치마크(WebExploitBench v1.2와 구글 내부 평가)에서는 제미나이 4 네온보다 14.6%포인트 높은 성적을 냈고, 프롬프트 인젝션 레드팀 평가에서는 65.3%, 사이버 탈옥 평가에서는 58.4%의 공격 성공률을 기록했습니다.
+
+제미나이 티타늄은 아무나 쓸 수는 없습니다. 구글의 파트너 보안 프로그램인 페어윈드 안에 새로 만든 '페어윈드 비컨' 등급을 통해서만 제공됩니다. 핵심 인프라 운영 기관, 우방국 정부, 공인된 레드팀·보안 연구 기관 가운데 추가 심사를 통과한 곳만 접근할 수 있습니다. 양날의 칼이기 때문입니다. 취약점을 찾아 고치는 데 특화된 모델은 그 자체로 공격 도구가 될 수 있어서, 구글은 강한 거버넌스와 안전장치를 조건으로 붙였습니다.
+
+## 3. AWS Continuum — 발견이 아니라 '검증'을 자동화
+
+AWS는 같은 행사에서 AI 보안 서비스 'Continuum'의 업그레이드를 발표했습니다. Continuum은 취약점을 찾아 알려주는 데서 끝나지 않고, 탐지(Discovery)→검증(Validation)→조치(Remediation) 단계를 나눠 단계마다 다른 에이전트가 맡도록 만든 서비스입니다. 코드에 수상한 줄이 있다는 것과 실제 환경에서 그 취약점이 악용 가능하다는 것은 다른 이야기이고, 버그를 고친 뒤 그것이 정말 문제를 없앴는지 확인하는 일도 따로 필요하기 때문입니다.
+
+이번에 나온 네 가지 변화는 이렇습니다. 소프트웨어 공급망을 차단하는 기능이 공개 미리보기로, 조직 내 AI 에이전트를 찾아내고 위협을 조사하는 기능이 제한된 미리보기로 열렸습니다. 지속적인 침투 테스트와 위협 모델링은 정식 제공(GA)으로 전환됐습니다. AWS는 CyberGym-E2E 벤치마크에서 Continuum이 90분 제한 안에 819개 과제를 통과해 종단 간 통과율 89.0%를 기록했다고 밝혔습니다. 이는 공개 과제에 대한 벤더 자체 평가입니다.
+
+'Continuum for agents'는 AWS뿐 아니라 마이크로소프트 애저와 구글 클라우드까지 포함해, 개발자가 등록하지 않은 AI 워크로드까지 찾아내는 기능입니다. 어떤 에이전트가 어떤 권한과 모델, 도구를 쓰는지 목록화합니다. AWS는 경비 서비스인 GuardDuty, CloudTrail, AWS Config의 findings를 인프라·사업 맥락과 합쳐 우선순위를 정하고 대응책을 제안하며, 승인된 설정에 따라 일부 대응은 스스로 수행한다고 설명했습니다. 또 오픈AI와의 사이버 보안 협력을 넓혀 Amazon Bedrock에서 GPT-6 Cyber를 쓸 수 있게 하고 Continuum을 OpenAI Daybreak와 연동한다고 밝혔습니다.
+
+## 4. 포티넷 포티에이전트와 '사람의 승인' 설계
+
+보안 장비 업체 포티넷은 17일 에이전틱 AI 작업 공간 '포티에이전트(FortiAgent)'를 내놨습니다. 네트워크 운영센터(NOC)와 보안 운영센터(SOC)가 따로 보던 콘솔을 하나로 묶어, "내 VPN이 왜 연결되지 않나요?" 같은 자연어 질문 한 번으로 관련 제품을 찾고 증거를 모아 원인을 분석하고 변경안을 제안하는 방식입니다. 관리자는 결과를 검토하고 제안된 변경을 승인한 뒤에야 조치가 실행됩니다. 민감한 데이터는 포티넷의 호스팅 추론 서비스로 보내기 전에 마스킹하고, 제품 자격 증명은 관리자의 기기에 남깁니다. 포티게이트, 포티스위치, 포티이더넥스터, 포티AP, 포티애널라이저에서 바로 쓸 수 있고 FortiOS 7.4 이상을 지원합니다. 보안 API와 MCP(모델 컨텍스트 프로토콜) 연결을 통해 승인된 조치를 실행하고 활동 기록을 남깁니다.
+
+같은 날 엔드포인트 보안 업체 타니움은 자사 '타니움 클라우드'가 앤스로픽의 '클로드 마켓플레이스'에 올라갔다고 밝혔습니다. 기업이 클로드 안에서 바로 장치 상태, 패치 준수, 소프트웨어 목록을 물어보고 조치할 수 있고, 그 과정은 기록·감사 가능합니다. 이미 앤스로픽에 약정한 지출의 일부를 타니움 사용료에 돌릴 수 있다는 점도 함께 안내했습니다. 보안 도구가 '따로 열어 보는 관제 화면'에서 'AI가 일하는 창 안으로' 들어오는 흐름이 뚜렷해졌습니다.
+
+다만 AWS 연구진은 도구가 받아들이는 정보 자체가 공격 대상이 될 수 있다고도 경고했습니다. 에이전트가 외부 도구를 불러오는 MCP 같은 통로를 통해 받은 정보는 시스템 정책과 같은 권위를 갖지 않는다는 점을 늘 구분해야 합니다.
+
+## 5. 국내 — 개인정보위 기술포럼과 PET
+
+국내 움직임도 같은 날 있었습니다. 개인정보보호위원회는 17일 서울 서초구 엘타워에서 제4기 '개인정보 기술포럼' 총회·성과보고회를 열었습니다. 이 자리에서는 '개인정보를 노리는 AI, 능력과 약점'과 'AI·양자컴퓨팅 시대의 암호 위협'을 주제로 발제가 진행됐고, 3개 분과가 '개인정보 유출 예방 가이드라인'과 '에이전트·피지컬 AI 환경에서의 개인정보 위험 분석보고서' 등을 공유했습니다.
+
+개인정보위는 내년 연구개발(R&D) 예산을 올해 133억 원에서 182억 원으로 36.7% 늘렸습니다. 행사장에서는 딥페이크 억제 기술(노이즈 주입형)과 멀티모달 AI 기반 개인정보 탐지·추적·비식별화 기술 시연 부스도 운영됐습니다. 기업 비밀번호를 관리하는 유출 신고 건수가 아니라, 개인정보를 노리는 AI 공격에 기술로 먼저 대응하겠다는 방향입니다.
+
+## 6. 오늘 확인할 세 줄
+
+- 새 AI 에이전트에 권한을 줄 때는 결제·예약 확정처럼 되돌리기 어려운 단계에 사람의 승인이 있는지 확인하세요. 포티에이전트도 AWS Continuum도 승인 단계를 제품의 기본값으로 두고 있습니다.
+- 회사에서 쓰는 AI 에이전트의 권한·모델·도구 목록을 한 번은 적어 보세요. '등록하지 않은 에이전트'가 오히려 위험하다는 것이 AWS의 진단입니다.
+- 외부 도구(MCP)로 들어온 정보는 명령이 아니라 데이터로 다뤄야 합니다. 도구 설명을 바꾸려는 시도 자체가 공격일 수 있습니다.
+
+## 마무리
+
+12월 셋째 주의 AI 보안은 '더 똑똑한 모델' 하나로 요약되지 않습니다. 107분 만에 찾아오는 공격을 막으려면 취약점을 검증하고 고치는 속도, 에이전트가 쓸 수 있는 권한의 범위, 그리고 사람이 승인하는 지점의 설계가 함께 맞아야 합니다. 구글은 모델을 특수 등급으로 좁혔고, AWS는 검증을 제품으로 만들었고, 포티넷은 작업 공간 안에 승인 절차를 넣었습니다. 사람이 개입할 시간을 어디에 남겨 둘 것인지가 올해 겨울 보안 제품의 공통 질문입니다.
+
+## 출처
+
+- Google Blog, 「제미나이 티타늄(Gemini Titanium)으로 최첨단 사이버 방어 역량 강화」 (2026-12-17) https://blog.google/intl/ko-kr/company-news/technology/gemini-titanium-frontier-cyber-defense-kr/
+- GPTs24, 「AWS Greenlight and Continuum Put AI Agent Security Beyond the Model at re:Invent」 (2026-12-17) https://www.gpts24.com/en/news/aws-greenlight-and-continuum-put-ai-agent-security-beyond-the-model-at-re-invent
+- Ink, 「AWS: Roughly 800% increase in cyberattack attempts against AI systems」 (2026-12-16) https://ink.com/en/articles/692245/aws-roughly-800-increase-cyberattack-attempts-against-ai-systems
+- 세이브티커, 「포티넷, 보안 패브릭 전반의 네트워크 및 보안 운영 통합 위해 포티에이전트 출시」 (2026-12-17) https://www.saveticker.com/news/news_298571
+- Tanium, 「Tanium Cloud Is Now Available on the Claude Marketplace」 (2026-12-17) https://kr.tanium.com/press-releases/tanium-cloud-is-now-available-on-the-claude-marketplace
+- 개인정보보호위원회, 「인공지능·양자컴퓨팅 시대, 개인정보 현안을 기술 전문가들과 함께 풀어간다」 (2026-12-17) https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12739
+
+해시태그: #AI보안 #제미나이티타늄 #AWS #Continuum #포티넷 #포티에이전트 #개인정보 #MCP #에이전트 #IT브리핑
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
