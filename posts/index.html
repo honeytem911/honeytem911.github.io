@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>HONEYTEM 게시판 · 이슈 · 작업물 · 웹소설</title>
-<meta name="description" content="매일 아침 세 편의 기록과 웹소설 4편(1~2화)을 모아 두는 게시판입니다.">
-<meta property="og:title" content="HONEYTEM 게시판 · 이슈 · 작업물 · 웹소설">
+<title>HONEYTEM 게시판 · AI·경제 · IT · 교육 · 부산 · 사회이슈 · 웹소설</title>
+<meta name="description" content="매일 아침 다섯 편의 기록 — AI·경제, IT, 교육·유보통합, 부산 유아교육, 사회이슈 — 과 웹소설 4편(1~2화)을 모아 두는 게시판입니다.">
+<meta property="og:title" content="HONEYTEM 게시판 · AI·경제 · IT · 교육 · 부산 · 사회이슈 · 웹소설">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://honeytem911.github.io/posts/">
-<meta property="og:description" content="부산 유아교육 이슈, 작업 기록, 그리고 미르토리 웹소설 4편 8화를 모아 둔 게시판입니다.">
+<meta property="og:description" content="AI·경제, IT, 교육·유보통합, 부산 유아교육, 사회이슈 기록과 미르토리 웹소설 4편 8화를 모아 둔 게시판입니다.">
 <meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,12 +46,23 @@ a{color:inherit}
 .topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
 .topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
-.badge.issue{background:rgba(168,56,42,.10);color:var(--issue)}
-.badge.works{background:rgba(30,95,102,.12);color:var(--works)}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
 @media (prefers-color-scheme: dark){
-  .badge.issue{background:rgba(224,119,100,.16)}
-  .badge.works{background:rgba(124,192,188,.16)}
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
 }
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
 h1.title{
   font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
   font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
@@ -146,8 +157,6 @@ footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(
 .clead{display:block;font-size:.85rem;line-height:1.65;color:var(--ink2);margin:6px 0 0}
 .cmeta{display:block;font-size:.69rem;font-weight:700;color:var(--faint);margin:9px 0 0}
 .arrow{color:var(--faint);font-size:1rem;font-weight:800;padding-top:2px}
-.card.issue{border-left:3px solid var(--issue)}
-.card.works{border-left:3px solid var(--works)}
 .note{margin:22px 0 0;background:var(--sheet);border:1px dashed var(--rule2);border-radius:12px;padding:14px 16px;font-size:.84rem;color:var(--ink2);line-height:1.7}
 .note b{color:var(--ink)}
 .shelf{display:grid;gap:9px;margin:12px 0 0}
@@ -199,8 +208,8 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
   <header class="masthead">
     <p class="mh-kicker">DAILY RECORD · 2026</p>
     <h1 class="mh-title">게시판</h1>
-    <p class="mh-sub">매일 아침 세 편 — 오늘의 이슈, 부산 유아교육, 만든 것들의 기록<br>그리고 웹소설 4편 · 1~2화</p>
-    <div class="mh-rule mono">2026.12.17 · 글 10편 + 웹소설 4편 8화</div>
+    <p class="mh-sub">매일 아침 다섯 편 — AI·경제, IT, 교육·유보통합, 부산 유아교육, 사회이슈<br>그리고 웹소설 4편 · 1~2화</p>
+    <div class="mh-rule mono">2026.12.17 · 글 9편 + 웹소설 4편 8화</div>
   </header>
 
   <nav class="storelinks" aria-label="Mireu Studio 도안 스토어 바로가기">
@@ -210,110 +219,103 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
 
   <div class="tabs" role="group" aria-label="게시판 카테고리">
     <button type="button" data-cat="all" aria-pressed="true">전체</button>
-    <button type="button" data-cat="issue" aria-pressed="false">📰 이슈 게시판</button>
-    <button type="button" data-cat="works" aria-pressed="false">📂 작업물 게시판</button>
-    <button type="button" data-cat="novel" aria-pressed="false">📚 웹소설 · 시리즈</button>
+    <button type="button" data-cat="econ" aria-pressed="false">📈 AI·경제</button>
+    <button type="button" data-cat="it" aria-pressed="false">💻 IT</button>
+    <button type="button" data-cat="edu" aria-pressed="false">🎓 교육·유보통합</button>
+    <button type="button" data-cat="busan" aria-pressed="false">🌊 부산 유아교육</button>
+    <button type="button" data-cat="soc" aria-pressed="false">🗞️ 사회이슈</button>
+    <button type="button" data-cat="novel" aria-pressed="false">📖 웹소설</button>
   </div>
-  <p class="count" id="count">글 10편 · 웹소설 4편(8화)</p>
+  <p class="count" id="count">글 9편 · 웹소설 4편(8화)</p>
 
   <main class="list" id="list">
-    <a class="card issue" href="2026-12-17-morning-briefing.html" data-cat="issue">
+    <a class="card econ" href="2026-12-17-ai-economy.html" data-cat="econ">
       <span class="cno mono">01</span>
       <span class="cbody">
-        <span class="badge issue">📰 이슈 게시판</span>
-        <span class="ctitle">12월 17일 아침 브리핑 — 5,039.69로 지킨 코스피, 반도체 반등과 1월 27일의 약속</span>
-        <span class="clead">오늘 아침 8시에 정리한 다섯 가지 소식 가운데 네 가지를, 어제 마감한 숫자와 밤사이 미국 시장으로 다시 확인했습니다. 어제와 오늘의 시장은 정반대로 움직였고, 그 사이를…</span>
-        <span class="cmeta mono">2026.12.17 · 4,941자 · 약 10분</span>
+        <span class="badge econ">📈 AI·경제 게시판</span>
+        <span class="ctitle">코스피 5,039.69와 반도체 반등 — 12월 17일 AI·경제 브리핑</span>
+        <span class="clead">시장은 같은 재료를 두 번 다르게 읽었습니다. 16일 국내 시장은 실적이 좋은 기업보다 '이미 많이 오른 기업'을 팔았고, 간밤 미국 시장은 같은 반도체를 다시 샀습니다. …</span>
+        <span class="cmeta mono">2026.12.17 · 4,507자 · 약 9분</span>
       </span>
       <span class="arrow">→</span>
     </a>
-    <a class="card issue" href="2026-12-17-busan-ece-winter-checklist.html" data-cat="issue">
+    <a class="card it" href="2026-12-17-it-trend.html" data-cat="it">
       <span class="cno mono">02</span>
       <span class="cbody">
-        <span class="badge issue">📰 이슈 게시판</span>
+        <span class="badge it">💻 IT 게시판</span>
+        <span class="ctitle">'모두의 AI' 개막과 에이전트 전쟁 — 12월 중순 IT 브리핑 (전화·카톡·TV, 그리고 암호)</span>
+        <span class="clead">12월 중순의 IT 뉴스는 한 문장으로 묶입니다. AI가 '대답하는 것'에서 '대신 하는 것'으로 넘어가자, 그것을 받쳐 온 접속 창구와 서버와 암호가 동시에 다시 짜이고 …</span>
+        <span class="cmeta mono">2026.12.17 · 4,725자 · 약 9분</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card edu" href="2026-12-17-education-integration.html" data-cat="edu">
+      <span class="cno mono">03</span>
+      <span class="cbody">
+        <span class="badge edu">🎓 교육·유보통합 게시판</span>
+        <span class="ctitle">2027 유치원 임용 592명과 1월 27일 — 유보통합은 2030년을 향해 어디까지 왔나</span>
+        <span class="clead">숫자 두 개가 올해 교육 현장의 방향을 보여줍니다. 임용 문은 좁아지고(668명→592명), 통합을 향한 예산은 커졌습니다(1조2,000억 원). 이 둘은 서로 반대말이 아…</span>
+        <span class="cmeta mono">2026.12.17 · 4,570자 · 약 9분</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card busan" href="2026-12-17-busan-ece-winter-checklist.html" data-cat="busan">
+      <span class="cno mono">04</span>
+      <span class="cbody">
+        <span class="badge busan">🌊 부산 유아교육 게시판</span>
         <span class="ctitle">부산 유치원 12월 31일, 두 번의 마감 — 대기자 명부·추가모집 체크리스트와 겨울방학 체험</span>
         <span class="clead">부산에서 2027학년도 유치원 입학을 준비하는 가정에 12월 31일은 두 가지 의미가 있습니다. 유보통합포털-유치원입학의 시스템 대기자 관리가 끝나는 밤 11시 59분이고,…</span>
         <span class="cmeta mono">2026.12.17 · 4,918자 · 약 9분</span>
       </span>
       <span class="arrow">→</span>
     </a>
-    <a class="card works" href="2026-12-17-mireu-studio-new-lineup.html" data-cat="works">
-      <span class="cno mono">03</span>
-      <span class="cbody">
-        <span class="badge works">📂 작업물 게시판</span>
-        <span class="ctitle">Mireu Studio 작업 노트 — 도안 20종에서 29종으로, 3D 클레이와 드로잉북, KDP 공룡 알파벳 A~V</span>
-        <span class="clead">Mireu Studio는 결제 즉시 내려받아 집과 교실 프린터로 뽑아 쓰는 인쇄용(PDF) 컬러링 도안 스튜디오입니다. 12월 16일 Gumroad에 10종을 더하면서 구매…</span>
-        <span class="cmeta mono">2026.12.17 · 4,562자 · 약 9분</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-    <a class="card works" href="2026-12-16-mireu-studio-lineup.html" data-cat="works">
-      <span class="cno mono">04</span>
-      <span class="cbody">
-        <span class="badge works">📂 작업물 게시판</span>
-        <span class="ctitle">Mireu Studio 도안 20종·Etsy 11종 한눈에 보기 — 2027 달력·지브리풍·새해 파티</span>
-        <span class="clead">Mireu Studio는 인쇄용(PDF) 컬러링 도안 스튜디오입니다. 결제 즉시 내려받아 집·교실 프린터로 뽑아 쓰며, Gumroad 20종·Etsy 11종을 팝니다.</span>
-        <span class="cmeta mono">2026.12.16 · 3,536자 · 약 7분</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-    <a class="card issue" href="2026-12-16-morning-briefing.html" data-cat="issue">
+    <a class="card soc" href="2026-12-17-social-issue.html" data-cat="soc">
       <span class="cno mono">05</span>
       <span class="cbody">
-        <span class="badge issue">📰 이슈 게시판</span>
-        <span class="ctitle">12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다</span>
-        <span class="clead">오늘 아침 8시에 정리한 다섯 가지 소식 가운데 네 가지를, 하루가 지난 지금의 숫자와 사실로 다시 확인했습니다. 결론부터 말하면 이렇습니다. 기업의 실적은 좋았는데 주가는…</span>
-        <span class="cmeta mono">2026.12.16 · 4,622자 · 약 9분</span>
+        <span class="badge soc">🗞️ 사회이슈 게시판</span>
+        <span class="ctitle">신청하지 않아도 받는 복지로 — 12월 중순 사회 이슈 (아동수당 자동지급·그냥드림 40만 명·기초연금 3구간)</span>
+        <span class="clead">올해 연말 복지 뉴스의 공통점은 '찾아오는 복지'에서 '먼저 주는 복지'로 말이 바뀌었다는 것입니다. 제도가 사람을 기다리지 않게 하려면, 사람을 확인하는 방식부터 바꿔야 …</span>
+        <span class="cmeta mono">2026.12.17 · 4,635자 · 약 9분</span>
       </span>
       <span class="arrow">→</span>
     </a>
-    <a class="card issue" href="2026-12-16-busan-ece-2027-plan.html" data-cat="issue">
+    <a class="card econ" href="2026-12-16-morning-briefing.html" data-cat="econ">
       <span class="cno mono">06</span>
       <span class="cbody">
-        <span class="badge issue">📰 이슈 게시판</span>
-        <span class="ctitle">2027 부산유아교육계획, 8개 영역으로 읽는 내년 3월 — 12월에 지금 확인할 신청·모집 소식</span>
-        <span class="clead">부산에서 아이를 유치원에 보내는 가정이라면 12월은 두 개의 달력이 겹치는 달입니다. 하나는 올해를 마무리하는 달력이고, 다른 하나는 내년 3월 새 학기를 준비하는 달력입니…</span>
-        <span class="cmeta mono">2026.12.16 · 4,648자 · 약 9분</span>
+        <span class="badge econ">📈 AI·경제 게시판</span>
+        <span class="ctitle">12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다</span>
+        <span class="clead">오늘 아침 8시에 정리한 다섯 가지 소식 가운데 네 가지를, 하루가 지난 지금의 숫자와 사실로 다시 확인했습니다. 결론부터 말하면 이렇습니다. 기업의 실적은 좋았는데 주가는…</span>
+        <span class="cmeta mono">2026.12.16 · 4,622자</span>
       </span>
       <span class="arrow">→</span>
     </a>
-    <a class="card works" href="2026-12-16-mireustory-channel.html" data-cat="works">
+    <a class="card busan" href="2026-12-16-busan-ece-2027-plan.html" data-cat="busan">
       <span class="cno mono">07</span>
       <span class="cbody">
-        <span class="badge works">📂 작업물 게시판</span>
-        <span class="ctitle">미르토리 — 포스타입 도파민 웹소설 채널 오픈 노트 (4편 8화, 1화 무료·2화 300P)</span>
-        <span class="clead">포스타입에 '미르토리'라는 웹소설 채널이 문을 열었습니다. 채널 주소는 postype.com/@mireustory, 필명은 Mireu입니다. 채널 소개는 한 문장으로 정리했…</span>
-        <span class="cmeta mono">2026.12.16 · 4,535자 · 약 9분</span>
+        <span class="badge busan">🌊 부산 유아교육 게시판</span>
+        <span class="ctitle">2027 부산유아교육계획, 8개 영역으로 읽는 내년 3월 — 12월에 지금 확인할 신청·모집 소식</span>
+        <span class="clead">부산에서 아이를 유치원에 보내는 가정이라면 12월은 두 개의 달력이 겹치는 달입니다. 하나는 올해를 마무리하는 달력이고, 다른 하나는 내년 3월 새 학기를 준비하는 달력입니…</span>
+        <span class="cmeta mono">2026.12.16 · 4,648자</span>
       </span>
       <span class="arrow">→</span>
     </a>
-    <a class="card issue" href="2026-12-15-morning-briefing.html" data-cat="issue">
+    <a class="card econ" href="2026-12-15-morning-briefing.html" data-cat="econ">
       <span class="cno mono">08</span>
       <span class="cbody">
-        <span class="badge issue">📰 이슈 게시판</span>
+        <span class="badge econ">📈 AI·경제 게시판</span>
         <span class="ctitle">12월 15일 아침 브리핑 — 코스피 5,000선 턱걸이, AI 투자와 유보통합이 흔들리는 자리</span>
         <span class="clead">오늘 아침 8시에 정리해 둔 다섯 가지 뉴스를, 장이 끝난 지금의 숫자로 한 번 더 확인했습니다. 아침에는 "5,064선"이었던 지수가 하루 만에 5,010선까지 내려왔으니…</span>
-        <span class="cmeta mono">2026.12.15 · 4,543자 · 약 9분</span>
+        <span class="cmeta mono">2026.12.15 · 4,543자</span>
       </span>
       <span class="arrow">→</span>
     </a>
-    <a class="card issue" href="2026-12-15-busan-ece-innovation.html" data-cat="issue">
+    <a class="card busan" href="2026-12-15-busan-ece-innovation.html" data-cat="busan">
       <span class="cno mono">09</span>
       <span class="cbody">
-        <span class="badge issue">📰 이슈 게시판</span>
+        <span class="badge busan">🌊 부산 유아교육 게시판</span>
         <span class="ctitle">부산 유아교육·보육혁신, 2026년 12월 지금 어디까지 왔나 — 학부모와 교사를 위한 정리</span>
         <span class="clead">부산에서 아이를 키우면서 유아교육 현장 일을 해 온 사람으로서, 12월은 늘 두 개의 달력이 겹치는 달입니다. 하나는 올해를 마무리하는 달력이고, 다른 하나는 내년 3월 입…</span>
-        <span class="cmeta mono">2026.12.15 · 5,874자 · 약 11분</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-    <a class="card works" href="2026-12-15-mireu-studio-works.html" data-cat="works">
-      <span class="cno mono">10</span>
-      <span class="cbody">
-        <span class="badge works">📂 작업물 게시판</span>
-        <span class="ctitle">Mireu Studio 작업 노트 — 2027 색칠 달력부터 연필 스케치 도안, 성가 유리 패턴집까지</span>
-        <span class="clead">저는 부산에서 아이를 키우면서 유아교육 현장에서 일해 온 사람입니다. 원에서 쓰는 활동지, 가정에서 보내는 활동지, 그리고 밤에 혼자 색칠하며 쉬는 시간까지 같은 고민에서 …</span>
-        <span class="cmeta mono">2026.12.15 · 4,560자 · 약 9분</span>
+        <span class="cmeta mono">2026.12.15 · 5,874자</span>
       </span>
       <span class="arrow">→</span>
     </a>
@@ -370,7 +372,7 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
   </section>
 
   <div class="note">
-    <b>티스토리·포스타입에 같이 올리시나요?</b> 이슈·작업물 글에는 <b>📋 티스토리용 원고 복사</b>, 웹소설 회차에는 <b>📋 포스타입·티스토리 복사</b> 버튼이 있습니다. 누르면 제목·회차·본문·해시태그까지 서식 없이 복사되고, 글쓰기 화면에 그대로 붙여넣으면 됩니다. 사진은 따로 올리셔야 합니다.
+    <b>티스토리·포스타입에 같이 올리시나요?</b> 각 게시판 글에는 <b>📋 티스토리용 원고 복사</b>, 웹소설 회차에는 <b>📋 포스타입·티스토리 복사</b> 버튼이 있습니다. 누르면 제목·회차·본문·해시태그까지 서식 없이 복사되고, 글쓰기 화면에 그대로 붙여넣으면 됩니다. 사진은 따로 올리셔야 합니다.
   </div>
 
   <h2 class="sec">다른 곳으로</h2>
@@ -392,7 +394,7 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
   var cards=[].slice.call(document.querySelectorAll('.card, .series'));
   var count=document.getElementById('count');
   var novelSec=document.getElementById('novel');
-  var novelCount=cards.filter(function(c){return c.classList.contains('series');}).length;
+  var names={econ:'AI·경제',it:'IT',edu:'교육·유보통합',busan:'부산 유아교육',soc:'사회이슈'};
   function apply(cat){
     var n=0, m=0;
     cards.forEach(function(c){
@@ -403,13 +405,13 @@ h2.sec{font-size:.72rem;font-weight:900;letter-spacing:.16em;color:var(--faint);
     if(novelSec) novelSec.style.display=(cat==='all'||cat==='novel')?'':'none';
     if(cat==='all'){ count.textContent='글 '+n+'편 · 웹소설 '+m+'편('+(m*2)+'화)'; }
     else if(cat==='novel'){ count.textContent='웹소설 '+m+'편 · '+(m*2)+'화'; }
-    else { count.textContent=n+'편'; }
+    else { count.textContent=names[cat]+' '+n+'편'; }
     btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-cat')===cat));});
     try{history.replaceState(null,'',cat==='all'?location.pathname:('#'+cat));}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-cat'));});});
   var h=(location.hash||'').replace('#','');
-  apply(h==='issue'||h==='works'||h==='novel'?h:'all');
+  apply(['econ','it','edu','busan','soc','novel'].indexOf(h)>=0?h:'all');
 })();
 </script>
 </body>

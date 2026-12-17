@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>'모두의 AI' 개막과 에이전트 전쟁 — 12월 중순 IT 브리핑 (전화·카톡·TV, 그리고 암호) · HONEYTEM 게시판</title>
+<meta name="description" content="IT · '모두의 AI' 개막과 에이전트 전쟁 — 12월 중순 IT 브리핑 (전화·카톡·TV, 그리고 암호)">
+<meta property="og:title" content="'모두의 AI' 개막과 에이전트 전쟁 — 12월 중순 IT 브리핑 (전화·카톡·TV, 그리고 암호)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge it">💻 IT 게시판</span></p>
+  <h1 class="title">'모두의 AI' 개막과 에이전트 전쟁 — 12월 중순 IT 브리핑 (전화·카톡·TV, 그리고 암호)</h1>
+  <div class="meta mono">
+    <span>2026.12.17</span><span class="dot">·</span><span>약 9분</span><span class="dot">·</span><span>4,725자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">12월 15일 오전 10시, '모두의 AI'</a></li><li><a href="#s3">왜 앱이 아니라 전화·카톡·TV인가</a></li><li><a href="#s4">빅테크 — 판단 속도와 OS 점령</a></li><li><a href="#s5">클라우드는 에이전트를 위해 다시 지어진다</a></li><li><a href="#s6">보안 — 암호를 바꾸는 이유</a></li><li><a href="#s7">오늘 확인할 세 줄</a></li><li><a href="#s8">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>12월 15일 오전 10시, 정부와 SK텔레콤·KT·카카오가 함께 만든 대국민 AI '모두의 AI'가 문을 열었습니다. 앱이 없어도 전화·문자·카카오톡·TV로 쓸 수 있고, 기본 기능은 이용량 제한 없이 무료입니다.</li><li>같은 주 네이버는 쇼핑·예약에 특화한 '버드'를, 구글은 판단 속도를 끌어올린 '제미나이 디시전 2'를, 메타는 윈도용 '뮤즈'를 내놓았습니다. 무대는 챗봇에서 '일을 끝내는 에이전트'로 옮겨갔습니다.</li><li>그 뒤에서 클라우드와 암호가 다시 설계되고 있습니다. AWS는 에이전트를 새 고객으로 삼아 서버와 반도체를 바꿨고, 정부는 금융·결제부터 양자내성암호로 옮기라고 권고했습니다.</li></ul>
+<p>12월 중순의 IT 뉴스는 한 문장으로 묶입니다. AI가 '대답하는 것'에서 '대신 하는 것'으로 넘어가자, 그것을 받쳐 온 접속 창구와 서버와 암호가 동시에 다시 짜이고 있습니다.</p>
+<h2 id="s2"><span class="hn">02</span>12월 15일 오전 10시, '모두의 AI'</h2>
+<p>과학기술정보통신부는 SK텔레콤·카카오·KT 세 컨소시엄이 각각 개발한 서비스를 '모두의 AI'라는 공동 브랜드로 12월 15일 오전 10시부터 동시에 출시했습니다. 공식 누리집은 ai4all.go.kr이고, 기본 기능은 이용량 제한 없이 무료이며 정부는 최소 2030년까지 지원 기조를 유지하겠다고 밝혔습니다. 내년도 사업 예산은 2,500억 원이 반영됐습니다.</p>
+<div class="tw"><table><thead><tr><th>서비스</th><th>채널</th><th>대표 기능</th></tr></thead><tbody><tr><td>SKT '에이닷올'</td><td>앱·웹, 전화·문자(1532-1000)</td><td>전화 대신 걸기, 공공 증명서 79종, KTX 예매</td></tr><tr><td>카카오 '톡톡박사'</td><td>카카오톡(앱 설치 불필요)</td><td>선톡 알림, 한글 문서 편집, 국민연금 조회</td></tr><tr><td>KT '이음큐브'</td><td>앱·웹, 전화(100), 지니TV, 다음</td><td>7대 생활영역 에이전트, 혜택 알리미, 청약 분석</td></tr></tbody></table></div>
+<p>SKT의 에이닷올은 이용자가 앱에서 연락할 곳과 용건을 확인하고 승인하면 AI가 이용자 본인의 번호로 전화를 걸어 예약 가능 여부를 확인하거나 약속을 조율합니다. 통신사와 관계없이 특별번호로 전화하면 앱 설치나 회원가입 없이 질의응답이 됩니다. PASS 인증을 거치면 주민등록등본 등 공공 증명서 79종을 발급받고 KTX 승차권을 예매할 수 있습니다.</p>
+<p>카카오의 톡톡박사는 별도 앱 없이 카카오톡 안에서 쓰고, 자사 '카나나'와 LG AI연구원의 '엑사원' 등 국산 모델을 기반으로 합니다. 놓치기 쉬운 혜택을 먼저 보내 주는 '선톡'이 특징이고, 한글 문서를 첨부해 대화로 수정을 요청하면 문서를 직접 편집합니다. KT의 이음큐브는 부동산·금융·교육·복지·공공행정 등 7대 생활영역의 전문 에이전트를 연결하고, 출산·육아 혜택을 찾아 신청까지 돕습니다. 청약 공고문을 올리면 자격 요건을 분석해 답하고, 지니TV에서 음성으로 묻고 QR코드로 스마트폰에 답변을 이어 받습니다.</p>
+<h2 id="s3"><span class="hn">03</span>왜 앱이 아니라 전화·카톡·TV인가</h2>
+<p>세 서비스의 공통점은 '새로운 앱을 깔게 하지 않는다'입니다. 전화번호부에 있는 번호, 매일 켜는 메신저, 거실의 TV가 접속 창구가 됐습니다. AI를 잘 쓰는 사람을 늘리는 일보다, 이미 쓰고 있는 도구에 AI를 얹어 쓰지 않으려는 사람이 없게 만드는 전략입니다.</p>
+<p>이 전략은 곧 책임의 문제로 이어집니다. 대신 전화를 걸고 증명서를 떼는 일은 실패하면 이용자의 시간과 돈이 걸립니다. 그래서 세 컨소시엄 모두 '이용자 승인'과 '본인 인증'을 원칙으로 내세웁니다. SKT는 AI가 승인받은 범위에서만 통화하고 추가 판단이 필요하면 다시 확인하며, 본인 인증은 이용자가 직접 하도록 했습니다. 기능이 늘어날수록 '어디까지 승인했는가'를 남기는 기록이 서비스의 일부가 됩니다.</p>
+<p>경쟁도 이미 붙었습니다. 네이버는 12월 16일 쇼핑·예약·지도·페이·캘린더를 직접 연결한 개인형 에이전트 '버드'를 출시했습니다. 보도에 따르면 결제와 예약 확정 단계에서는 반드시 이용자의 최종 승인을 거치도록 설계됐고, 네이버는 2027년 말까지 서울 전역에 새벽·당일 배송망을 구축하는 데 1조 원을 투자할 계획입니다. 정부 서비스가 '누구나 쓰는 AI'를 목표로 한다면, 네이버는 '사고팔고 예약하는 일을 끝내는 AI'를 목표로 삼은 셈입니다.</p>
+<h2 id="s4"><span class="hn">04</span>빅테크 — 판단 속도와 OS 점령</h2>
+<p>미국 쪽은 접점이 아니라 성능과 운영체제(OS)로 승부합니다. 구글 딥마인드는 12월 중순 멀티모달 처리와 에이전트 라우팅(요청을 알맞은 기능으로 넘기는 판단) 성능을 끌어올린 '제미나이 디시전 2'를 공개했습니다. 외부 평가에서 123밀리초(0.123초) 수준의 스코어링 성능을 기록해 판단 지연을 크게 줄였다는 보도가 나왔습니다. 구글은 맥용 제미나이 앱의 '반복 작업' 자동화 기능을 무료 개인 계정까지 열었습니다. 유료 구독자용이던 OS 제어를 무료로 풀어 쓰는 사람을 먼저 묶어 두겠다는 계산입니다.</p>
+<p>메타는 AI 에이전트 '뮤즈'를 인도 iOS에 선보인 데 이어 마이크로소프트 스토어에 윈도 네이티브 앱을 냈습니다. 백그라운드에서 웹사이트를 돌아다니며 양식을 채우고 일정을 예약하는 방식입니다. 기업용에서는 앤스로픽이 한국·일본에서 클로드 재판매 프로그램을 가동했고, 삼성SDS와 LG CNS가 국내 구축·운영을 맡습니다. 최상위 모델은 외산이, 보안 환경에 맞춘 구축은 국내 SI가 맡는 분업이 굳어지는 모습입니다.</p>
+<h2 id="s5"><span class="hn">05</span>클라우드는 에이전트를 위해 다시 지어진다</h2>
+<p>AWS 리인벤트 2026에서 맷 가먼 CEO는 "AI 에이전트는 이제 우리 서비스의 새로운 슈퍼유저"라며 기존 시스템이 감당하도록 설계되지 않았던 트래픽을 일으킨다고 말했습니다. 올해 3분기에 에이전트 개발 플랫폼 '에이전트코어'로 배치된 에이전트 수는 직전 3개 분기 합계의 두 배였습니다. 사람은 분석을 한 번 요청하고 결과를 본 뒤 다음 질문을 던지지만, 에이전트는 수십 개를 동시에 던지고 결과가 오는 즉시 또 요청합니다. 네트워크 사용량이 초당 100기가비트를 넘는 서버 비중이 일반 서버의 세 배에 달합니다.</p>
+<p>문제는 신뢰성입니다. 에이전트는 한 업무를 끝내기까지 수백~수천 번 판단하고, 한 번의 정확도가 99.9%여도 1,000번 반복해 모두 맞을 확률은 35% 안팎으로 떨어집니다. AWS가 공개한 '그린라이트'는 기업 내부 규정을 AI가 어길 수 없는 수학적 규칙으로 바꿔 실행 단계에서 차단하는 서비스입니다. "환불은 정해진 금액까지만" 같은 규칙을 모델 밖에서 강제하는 방식입니다.</p>
+<p>하드웨어도 추론 중심으로 다시 그렸습니다. 기업용 오픈웨이트 모델 '에르고'는 전체 1조1,000억 개 파라미터 가운데 550억 개만 활성화하는 전문가 혼합(MoE) 구조이고, 입력 100만 토큰당 1달러·출력 100만 토큰당 3달러에 제공됩니다. 답변 생성(디코드)을 전담하는 '트레이니엄3SR'은 HBM보다 접근이 빠른 내부 메모리를 얹어 생성 속도를 최대 초당 2,200토큰까지 끌어올렸고, '그래비톤5'는 전작보다 컴퓨팅 성능 25%, AI 추론 성능 35%를 높였습니다. 데이터센터 구축 기간은 30개월에서 12개월로 줄었고, 14초마다 AI 칩 1개를 설치하며 2028년까지 엔비디아 GPU 300만 개를 확보한다는 계획입니다. 엔비디아도 추론 경쟁사 세레브라스와 손잡고 '분리형 추론'을 택했습니다. 질문을 읽는 단계와 답을 만드는 단계를 다른 하드웨어에 나눠 맡기는 방식입니다.</p>
+<h2 id="s6"><span class="hn">06</span>보안 — 암호를 바꾸는 이유</h2>
+<p>화려한 발표 뒤에 조용하지만 더 긴 작업이 있습니다. 과학기술정보통신부와 한국인터넷진흥원(KISA)은 12월 9일 '민간 양자내성암호(PQC) 전환 가이드' 초안을 공개했습니다. 양자컴퓨터로도 풀기 어렵게 설계한 암호로 옮기되, 전환 비용이 크다는 이유로 위험한 시스템이 뒤로 밀리지 않도록 위험도와 난도를 나눠 평가하라고 권고했습니다. 개인정보·영업비밀·핵심 기술정보를 다루는 시스템은 위험도를 높게 보고, 금융거래·결제 시스템은 우선순위에 올리라고 명시했습니다.</p>
+<p>배경에는 '선수집 후해독(Harvest Now, Decrypt Later)'이 있습니다. 지금은 풀 수 없어도 암호화된 데이터를 미리 가져가 두었다가 나중에 푸는 공격입니다. 국가정보원은 핵심 시스템 전환 목표를 2035년에서 2031년으로 4년 앞당겼고, 오픈AI와 앤트로픽은 내년 상반기까지 자사 시스템을 PQC로 전환하겠다고 밝혔습니다. 과기정통부와 KISA의 시범전환은 올해 통신·금융·교통·국방·우주 5개 분야로 넓어졌고 예산은 45억 원입니다.</p>
+<p>국내 사고는 이미 이어졌습니다. 현대카드 가맹점주 약 80만 명, NHN페이코 회원 570만 명과 가맹점 36만 명의 정보가 유출됐고, 금융보안원은 금융사 48곳의 개인정보 약 650건이 새는 사고를 겪었습니다. 한국전력에서는 152만 명의 개인정보가 유출됐습니다. 5대 은행은 전자서명·OTP·내부 인증서 등에 PQC를 시범 적용하는 준비에 들어갔습니다. 암호를 바꾸는 일은 눈에 띄지 않지만, 한 번 늦으면 되돌릴 수 없는 종류의 일입니다.</p>
+<h2 id="s7"><span class="hn">07</span>오늘 확인할 세 줄</h2>
+<ul><li>'모두의 AI'를 쓸 때는 어떤 권한을 승인했는지 확인하세요. 전화 대행·증명서 발급은 승인 범위와 본인 인증 기록이 남습니다.</li><li>새 에이전트 기능을 켤 때 '결제·예약 확정' 단계에 사람의 승인이 있는지 보세요. 없는 서비스는 편한 만큼 위험도 함께 커집니다.</li><li>금융 앱을 쓰는 입장이라면 PQC 전환 소식을 눈여겨보세요. 지금의 암호화도 '나중에 풀릴 수 있는' 데이터로 취급되는 시대입니다.</li></ul>
+<h2 id="s8"><span class="hn">08</span>마무리</h2>
+<p>12월 중순의 IT는 기능 경쟁이 아니라 '누가 일을 끝내는가'의 경쟁이었습니다. 전화와 카톡으로 AI를 부르는 나라, 결제까지 승인 한 번으로 끝내는 플랫폼, 에이전트를 위해 서버를 다시 짓는 클라우드, 그 위에 암호를 갈아 끼우는 보안. 네 층이 같은 방향을 가리키고 있습니다. 내일도 이 흐름에서 확인할 것이 생기면 정리해 오겠습니다.</p>
+<h2 id="s9" class="src-h"><span class="hn">09</span>출처</h2>
+<ul><li>대한민국 정책브리핑, 「전화·문자·메신저·TV로 AI 쓴다…'모두의 AI' 15일 첫 선」 (2026-12-14) <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977912" target="_blank" rel="noopener">https://www.korea.kr/news/policyNewsView.do?newsId=148977912</a></li><li>연합뉴스, 「전화·예약·민원까지 척척…'모두의 AI' 오늘 서비스 개시」 (2026-12-14) <a href="https://www.yna.co.kr/view/AKR20261214157600017" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261214157600017</a></li><li>연합뉴스, 「국민일상 선점하라…SKT·KT·카카오, '모두의 AI' 3색 대결(종합)」 (2026-12-14) <a href="https://www.yna.co.kr/view/AKR20261214086051017" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261214086051017</a></li><li>글로벌이코노믹, 「전화·문자부터 OS 제어까지…한·미 AI '에이전트 전쟁' 막 올랐다」 (2026-12-16) <a href="https://www.g-enews.com/article/IT-Science/2026/12/202612161445037315fbbec65dfb_1" target="_blank" rel="noopener">https://www.g-enews.com/article/IT-Science/2026/12/202612161445037315fbbec65dfb_1</a></li><li>한국경제, 「20년 만에 고객 바꾸는 AWS…AI 에이전트가 새 슈퍼유저」 (2026-12-02) <a href="https://www.hankyung.com/article/202612023163i" target="_blank" rel="noopener">https://www.hankyung.com/article/202612023163i</a></li><li>이데일리, 「"클라우드 주인은 이제 AI"…AWS, 데이터센터부터 반도체까지 재설계」 (2026-12-10) <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=04168886645677208" target="_blank" rel="noopener">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=04168886645677208</a></li><li>뉴스핌, 「엔비디아, 'AI 반도체 경쟁사' 세레브라스와 손잡았다…추론 시장 공략」 (2026-12-01) <a href="https://www.newspim.com/news/view/20261201001362" target="_blank" rel="noopener">https://www.newspim.com/news/view/20261201001362</a></li><li>연합뉴스, 「정부 "고위험시스템부터 양자내성암호로"…금융·결제 우선 권고」 (2026-12-13) <a href="https://www.yna.co.kr/view/AKR20261211122800017" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261211122800017</a></li><li>조선비즈, 「AI가 앞당긴 '양자내성암호' 전환… 韓 기업은 아직 시범 단계」 (2026-12-07) <a href="https://www.chosun.com/economy/tech_it/2026/12/07/MQ3WKOLBHAZTINBZHFSGEY3BMY/" target="_blank" rel="noopener">https://www.chosun.com/economy/tech_it/2026/12/07/MQ3WKOLBHAZTINBZHFSGEY3BMY/</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-17-ai-economy.html"><span class="lab">← 이전 글</span><span class="tt">코스피 5,039.69와 반도체 반등 — 12월 17일 AI·경제 브리핑</span></a><a href="2026-12-17-education-integration.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">2027 유치원 임용 592명과 1월 27일 — 유보통합은 2030년을 향해 어디까지 왔나</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: '모두의 AI' 개막과 에이전트 전쟁 — 12월 중순 IT 브리핑 (전화·카톡·TV, 그리고 암호)
+카테고리: 💻 IT 게시판
+발행일: 2026-12-17
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-17-it-trend.html
+
+## 오늘 아침 세 줄
+
+- 12월 15일 오전 10시, 정부와 SK텔레콤·KT·카카오가 함께 만든 대국민 AI '모두의 AI'가 문을 열었습니다. 앱이 없어도 전화·문자·카카오톡·TV로 쓸 수 있고, 기본 기능은 이용량 제한 없이 무료입니다.
+- 같은 주 네이버는 쇼핑·예약에 특화한 '버드'를, 구글은 판단 속도를 끌어올린 '제미나이 디시전 2'를, 메타는 윈도용 '뮤즈'를 내놓았습니다. 무대는 챗봇에서 '일을 끝내는 에이전트'로 옮겨갔습니다.
+- 그 뒤에서 클라우드와 암호가 다시 설계되고 있습니다. AWS는 에이전트를 새 고객으로 삼아 서버와 반도체를 바꿨고, 정부는 금융·결제부터 양자내성암호로 옮기라고 권고했습니다.
+
+12월 중순의 IT 뉴스는 한 문장으로 묶입니다. AI가 '대답하는 것'에서 '대신 하는 것'으로 넘어가자, 그것을 받쳐 온 접속 창구와 서버와 암호가 동시에 다시 짜이고 있습니다.
+
+## 1. 12월 15일 오전 10시, '모두의 AI'
+
+과학기술정보통신부는 SK텔레콤·카카오·KT 세 컨소시엄이 각각 개발한 서비스를 '모두의 AI'라는 공동 브랜드로 12월 15일 오전 10시부터 동시에 출시했습니다. 공식 누리집은 ai4all.go.kr이고, 기본 기능은 이용량 제한 없이 무료이며 정부는 최소 2030년까지 지원 기조를 유지하겠다고 밝혔습니다. 내년도 사업 예산은 2,500억 원이 반영됐습니다.
+
+| 서비스 | 채널 | 대표 기능 |
+| --- | --- | --- |
+| SKT '에이닷올' | 앱·웹, 전화·문자(1532-1000) | 전화 대신 걸기, 공공 증명서 79종, KTX 예매 |
+| 카카오 '톡톡박사' | 카카오톡(앱 설치 불필요) | 선톡 알림, 한글 문서 편집, 국민연금 조회 |
+| KT '이음큐브' | 앱·웹, 전화(100), 지니TV, 다음 | 7대 생활영역 에이전트, 혜택 알리미, 청약 분석 |
+
+SKT의 에이닷올은 이용자가 앱에서 연락할 곳과 용건을 확인하고 승인하면 AI가 이용자 본인의 번호로 전화를 걸어 예약 가능 여부를 확인하거나 약속을 조율합니다. 통신사와 관계없이 특별번호로 전화하면 앱 설치나 회원가입 없이 질의응답이 됩니다. PASS 인증을 거치면 주민등록등본 등 공공 증명서 79종을 발급받고 KTX 승차권을 예매할 수 있습니다.
+
+카카오의 톡톡박사는 별도 앱 없이 카카오톡 안에서 쓰고, 자사 '카나나'와 LG AI연구원의 '엑사원' 등 국산 모델을 기반으로 합니다. 놓치기 쉬운 혜택을 먼저 보내 주는 '선톡'이 특징이고, 한글 문서를 첨부해 대화로 수정을 요청하면 문서를 직접 편집합니다. KT의 이음큐브는 부동산·금융·교육·복지·공공행정 등 7대 생활영역의 전문 에이전트를 연결하고, 출산·육아 혜택을 찾아 신청까지 돕습니다. 청약 공고문을 올리면 자격 요건을 분석해 답하고, 지니TV에서 음성으로 묻고 QR코드로 스마트폰에 답변을 이어 받습니다.
+
+## 2. 왜 앱이 아니라 전화·카톡·TV인가
+
+세 서비스의 공통점은 '새로운 앱을 깔게 하지 않는다'입니다. 전화번호부에 있는 번호, 매일 켜는 메신저, 거실의 TV가 접속 창구가 됐습니다. AI를 잘 쓰는 사람을 늘리는 일보다, 이미 쓰고 있는 도구에 AI를 얹어 쓰지 않으려는 사람이 없게 만드는 전략입니다.
+
+이 전략은 곧 책임의 문제로 이어집니다. 대신 전화를 걸고 증명서를 떼는 일은 실패하면 이용자의 시간과 돈이 걸립니다. 그래서 세 컨소시엄 모두 '이용자 승인'과 '본인 인증'을 원칙으로 내세웁니다. SKT는 AI가 승인받은 범위에서만 통화하고 추가 판단이 필요하면 다시 확인하며, 본인 인증은 이용자가 직접 하도록 했습니다. 기능이 늘어날수록 '어디까지 승인했는가'를 남기는 기록이 서비스의 일부가 됩니다.
+
+경쟁도 이미 붙었습니다. 네이버는 12월 16일 쇼핑·예약·지도·페이·캘린더를 직접 연결한 개인형 에이전트 '버드'를 출시했습니다. 보도에 따르면 결제와 예약 확정 단계에서는 반드시 이용자의 최종 승인을 거치도록 설계됐고, 네이버는 2027년 말까지 서울 전역에 새벽·당일 배송망을 구축하는 데 1조 원을 투자할 계획입니다. 정부 서비스가 '누구나 쓰는 AI'를 목표로 한다면, 네이버는 '사고팔고 예약하는 일을 끝내는 AI'를 목표로 삼은 셈입니다.
+
+## 3. 빅테크 — 판단 속도와 OS 점령
+
+미국 쪽은 접점이 아니라 성능과 운영체제(OS)로 승부합니다. 구글 딥마인드는 12월 중순 멀티모달 처리와 에이전트 라우팅(요청을 알맞은 기능으로 넘기는 판단) 성능을 끌어올린 '제미나이 디시전 2'를 공개했습니다. 외부 평가에서 123밀리초(0.123초) 수준의 스코어링 성능을 기록해 판단 지연을 크게 줄였다는 보도가 나왔습니다. 구글은 맥용 제미나이 앱의 '반복 작업' 자동화 기능을 무료 개인 계정까지 열었습니다. 유료 구독자용이던 OS 제어를 무료로 풀어 쓰는 사람을 먼저 묶어 두겠다는 계산입니다.
+
+메타는 AI 에이전트 '뮤즈'를 인도 iOS에 선보인 데 이어 마이크로소프트 스토어에 윈도 네이티브 앱을 냈습니다. 백그라운드에서 웹사이트를 돌아다니며 양식을 채우고 일정을 예약하는 방식입니다. 기업용에서는 앤스로픽이 한국·일본에서 클로드 재판매 프로그램을 가동했고, 삼성SDS와 LG CNS가 국내 구축·운영을 맡습니다. 최상위 모델은 외산이, 보안 환경에 맞춘 구축은 국내 SI가 맡는 분업이 굳어지는 모습입니다.
+
+## 4. 클라우드는 에이전트를 위해 다시 지어진다
+
+AWS 리인벤트 2026에서 맷 가먼 CEO는 "AI 에이전트는 이제 우리 서비스의 새로운 슈퍼유저"라며 기존 시스템이 감당하도록 설계되지 않았던 트래픽을 일으킨다고 말했습니다. 올해 3분기에 에이전트 개발 플랫폼 '에이전트코어'로 배치된 에이전트 수는 직전 3개 분기 합계의 두 배였습니다. 사람은 분석을 한 번 요청하고 결과를 본 뒤 다음 질문을 던지지만, 에이전트는 수십 개를 동시에 던지고 결과가 오는 즉시 또 요청합니다. 네트워크 사용량이 초당 100기가비트를 넘는 서버 비중이 일반 서버의 세 배에 달합니다.
+
+문제는 신뢰성입니다. 에이전트는 한 업무를 끝내기까지 수백~수천 번 판단하고, 한 번의 정확도가 99.9%여도 1,000번 반복해 모두 맞을 확률은 35% 안팎으로 떨어집니다. AWS가 공개한 '그린라이트'는 기업 내부 규정을 AI가 어길 수 없는 수학적 규칙으로 바꿔 실행 단계에서 차단하는 서비스입니다. "환불은 정해진 금액까지만" 같은 규칙을 모델 밖에서 강제하는 방식입니다.
+
+하드웨어도 추론 중심으로 다시 그렸습니다. 기업용 오픈웨이트 모델 '에르고'는 전체 1조1,000억 개 파라미터 가운데 550억 개만 활성화하는 전문가 혼합(MoE) 구조이고, 입력 100만 토큰당 1달러·출력 100만 토큰당 3달러에 제공됩니다. 답변 생성(디코드)을 전담하는 '트레이니엄3SR'은 HBM보다 접근이 빠른 내부 메모리를 얹어 생성 속도를 최대 초당 2,200토큰까지 끌어올렸고, '그래비톤5'는 전작보다 컴퓨팅 성능 25%, AI 추론 성능 35%를 높였습니다. 데이터센터 구축 기간은 30개월에서 12개월로 줄었고, 14초마다 AI 칩 1개를 설치하며 2028년까지 엔비디아 GPU 300만 개를 확보한다는 계획입니다. 엔비디아도 추론 경쟁사 세레브라스와 손잡고 '분리형 추론'을 택했습니다. 질문을 읽는 단계와 답을 만드는 단계를 다른 하드웨어에 나눠 맡기는 방식입니다.
+
+## 5. 보안 — 암호를 바꾸는 이유
+
+화려한 발표 뒤에 조용하지만 더 긴 작업이 있습니다. 과학기술정보통신부와 한국인터넷진흥원(KISA)은 12월 9일 '민간 양자내성암호(PQC) 전환 가이드' 초안을 공개했습니다. 양자컴퓨터로도 풀기 어렵게 설계한 암호로 옮기되, 전환 비용이 크다는 이유로 위험한 시스템이 뒤로 밀리지 않도록 위험도와 난도를 나눠 평가하라고 권고했습니다. 개인정보·영업비밀·핵심 기술정보를 다루는 시스템은 위험도를 높게 보고, 금융거래·결제 시스템은 우선순위에 올리라고 명시했습니다.
+
+배경에는 '선수집 후해독(Harvest Now, Decrypt Later)'이 있습니다. 지금은 풀 수 없어도 암호화된 데이터를 미리 가져가 두었다가 나중에 푸는 공격입니다. 국가정보원은 핵심 시스템 전환 목표를 2035년에서 2031년으로 4년 앞당겼고, 오픈AI와 앤트로픽은 내년 상반기까지 자사 시스템을 PQC로 전환하겠다고 밝혔습니다. 과기정통부와 KISA의 시범전환은 올해 통신·금융·교통·국방·우주 5개 분야로 넓어졌고 예산은 45억 원입니다.
+
+국내 사고는 이미 이어졌습니다. 현대카드 가맹점주 약 80만 명, NHN페이코 회원 570만 명과 가맹점 36만 명의 정보가 유출됐고, 금융보안원은 금융사 48곳의 개인정보 약 650건이 새는 사고를 겪었습니다. 한국전력에서는 152만 명의 개인정보가 유출됐습니다. 5대 은행은 전자서명·OTP·내부 인증서 등에 PQC를 시범 적용하는 준비에 들어갔습니다. 암호를 바꾸는 일은 눈에 띄지 않지만, 한 번 늦으면 되돌릴 수 없는 종류의 일입니다.
+
+## 6. 오늘 확인할 세 줄
+
+- '모두의 AI'를 쓸 때는 어떤 권한을 승인했는지 확인하세요. 전화 대행·증명서 발급은 승인 범위와 본인 인증 기록이 남습니다.
+- 새 에이전트 기능을 켤 때 '결제·예약 확정' 단계에 사람의 승인이 있는지 보세요. 없는 서비스는 편한 만큼 위험도 함께 커집니다.
+- 금융 앱을 쓰는 입장이라면 PQC 전환 소식을 눈여겨보세요. 지금의 암호화도 '나중에 풀릴 수 있는' 데이터로 취급되는 시대입니다.
+
+## 마무리
+
+12월 중순의 IT는 기능 경쟁이 아니라 '누가 일을 끝내는가'의 경쟁이었습니다. 전화와 카톡으로 AI를 부르는 나라, 결제까지 승인 한 번으로 끝내는 플랫폼, 에이전트를 위해 서버를 다시 짓는 클라우드, 그 위에 암호를 갈아 끼우는 보안. 네 층이 같은 방향을 가리키고 있습니다. 내일도 이 흐름에서 확인할 것이 생기면 정리해 오겠습니다.
+
+## 출처
+
+- 대한민국 정책브리핑, 「전화·문자·메신저·TV로 AI 쓴다…'모두의 AI' 15일 첫 선」 (2026-12-14) https://www.korea.kr/news/policyNewsView.do?newsId=148977912
+- 연합뉴스, 「전화·예약·민원까지 척척…'모두의 AI' 오늘 서비스 개시」 (2026-12-14) https://www.yna.co.kr/view/AKR20261214157600017
+- 연합뉴스, 「국민일상 선점하라…SKT·KT·카카오, '모두의 AI' 3색 대결(종합)」 (2026-12-14) https://www.yna.co.kr/view/AKR20261214086051017
+- 글로벌이코노믹, 「전화·문자부터 OS 제어까지…한·미 AI '에이전트 전쟁' 막 올랐다」 (2026-12-16) https://www.g-enews.com/article/IT-Science/2026/12/202612161445037315fbbec65dfb_1
+- 한국경제, 「20년 만에 고객 바꾸는 AWS…AI 에이전트가 새 슈퍼유저」 (2026-12-02) https://www.hankyung.com/article/202612023163i
+- 이데일리, 「"클라우드 주인은 이제 AI"…AWS, 데이터센터부터 반도체까지 재설계」 (2026-12-10) https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04168886645677208
+- 뉴스핌, 「엔비디아, 'AI 반도체 경쟁사' 세레브라스와 손잡았다…추론 시장 공략」 (2026-12-01) https://www.newspim.com/news/view/20261201001362
+- 연합뉴스, 「정부 "고위험시스템부터 양자내성암호로"…금융·결제 우선 권고」 (2026-12-13) https://www.yna.co.kr/view/AKR20261211122800017
+- 조선비즈, 「AI가 앞당긴 '양자내성암호' 전환… 韓 기업은 아직 시범 단계」 (2026-12-07) https://www.chosun.com/economy/tech_it/2026/12/07/MQ3WKOLBHAZTINBZHFSGEY3BMY/
+
+해시태그: #모두의AI #AI에이전트 #네이버버드 #AWS #양자내성암호 #PQC #개인정보보호 #IT트렌드 #테크뉴스 #IT브리핑
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>

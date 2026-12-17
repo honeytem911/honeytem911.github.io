@@ -37,12 +37,23 @@ a{color:inherit}
 .topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
 .topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
-.badge.issue{background:rgba(168,56,42,.10);color:var(--issue)}
-.badge.works{background:rgba(30,95,102,.12);color:var(--works)}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
 @media (prefers-color-scheme: dark){
-  .badge.issue{background:rgba(224,119,100,.16)}
-  .badge.works{background:rgba(124,192,188,.16)}
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
 }
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
 h1.title{
   font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
   font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
@@ -121,7 +132,7 @@ footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(
     <a href="https://honeytem911.github.io/">쇼룸</a>
   </div>
 
-  <p style="margin:16px 0 0"><span class="badge issue">📰 이슈 게시판</span></p>
+  <p style="margin:16px 0 0"><span class="badge busan">🌊 부산 유아교육 게시판</span></p>
   <h1 class="title">부산 유치원 12월 31일, 두 번의 마감 — 대기자 명부·추가모집 체크리스트와 겨울방학 체험</h1>
   <div class="meta mono">
     <span>2026.12.17</span><span class="dot">·</span><span>약 9분</span><span class="dot">·</span><span>4,918자</span>
@@ -168,19 +179,19 @@ footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(
     <button class="btn primary" id="copyBtn" type="button">
       <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
     </button>
-    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>이슈 · 작업물 두 게시판</small></span><span>→</span></a>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
     <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
   </div>
-  <div class="pager"><a href="2026-12-17-morning-briefing.html"><span class="lab">← 이전 글</span><span class="tt">12월 17일 아침 브리핑 — 5,039.69로 지킨 코스피, 반도체 반등과 1월 27일의 약속</span></a><a href="2026-12-17-mireu-studio-new-lineup.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">Mireu Studio 작업 노트 — 도안 20종에서 29종으로, 3D 클레이와 드로잉북, KDP 공룡 알파벳 A~V</span></a></div>
+  <div class="pager"><a href="2026-12-17-education-integration.html"><span class="lab">← 이전 글</span><span class="tt">2027 유치원 임용 592명과 1월 27일 — 유보통합은 2030년을 향해 어디까지 왔나</span></a><a href="2026-12-17-social-issue.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">신청하지 않아도 받는 복지로 — 12월 중순 사회 이슈 (아동수당 자동지급·그냥드림 40만 명·기초연금 3구간)</span></a></div>
 
   <footer class="pf">
-    <div>HONEYTEM 게시판 · 매일 아침 세 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
     <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
   </footer>
 </div>
 <div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
 <script type="text/plain" id="src">제목: 부산 유치원 12월 31일, 두 번의 마감 — 대기자 명부·추가모집 체크리스트와 겨울방학 체험
-카테고리: 📰 이슈 게시판
+카테고리: 🌊 부산 유아교육 게시판
 발행일: 2026-12-17
 원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-17-busan-ece-winter-checklist.html
 

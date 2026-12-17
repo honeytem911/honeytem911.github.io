@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>신청하지 않아도 받는 복지로 — 12월 중순 사회 이슈 (아동수당 자동지급·그냥드림 40만 명·기초연금 3구간) · HONEYTEM 게시판</title>
+<meta name="description" content="사회이슈 · 신청하지 않아도 받는 복지로 — 12월 중순 사회 이슈 (아동수당 자동지급·그냥드림 40만 명·기초연금 3구간)">
+<meta property="og:title" content="신청하지 않아도 받는 복지로 — 12월 중순 사회 이슈 (아동수당 자동지급·그냥드림 40만 명·기초연금 3구간)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge soc">🗞️ 사회이슈 게시판</span></p>
+  <h1 class="title">신청하지 않아도 받는 복지로 — 12월 중순 사회 이슈 (아동수당 자동지급·그냥드림 40만 명·기초연금 3구간)</h1>
+  <div class="meta mono">
+    <span>2026.12.17</span><span class="dot">·</span><span>약 9분</span><span class="dot">·</span><span>4,635자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">1월 21일부터, 신청하지 않아도 받는다</a></li><li><a href="#s3">왜 '신청주의'를 버리는가</a></li><li><a href="#s4">그냥드림 1년 — 40만 명, 신청서 없이</a></li><li><a href="#s5">기초연금 3구간과 아동기본수당</a></li><li><a href="#s6">2027년 예산에 담긴 청년</a></li><li><a href="#s7">생활 물가 — 에너지바우처와 월세 세액공제</a></li><li><a href="#s8">오늘 확인할 세 줄</a></li><li><a href="#s9">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>12월 13일 국무회의에서 '복지 신청주의 개선 6법'이 공포됐습니다. 내년 1월 21일부터 아동수당·부모급여·첫만남이용권은 신청하지 않아도 출생신고 정보로 먼저 지급됩니다.</li><li>신청 없이 먹거리와 생필품을 주는 '그냥드림'은 시행 1년 동안 40만4,809명을 지원했고, 그 가운데 9,458명이 기초생활보장·긴급복지 같은 추가 서비스로 이어졌습니다.</li><li>기초연금은 소득 구간에 따라 38만 원·35만9,000원·35만 원으로 나뉘는 개정안이 국회 복지위를 통과했습니다. 2027년 예산에는 별거 청년의 생계급여 분리 지급과 청년내일저축계좌 확대가 담겼습니다.</li></ul>
+<p>올해 연말 복지 뉴스의 공통점은 '찾아오는 복지'에서 '먼저 주는 복지'로 말이 바뀌었다는 것입니다. 제도가 사람을 기다리지 않게 하려면, 사람을 확인하는 방식부터 바꿔야 합니다.</p>
+<h2 id="s2"><span class="hn">02</span>1월 21일부터, 신청하지 않아도 받는다</h2>
+<p>이재명 대통령은 12월 13일 국무회의에서 '복지 신청주의 개선 6법' 공포안을 심의·의결했습니다. 사회보장기본법, 사회보장급여의 이용·제공 및 수급권자 발굴에 관한 법률, 아동수당법, 기초연금법, 장애인연금법, 국민기초생활보장법 등 6개 법률입니다. 지난 12월 1일 국회 본회의를 통과한 뒤 공포 절차가 마무리됐고, 공포 후 3개월이 지난 내년 1월 21일부터 시행됩니다.</p>
+<div class="tw"><table><thead><tr><th>급여</th><th>금액</th><th>달라지는 점</th></tr></thead><tbody><tr><td>아동수당</td><td>9세 미만 월 10만 원</td><td>신청 없이 출생한 달부터 지급</td></tr><tr><td>부모급여</td><td>0세 월 100만 원, 1세 월 50만 원</td><td>신청 없이 지급</td></tr><tr><td>첫만남이용권</td><td>첫째 200만 원, 둘째 이상 300만 원</td><td>신청 없이 지급</td></tr></tbody></table></div>
+<p>국가와 지방자치단체가 출생신고 등 보유 정보로 대상을 확인해 지급합니다. 다만 보호자가 수급을 원하지 않으면 지급하지 않을 수 있습니다. 위기 가구에 대한 공무원 직권신청 범위도 넓어집니다. 자살을 시도했거나 긴급지원을 받은 뒤에도 생활이 어려운 사람은 본인 신청이 없어도 담당 공무원이 직권으로 신청해 조사한 뒤 지급합니다. 기초연금과 장애인연금 사이의 전환도 간소해져, 장애인연금 수급자가 65세가 되면 별도 신청 없이 기초연금을 신청한 것으로 봅니다.</p>
+<p>대통령은 "신청주의에서 벗어나 국가가 먼저 도움이 필요한 국민을 찾아 지원하는 자동 지원 복지로 패러다임을 전환해야 한다"고 말했고, 시효와 소급 적용, 추가 예산 확보 같은 쟁점을 미리 검토하라고 관계 부처에 주문했습니다. 보건복지부는 하위법령 개정과 사회보장정보시스템 개선을 시행 전까지 마칠 계획입니다.</p>
+<h2 id="s3"><span class="hn">03</span>왜 '신청주의'를 버리는가</h2>
+<p>복지급여는 오랫동안 신청주의로 운영됐습니다. 대상자가 직접 신청해야 지급되는 구조입니다. 한계가 드러난 계기는 2014년 2월 서울 송파구 반지하에 살던 세 모녀가 생활고 끝에 숨진 사건이었습니다. 이들은 생전 주민센터에서 기초생활보장 상담을 받았지만 수급 대상에서 벗어나 지원을 받지 못했습니다. 그해 12월 기초생활보장법과 긴급복지지원법이 개정되며 사각지대를 먼저 찾는 발굴주의가 도입됐습니다.</p>
+<p>2015년 12월부터 가동된 복지 사각지대 발굴시스템은 전기·수도 요금 체납 같은 단전·단수 정보를 활용합니다. 지난해 이 방식으로 137만 명을 발굴해 88만 명을 지원했습니다. 보건복지부는 10월 19일부터 이달 11일까지 올해 제5차 발굴·조사를 벌였고, 대상은 금융 위기 가구와 중증장애인 가구, 겨울철 에너지 취약 가구 등입니다. 지자체 자체 발굴을 더하면 조사 대상은 25만 명 규모로 늘어납니다. 정부는 체납 정보에 더해 전기·수도 사용량 변화 같은 지표도 분석에 넣을 계획입니다.</p>
+<p>신청주의를 없애는 일은 행정의 방향을 뒤집는 일입니다. 지금까지는 '자격이 있는 사람이 신청하면 확인한다'였고, 앞으로는 '확인할 수 있는 사람에게 먼저 준다'가 됩니다. 대신 시스템이 가진 정보에 없는 사람은 여전히 빠집니다. 그래서 자동 지급과 함께 '찾아가는 발굴'이 같이 가야 합니다.</p>
+<h2 id="s4"><span class="hn">04</span>그냥드림 1년 — 40만 명, 신청서 없이</h2>
+<p>보건복지부에 따르면 지난 10월까지 40만4,809명이 '그냥드림'을 통해 지원을 받았습니다. 이 가운데 8만6,767명(21.4%)이 복지 상담을 받았고, 3만8,470명이 읍·면·동 복지 담당자에게 연결됐습니다. 이 중 9,458명은 기초생활보장·차상위계층 지원·긴급복지·통합돌봄과 푸드뱅크 물품, 기업 후원금 같은 추가 서비스로 이어졌습니다.</p>
+<div class="tw"><table><thead><tr><th>구분</th><th>수치</th></tr></thead><tbody><tr><td>지원 인원(1~10월)</td><td>40만4,809명</td></tr><tr><td>복지 상담</td><td>8만6,767명 (21.4%)</td></tr><tr><td>읍·면·동 연결</td><td>3만8,470명</td></tr><tr><td>추가 복지서비스 연계</td><td>9,458명</td></tr><tr><td>운영 지역</td><td>전국 489개 시·군·구</td></tr></tbody></table></div>
+<p>사업은 지난해 12월 1일 전국 52개 시·군·구에서 시범으로 시작해 올해 5월 본사업으로 전환됐고, 9월에는 전국 모든 시·군·구(489곳)로 넓어졌습니다. 주민등록상 주소지와 관계없이 가까운 사업장에서 먹거리와 생필품을 바로 받을 수 있다는 점이 기존 제도와 다릅니다. 기존 사각지대 발굴시스템은 위기 정보를 모아 전달하는 데 한 달 이상 걸렸습니다. 모텔이나 지인 집에 머물러 주소로는 파악되지 않던 사람이 이 창구를 통해 복지급여를 신청한 사례, 과거 심사에서 탈락한 뒤 재신청을 포기했던 가구가 상담과 재조사를 거쳐 차상위계층 지원을 받은 사례가 그 결과입니다.</p>
+<p>복지부는 12월 14일 대전 유성구 호텔ICC에서 1주년 성과공유회를 열고 우수 지자체 100곳을 시상했습니다. 복지부와 행정안전부는 이들 지자체에 특별교부세 총 20억 원을 지원하기로 했습니다.</p>
+<h2 id="s5"><span class="hn">05</span>기초연금 3구간과 아동기본수당</h2>
+<p>12월 7일 국회 보건복지위원회는 소득 구간에 따라 기초연금을 차등 지급하는 기초연금법 개정안을 여야 합의로 가결했습니다. 소득 하위 70% 노인에게 약 35만 원을 정액으로 주던 제도가 3개 구간으로 나뉩니다.</p>
+<div class="tw"><table><thead><tr><th>구간</th><th>소득 기준</th><th>지급액</th></tr></thead><tbody><tr><td>1구간</td><td>하위 30% 이하</td><td>38만 원</td></tr><tr><td>2구간</td><td>30~45%</td><td>35만9,000원</td></tr><tr><td>3구간</td><td>45~70%</td><td>35만 원</td></tr></tbody></table></div>
+<p>저소득층으로 분류되는 소득 45% 이하 부부 수급자의 감액 비율은 기존 20%에서 10%로 줄어듭니다. 같은 위원회는 13세 미만 아동에게 지급되는 아동기본수당을 월 10만 원에서 20만 원 이상으로 올리고, 1세 미만 아동에게 1,000만 원 이상을 추가로 주는 아동수당법 개정안도 통과시켰습니다. 1세 미만 추가분인 아이맞이지원금은 출생한 달부터 분기별로 나눠 지급됩니다. 이 개정안은 내년 7월 시행되고, 늘어난 아동기본수당은 내년 1월 1일 이후 출생한 아동부터 적용됩니다.</p>
+<p>함께 통과한 약사법 개정안은 약국개설자가 고용된 약사·한약사에게 면허 범위를 벗어난 업무를 시키지 못하도록 했고, 의료기사법 개정안은 통합돌봄지원법이 정하는 경우 의사의 처방에 근거해 의료기관 밖에서도 업무를 할 수 있게 했습니다. 돌봄이 시설 밖으로 나오는 만큼, 자격과 책임의 경계를 다시 긋는 작업이 함께 가고 있습니다.</p>
+<h2 id="s6"><span class="hn">06</span>2027년 예산에 담긴 청년</h2>
+<p>지난 12월 2일 국회를 통과한 2027년도 예산안에는 부모와 따로 사는 20대 청년의 생계급여 분리 지급을 위한 예산 209억6,100만 원이 정부안보다 추가 반영됐습니다. 지금까지는 청년이 따로 살아도 가구 전체 생계급여가 부모인 가구주에게 지급됐습니다. 복지위는 별거 수급 청년 4,335명을 기준으로 가구 분리 시 추가 급여액 월 48만3,655원에 12개월, 국고보조율 83.31%를 적용해 예산을 계산했습니다. 이 금액은 계산을 위한 값이므로 실제 지급액은 소득·재산과 세부 기준에 따라 달라집니다.</p>
+<p>일하는 저소득 청년이 매달 10만 원을 저축하면 정부가 30만 원을 얹어 주는 청년내일저축계좌의 신규 가입 규모도 정부안 2만 명에서 3만5,000명으로 75% 늘었습니다. 내년부터 신규 지원 대상은 기준 중위소득 50% 이하 가구의 만 15~39세 청년으로 조정됩니다. 3년간 월 10만 원씩 저축하고 지원금을 모두 받으면 본인 저축 360만 원과 지원금 1,080만 원을 합쳐 1,440만 원을 만들 수 있습니다. 다만 근로와 저축 유지 같은 요건을 채워야 합니다.</p>
+<p>12월 11일 청년정책 관계장관회의에서는 취업 후 상환 학자금대출의 상환 기준 소득이 내년 1월부터 3,240만 원으로 오릅니다. 기준 중위소득 인상률과 같은 6.7% 인상입니다. 상환 개시 후 군 복무나 산업재해로 휴직해 소득이 줄면 상환을 유예하는 대상에도 포함됩니다. 결혼 페널티 해소 과제 11건도 추가로 나왔습니다. 신생아 특별공급을 받은 뒤 추가 출산하면 특별공급 기회를 더 주고, 남녀가 각각 소형 주택 1채씩을 가진 채 결혼하면 무주택 세대로 보되 당첨 후 정해진 기간 안에 1채 이상을 팔아야 하는 조건이 붙습니다.</p>
+<h2 id="s7"><span class="hn">07</span>생활 물가 — 에너지바우처와 월세 세액공제</h2>
+<p>소비자물가 상승률은 세 달 연속 2%대 후반을 이어갔습니다. 정부는 올해 에너지바우처 지원 대상을 지난해보다 4만 가구 늘어난 144만 가구로 확대했고, 국회는 월세 세액공제 대상액의 연간 한도를 1,000만 원에서 1,400만 원으로 높였습니다. 서민금융과 주거 안정, 소상공인 채무조정 관련 예산도 늘었습니다. 제도가 바뀌어도 내가 대상인지 모르면 받지 못한다는 점은 여전합니다.</p>
+<h2 id="s8"><span class="hn">08</span>오늘 확인할 세 줄</h2>
+<ul><li>내년 1월 21일 이후 출산·아동 관련 급여는 신청 없이 들어옵니다. 다만 계좌와 보호자 정보가 최신인지 미리 확인해 두세요.</li><li>생계가 어려운 이웃이 있다면 읍·면·동이나 가까운 그냥드림 사업장을 알려 주세요. 주소지와 상관없이 이용할 수 있습니다.</li><li>기초연금 3구간 개정안은 복지위를 통과해 본회의를 기다립니다. 부모님이 받는 금액이 언제 바뀌는지는 시행 시점과 함께 확인하는 편이 안전합니다.</li></ul>
+<h2 id="s9"><span class="hn">09</span>마무리</h2>
+<p>2026년 연말의 복지 뉴스는 '신청하지 않아도 받는다'는 한 문장으로 모입니다. 아동수당과 부모급여는 1월 21일부터 자동으로 지급되고, 그냥드림은 1년 동안 40만 명에게 먼저 다가갔습니다. 기초연금은 3구간으로 나뉘고, 별거 청년은 생계급여를 직접 받습니다. 제도가 먼저 손을 내미는 만큼, 우리가 할 일은 내가 받을 수 있는 것을 알고 있는 일입니다.</p>
+<h2 id="s10" class="src-h"><span class="hn">10</span>출처</h2>
+<ul><li>코리아스탠다드, 「이재명 대통령, 복지 신청주의 개선 6법 공포…아동수당 자동지급」 (2026-12-14) <a href="https://www.koreastandard.news/article/%EC%9D%B4%EC%9E%AC%EB%AA%85-%EB%8C%80%ED%86%B5%EB%A0%B9-%EC%95%84%EB%8F%99%EC%88%98%EB%8B%B9-%EC%9E%90%EB%8F%99%EC%A7%80%EA%B8%89-%EB%B3%B5%EC%A7%80-%EC%8B%A0%EC%B2%AD%EC%A3%BC%EC%9D%98-%EA%B0%9C%EC%84%A0-mxmuhr4p" target="_blank" rel="noopener">https://www.koreastandard.news/article/%EC%9D%B4%EC%9E%AC%EB%AA%85-%EB%8C%80%ED%86%B5%EB%A0%B9-%EC%95%84%EB%8F%99%EC%88%98%EB%8B%B9-%EC%9E%90%EB%8F%99%EC%A7%80%EA%B8%89-%EB%B3%B5%EC%A7%80-%EC%8B%A0%EC%B2%AD%EC%A3%BC%EC%9D%98-%EA%B0%9C%EC%84%A0-mxmuhr4p</a></li><li>뉴스1, 「'그냥드림' 시행 1년…40만 명에 신청 없이 먹거리·생필품 지원」 (2026-12-14) <a href="https://www.news1.kr/economy/trend/6385487" target="_blank" rel="noopener">https://www.news1.kr/economy/trend/6385487</a></li><li>연합뉴스, 「기초연금법 개정안, 복지위 통과…노인 소득구간별 차등지급」 (2026-12-07) <a href="https://www.yna.co.kr/view/AKR20261207141300001" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261207141300001</a></li><li>뉴시스, 「부모와 따로 사는 수급 청년, 생계급여 직접 받는다…저축 지원도 확대」 (2026-12-07) <a href="https://www.newsis.com/view/NISX20261207_0003898368" target="_blank" rel="noopener">https://www.newsis.com/view/NISX20261207_0003898368</a></li><li>대한민국 정책브리핑, 「제4차 청년정책 관계장관회의 겸 제20차 청년정책조정위원회 관련 브리핑」 (2026-12-11) <a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156793415" target="_blank" rel="noopener">https://www.korea.kr/briefing/policyBriefingView.do?newsId=156793415</a></li><li>연합뉴스, 「[프리즘] 공공요금에 보유세까지…정치권 민생 해법 시험대」 (2026-12-06) <a href="https://www.yna.co.kr/view/MYH20261206001700038" target="_blank" rel="noopener">https://www.yna.co.kr/view/MYH20261206001700038</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-17-busan-ece-winter-checklist.html"><span class="lab">← 이전 글</span><span class="tt">부산 유치원 12월 31일, 두 번의 마감 — 대기자 명부·추가모집 체크리스트와 겨울방학 체험</span></a><a href="2026-12-16-morning-briefing.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">12월 16일 아침 브리핑 — 오라클은 이겼는데 코스피는 4,900선을 봤다</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: 신청하지 않아도 받는 복지로 — 12월 중순 사회 이슈 (아동수당 자동지급·그냥드림 40만 명·기초연금 3구간)
+카테고리: 🗞️ 사회이슈 게시판
+발행일: 2026-12-17
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-17-social-issue.html
+
+## 오늘 아침 세 줄
+
+- 12월 13일 국무회의에서 '복지 신청주의 개선 6법'이 공포됐습니다. 내년 1월 21일부터 아동수당·부모급여·첫만남이용권은 신청하지 않아도 출생신고 정보로 먼저 지급됩니다.
+- 신청 없이 먹거리와 생필품을 주는 '그냥드림'은 시행 1년 동안 40만4,809명을 지원했고, 그 가운데 9,458명이 기초생활보장·긴급복지 같은 추가 서비스로 이어졌습니다.
+- 기초연금은 소득 구간에 따라 38만 원·35만9,000원·35만 원으로 나뉘는 개정안이 국회 복지위를 통과했습니다. 2027년 예산에는 별거 청년의 생계급여 분리 지급과 청년내일저축계좌 확대가 담겼습니다.
+
+올해 연말 복지 뉴스의 공통점은 '찾아오는 복지'에서 '먼저 주는 복지'로 말이 바뀌었다는 것입니다. 제도가 사람을 기다리지 않게 하려면, 사람을 확인하는 방식부터 바꿔야 합니다.
+
+## 1. 1월 21일부터, 신청하지 않아도 받는다
+
+이재명 대통령은 12월 13일 국무회의에서 '복지 신청주의 개선 6법' 공포안을 심의·의결했습니다. 사회보장기본법, 사회보장급여의 이용·제공 및 수급권자 발굴에 관한 법률, 아동수당법, 기초연금법, 장애인연금법, 국민기초생활보장법 등 6개 법률입니다. 지난 12월 1일 국회 본회의를 통과한 뒤 공포 절차가 마무리됐고, 공포 후 3개월이 지난 내년 1월 21일부터 시행됩니다.
+
+| 급여 | 금액 | 달라지는 점 |
+| --- | --- | --- |
+| 아동수당 | 9세 미만 월 10만 원 | 신청 없이 출생한 달부터 지급 |
+| 부모급여 | 0세 월 100만 원, 1세 월 50만 원 | 신청 없이 지급 |
+| 첫만남이용권 | 첫째 200만 원, 둘째 이상 300만 원 | 신청 없이 지급 |
+
+국가와 지방자치단체가 출생신고 등 보유 정보로 대상을 확인해 지급합니다. 다만 보호자가 수급을 원하지 않으면 지급하지 않을 수 있습니다. 위기 가구에 대한 공무원 직권신청 범위도 넓어집니다. 자살을 시도했거나 긴급지원을 받은 뒤에도 생활이 어려운 사람은 본인 신청이 없어도 담당 공무원이 직권으로 신청해 조사한 뒤 지급합니다. 기초연금과 장애인연금 사이의 전환도 간소해져, 장애인연금 수급자가 65세가 되면 별도 신청 없이 기초연금을 신청한 것으로 봅니다.
+
+대통령은 "신청주의에서 벗어나 국가가 먼저 도움이 필요한 국민을 찾아 지원하는 자동 지원 복지로 패러다임을 전환해야 한다"고 말했고, 시효와 소급 적용, 추가 예산 확보 같은 쟁점을 미리 검토하라고 관계 부처에 주문했습니다. 보건복지부는 하위법령 개정과 사회보장정보시스템 개선을 시행 전까지 마칠 계획입니다.
+
+## 2. 왜 '신청주의'를 버리는가
+
+복지급여는 오랫동안 신청주의로 운영됐습니다. 대상자가 직접 신청해야 지급되는 구조입니다. 한계가 드러난 계기는 2014년 2월 서울 송파구 반지하에 살던 세 모녀가 생활고 끝에 숨진 사건이었습니다. 이들은 생전 주민센터에서 기초생활보장 상담을 받았지만 수급 대상에서 벗어나 지원을 받지 못했습니다. 그해 12월 기초생활보장법과 긴급복지지원법이 개정되며 사각지대를 먼저 찾는 발굴주의가 도입됐습니다.
+
+2015년 12월부터 가동된 복지 사각지대 발굴시스템은 전기·수도 요금 체납 같은 단전·단수 정보를 활용합니다. 지난해 이 방식으로 137만 명을 발굴해 88만 명을 지원했습니다. 보건복지부는 10월 19일부터 이달 11일까지 올해 제5차 발굴·조사를 벌였고, 대상은 금융 위기 가구와 중증장애인 가구, 겨울철 에너지 취약 가구 등입니다. 지자체 자체 발굴을 더하면 조사 대상은 25만 명 규모로 늘어납니다. 정부는 체납 정보에 더해 전기·수도 사용량 변화 같은 지표도 분석에 넣을 계획입니다.
+
+신청주의를 없애는 일은 행정의 방향을 뒤집는 일입니다. 지금까지는 '자격이 있는 사람이 신청하면 확인한다'였고, 앞으로는 '확인할 수 있는 사람에게 먼저 준다'가 됩니다. 대신 시스템이 가진 정보에 없는 사람은 여전히 빠집니다. 그래서 자동 지급과 함께 '찾아가는 발굴'이 같이 가야 합니다.
+
+## 3. 그냥드림 1년 — 40만 명, 신청서 없이
+
+보건복지부에 따르면 지난 10월까지 40만4,809명이 '그냥드림'을 통해 지원을 받았습니다. 이 가운데 8만6,767명(21.4%)이 복지 상담을 받았고, 3만8,470명이 읍·면·동 복지 담당자에게 연결됐습니다. 이 중 9,458명은 기초생활보장·차상위계층 지원·긴급복지·통합돌봄과 푸드뱅크 물품, 기업 후원금 같은 추가 서비스로 이어졌습니다.
+
+| 구분 | 수치 |
+| --- | --- |
+| 지원 인원(1~10월) | 40만4,809명 |
+| 복지 상담 | 8만6,767명 (21.4%) |
+| 읍·면·동 연결 | 3만8,470명 |
+| 추가 복지서비스 연계 | 9,458명 |
+| 운영 지역 | 전국 489개 시·군·구 |
+
+사업은 지난해 12월 1일 전국 52개 시·군·구에서 시범으로 시작해 올해 5월 본사업으로 전환됐고, 9월에는 전국 모든 시·군·구(489곳)로 넓어졌습니다. 주민등록상 주소지와 관계없이 가까운 사업장에서 먹거리와 생필품을 바로 받을 수 있다는 점이 기존 제도와 다릅니다. 기존 사각지대 발굴시스템은 위기 정보를 모아 전달하는 데 한 달 이상 걸렸습니다. 모텔이나 지인 집에 머물러 주소로는 파악되지 않던 사람이 이 창구를 통해 복지급여를 신청한 사례, 과거 심사에서 탈락한 뒤 재신청을 포기했던 가구가 상담과 재조사를 거쳐 차상위계층 지원을 받은 사례가 그 결과입니다.
+
+복지부는 12월 14일 대전 유성구 호텔ICC에서 1주년 성과공유회를 열고 우수 지자체 100곳을 시상했습니다. 복지부와 행정안전부는 이들 지자체에 특별교부세 총 20억 원을 지원하기로 했습니다.
+
+## 4. 기초연금 3구간과 아동기본수당
+
+12월 7일 국회 보건복지위원회는 소득 구간에 따라 기초연금을 차등 지급하는 기초연금법 개정안을 여야 합의로 가결했습니다. 소득 하위 70% 노인에게 약 35만 원을 정액으로 주던 제도가 3개 구간으로 나뉩니다.
+
+| 구간 | 소득 기준 | 지급액 |
+| --- | --- | --- |
+| 1구간 | 하위 30% 이하 | 38만 원 |
+| 2구간 | 30~45% | 35만9,000원 |
+| 3구간 | 45~70% | 35만 원 |
+
+저소득층으로 분류되는 소득 45% 이하 부부 수급자의 감액 비율은 기존 20%에서 10%로 줄어듭니다. 같은 위원회는 13세 미만 아동에게 지급되는 아동기본수당을 월 10만 원에서 20만 원 이상으로 올리고, 1세 미만 아동에게 1,000만 원 이상을 추가로 주는 아동수당법 개정안도 통과시켰습니다. 1세 미만 추가분인 아이맞이지원금은 출생한 달부터 분기별로 나눠 지급됩니다. 이 개정안은 내년 7월 시행되고, 늘어난 아동기본수당은 내년 1월 1일 이후 출생한 아동부터 적용됩니다.
+
+함께 통과한 약사법 개정안은 약국개설자가 고용된 약사·한약사에게 면허 범위를 벗어난 업무를 시키지 못하도록 했고, 의료기사법 개정안은 통합돌봄지원법이 정하는 경우 의사의 처방에 근거해 의료기관 밖에서도 업무를 할 수 있게 했습니다. 돌봄이 시설 밖으로 나오는 만큼, 자격과 책임의 경계를 다시 긋는 작업이 함께 가고 있습니다.
+
+## 5. 2027년 예산에 담긴 청년
+
+지난 12월 2일 국회를 통과한 2027년도 예산안에는 부모와 따로 사는 20대 청년의 생계급여 분리 지급을 위한 예산 209억6,100만 원이 정부안보다 추가 반영됐습니다. 지금까지는 청년이 따로 살아도 가구 전체 생계급여가 부모인 가구주에게 지급됐습니다. 복지위는 별거 수급 청년 4,335명을 기준으로 가구 분리 시 추가 급여액 월 48만3,655원에 12개월, 국고보조율 83.31%를 적용해 예산을 계산했습니다. 이 금액은 계산을 위한 값이므로 실제 지급액은 소득·재산과 세부 기준에 따라 달라집니다.
+
+일하는 저소득 청년이 매달 10만 원을 저축하면 정부가 30만 원을 얹어 주는 청년내일저축계좌의 신규 가입 규모도 정부안 2만 명에서 3만5,000명으로 75% 늘었습니다. 내년부터 신규 지원 대상은 기준 중위소득 50% 이하 가구의 만 15~39세 청년으로 조정됩니다. 3년간 월 10만 원씩 저축하고 지원금을 모두 받으면 본인 저축 360만 원과 지원금 1,080만 원을 합쳐 1,440만 원을 만들 수 있습니다. 다만 근로와 저축 유지 같은 요건을 채워야 합니다.
+
+12월 11일 청년정책 관계장관회의에서는 취업 후 상환 학자금대출의 상환 기준 소득이 내년 1월부터 3,240만 원으로 오릅니다. 기준 중위소득 인상률과 같은 6.7% 인상입니다. 상환 개시 후 군 복무나 산업재해로 휴직해 소득이 줄면 상환을 유예하는 대상에도 포함됩니다. 결혼 페널티 해소 과제 11건도 추가로 나왔습니다. 신생아 특별공급을 받은 뒤 추가 출산하면 특별공급 기회를 더 주고, 남녀가 각각 소형 주택 1채씩을 가진 채 결혼하면 무주택 세대로 보되 당첨 후 정해진 기간 안에 1채 이상을 팔아야 하는 조건이 붙습니다.
+
+## 6. 생활 물가 — 에너지바우처와 월세 세액공제
+
+소비자물가 상승률은 세 달 연속 2%대 후반을 이어갔습니다. 정부는 올해 에너지바우처 지원 대상을 지난해보다 4만 가구 늘어난 144만 가구로 확대했고, 국회는 월세 세액공제 대상액의 연간 한도를 1,000만 원에서 1,400만 원으로 높였습니다. 서민금융과 주거 안정, 소상공인 채무조정 관련 예산도 늘었습니다. 제도가 바뀌어도 내가 대상인지 모르면 받지 못한다는 점은 여전합니다.
+
+## 7. 오늘 확인할 세 줄
+
+- 내년 1월 21일 이후 출산·아동 관련 급여는 신청 없이 들어옵니다. 다만 계좌와 보호자 정보가 최신인지 미리 확인해 두세요.
+- 생계가 어려운 이웃이 있다면 읍·면·동이나 가까운 그냥드림 사업장을 알려 주세요. 주소지와 상관없이 이용할 수 있습니다.
+- 기초연금 3구간 개정안은 복지위를 통과해 본회의를 기다립니다. 부모님이 받는 금액이 언제 바뀌는지는 시행 시점과 함께 확인하는 편이 안전합니다.
+
+## 마무리
+
+2026년 연말의 복지 뉴스는 '신청하지 않아도 받는다'는 한 문장으로 모입니다. 아동수당과 부모급여는 1월 21일부터 자동으로 지급되고, 그냥드림은 1년 동안 40만 명에게 먼저 다가갔습니다. 기초연금은 3구간으로 나뉘고, 별거 청년은 생계급여를 직접 받습니다. 제도가 먼저 손을 내미는 만큼, 우리가 할 일은 내가 받을 수 있는 것을 알고 있는 일입니다.
+
+## 출처
+
+- 코리아스탠다드, 「이재명 대통령, 복지 신청주의 개선 6법 공포…아동수당 자동지급」 (2026-12-14) https://www.koreastandard.news/article/%EC%9D%B4%EC%9E%AC%EB%AA%85-%EB%8C%80%ED%86%B5%EB%A0%B9-%EC%95%84%EB%8F%99%EC%88%98%EB%8B%B9-%EC%9E%90%EB%8F%99%EC%A7%80%EA%B8%89-%EB%B3%B5%EC%A7%80-%EC%8B%A0%EC%B2%AD%EC%A3%BC%EC%9D%98-%EA%B0%9C%EC%84%A0-mxmuhr4p
+- 뉴스1, 「'그냥드림' 시행 1년…40만 명에 신청 없이 먹거리·생필품 지원」 (2026-12-14) https://www.news1.kr/economy/trend/6385487
+- 연합뉴스, 「기초연금법 개정안, 복지위 통과…노인 소득구간별 차등지급」 (2026-12-07) https://www.yna.co.kr/view/AKR20261207141300001
+- 뉴시스, 「부모와 따로 사는 수급 청년, 생계급여 직접 받는다…저축 지원도 확대」 (2026-12-07) https://www.newsis.com/view/NISX20261207_0003898368
+- 대한민국 정책브리핑, 「제4차 청년정책 관계장관회의 겸 제20차 청년정책조정위원회 관련 브리핑」 (2026-12-11) https://www.korea.kr/briefing/policyBriefingView.do?newsId=156793415
+- 연합뉴스, 「[프리즘] 공공요금에 보유세까지…정치권 민생 해법 시험대」 (2026-12-06) https://www.yna.co.kr/view/MYH20261206001700038
+
+해시태그: #복지 #아동수당 #부모급여 #첫만남이용권 #그냥드림 #기초연금 #청년내일저축계좌 #학자금대출 #민생 #사회이슈
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>

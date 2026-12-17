@@ -4,7 +4,7 @@
 
 - 쇼룸 — https://honeytem911.github.io/
 - 심리·성향 테스트 — https://honeytem911.github.io/tests.html
-- 게시판 (이슈 · 작업물 · 웹소설) — https://honeytem911.github.io/posts/
+- 게시판 (AI·경제 · IT · 교육·유보통합 · 부산 유아교육 · 사회이슈 · 웹소설) — https://honeytem911.github.io/posts/
 - Mireu Studio 도안 라인업 (Gumroad 20종 · Etsy 11종) — https://honeytem911.github.io/posts/2026-12-16-mireu-studio-lineup.html
 
 ## 무엇이 있나
@@ -13,8 +13,8 @@
 | --- | --- |
 | `index.html` | 사진 중심 2열 쇼룸. 아이템 31개를 번호·카테고리·가격대로 찾아보는 화면 |
 | `tests.html` | 토끼·고양이 캐릭터로 보는 심리·성향 테스트 6종. 결과 저장 없이 브라우저에서만 동작 |
-| `posts/index.html` | 게시판 목차. 이슈 · 작업물 · 웹소설 세 갈래 |
-| `posts/*.html` | 이슈·작업물 글과 웹소설 회차. 각 글은 티스토리·포스타입에 그대로 붙여넣을 수 있는 원고 복사 버튼을 제공 |
+| `posts/index.html` | 게시판 목차. AI·경제 · IT · 교육·유보통합 · 부산 유아교육 · 사회이슈 + 웹소설 |
+| `posts/*.html` | 카테고리별 아침 글과 웹소설 회차. 각 글은 티스토리·포스타입에 그대로 붙여넣을 수 있는 원고 복사 버튼을 제공 |
 
 ### 웹소설 · 미르토리 (4편 8화)
 
