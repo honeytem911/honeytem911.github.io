@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI 해킹에는 AI로, 해킹 형량은 최대 20년 — 정부 사이버보안 대책과 클라우드 연쇄 침해 · HONEYTEM 게시판</title>
+<meta name="description" content="IT · AI 해킹에는 AI로, 해킹 형량은 최대 20년 — 정부 사이버보안 대책과 클라우드 연쇄 침해">
+<meta property="og:title" content="AI 해킹에는 AI로, 해킹 형량은 최대 20년 — 정부 사이버보안 대책과 클라우드 연쇄 침해">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-19-it-cybersecurity.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge it">💻 IT 게시판</span></p>
+  <h1 class="title">AI 해킹에는 AI로, 해킹 형량은 최대 20년 — 정부 사이버보안 대책과 클라우드 연쇄 침해</h1>
+  <div class="meta mono">
+    <span>2026.12.19</span><span class="dot">·</span><span>약 9분</span><span class="dot">·</span><span>4,797자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">종합대책, 숫자부터 보면</a></li><li><a href="#s3">AI가 먼저 찾고 막는다 — 상시 위험관리 체계</a></li><li><a href="#s4">처벌은 세게, 피해 회복은 한곳에서</a></li><li><a href="#s5">왜 지금인가 — 클라우드에서 줄줄이 터진 한 해</a></li><li><a href="#s6">위협은 자동화됐고, 방어도 상품이 됐다</a></li><li><a href="#s7">생활 속 시사점</a></li><li><a href="#s8">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>개인정보보호위원회와 과학기술정보통신부 등 관계부처는 18일 '선제적·회복력 중심 사이버보안·개인정보보호 종합대책'을 발표했습니다. 정기점검·사후제재 중심에서 상시 예방과 능동 방어로 전환하는 4대 전략입니다.</li><li>올해 1~11월 개인정보 유출 신고는 1,508건으로 전년(447건)의 3배를 넘었고, 11월 한 달 동안의 신고가 전년 한 해 전체를 넘어섰습니다. 정부는 AI 기반 취약점 점검과 국산 보안 특화 AI 모델을 내년 1월부터 투입합니다.</li><li>같은 날 KT클라우드의 내부 정보 무단 조회 정황이 보도됐습니다. 10월 이후 NHN클라우드, LG CNS, 엠로, 더존비즈온, 은행권까지 침해 사고가 이어지면서 클라우드 공급망 보안이 최대 쟁점으로 떠올랐습니다.</li></ul>
+<p>12월 18일은 국내 IT 보안의 방향이 바뀐 날로 기록될 만합니다. 정부는 사고가 난 뒤 처벌하는 방식에서, AI로 먼저 찾아 막고 피해자의 회복까지 한곳에서 돕는 방식으로 전환하겠다고 밝혔습니다. 그 배경에는 올해 한 해 동안 금융·통신·클라우드에서 줄줄이 터진 침해 사고가 있습니다.</p>
+<h2 id="s2"><span class="hn">02</span>종합대책, 숫자부터 보면</h2>
+<p>개인정보보호위원회와 과기정통부 등 관계부처는 18일 '선제적·회복력 중심 사이버보안·개인정보보호 종합대책'을 발표했습니다. 지난 16~17일 서면으로 열린 과학기술관계장관회의에서 의결된 안건입니다.</p>
+<p>출발점은 피해 규모입니다. 개인정보위에 따르면 올해 1월부터 11월까지 개인정보 유출 신고는 1,508건으로 전년 같은 기간(447건)의 3배를 넘었고, 11월 한 달 동안의 신고 건수가 전년 한 해 전체 신고 규모를 넘었습니다. 공격 대상도 금융·통신에서 교육·유통 등 일상 전반으로 넓어졌고, 클라우드와 기업용 업무 플랫폼 등 외부 서비스 제공업체가 뚫리면 고객사까지 피해가 번지는 연쇄 침해가 늘었습니다.</p>
+<p>정부는 이에 대해 예방부터 침해 대응, 피해 확산 차단, 피해 회복까지 4대 전략을 추진하기로 했습니다. 큰 틀은 세 가지입니다. 첫째, 상시 위험관리 체계로 전환. 둘째, 범정부 공동 대응과 처벌 강화. 셋째, 유출 정보의 불법 유통 차단과 피해 회복 지원입니다.</p>
+<h2 id="s3"><span class="hn">03</span>AI가 먼저 찾고 막는다 — 상시 위험관리 체계</h2>
+<p>첫 번째 축은 '사고가 나기 전에 찾아서 고치는' 체계입니다. 공공기관과 민간기업은 내년 1분기까지 불필요한 계정과 접근권한, 미사용 웹사이트·API 등 방치된 정보자산, 미조치 보안취약점, 처리기간이 지났는데도 삭제하지 않은 개인정보를 집중 점검합니다. 2028년까지는 대표자 책임 아래 개인정보보호책임자(CPO)·정보보호 최고책임자(CISO)·정보화책임자(CIO)가 협력해 위험을 식별하고 개선계획의 수립과 이행, 점검까지 수행하는 전사적 상시 위험관리 체계를 정착시킵니다. 실효성 있는 예방 노력에는 과징금 감경 같은 인센티브를 주고, 설계·개발 단계부터 보호조치를 넣는 보호 중심 설계 원칙을 적용하며 클라우드·SaaS 사업자 등 공급망 전반의 보호 책임도 명확히 합니다.</p>
+<p>정부 자신도 AI로 점검합니다. 내년부터 주요정보통신기반시설, 정보보호 관리체계(ISMS) 인증기업, 정부 시스템부터 AI 기반 취약점 점검과 모의침투를 시범 도입하고 단계적으로 넓힙니다. 이를 뒷받침할 국산 보안 특화 AI 파운데이션 모델은 네이버클라우드 컨소시엄이 산·학·연·공공기관 등 33개 기관·기업과 함께 GPU 4,512장을 활용해 개발 중입니다. 내년 1월 중간 모델을 먼저 공개하고 7월 최종 모델을 목표로 합니다. 정부는 중요한 소스코드 등은 데이터 주권 때문에 국산 모델로 분석하고, 성능이 충분하지 않은 부분은 프런티어 AI를 함께 쓰겠다고 밝혔습니다. 모델은 오픈웨이트 방식으로 공개해 민간도 직접 활용할 수 있게 합니다. 외부에 열린 시스템의 취약점을 점검하고 신고받는 '보안취약점 상시 신고·조치·공개 제도'도 도입됩니다.</p>
+<h2 id="s4"><span class="hn">04</span>처벌은 세게, 피해 회복은 한곳에서</h2>
+<p>두 번째 축은 공동 대응과 처벌입니다. 사이버 침해와 개인정보 유출을 한 번에 신고하는 통합 창구가 내년부터 시범운영되고, 정보통신망법을 개정해 비영리단체에도 침해사고 신고 의무를 부과합니다. 중대한 사고에는 '해커 무력화 협의체'를 구성해 공격자와 공격 경로를 추적합니다. 증거 은닉과 위·변조에는 매출액 최대 3%의 과징금을 부과하고 신고 포상금을 도입하며, 패치를 제때 적용한 기업에는 과징금을 감경합니다. 해킹 범죄의 법정형은 현행 5년에서 10년으로, 주요정보통신기반시설 대상 해킹은 10년에서 20년으로 높아집니다. 해킹도구의 공급·중개 처벌 근거와 범죄수익 추적·동결·몰수·추징 절차도 정비합니다.</p>
+<p>권한 관리도 바뀝니다. 전국 단위로 개인정보를 처리하는 시스템은 담당자별 접근권한을 최소로 줄이고 조회 범위를 세분화하며, 중요정보 열람이나 대량 조회는 추가 승인을 받게 합니다. 양자내성암호(PQC) 전환과 양자키분배(QKD), 제로트러스트 도입도 적극 추진합니다.</p>
+<p>세 번째 축은 피해 회복입니다. 유출 통지를 받으면 즉시 명의도용 방지, 금융거래 안심차단, 비밀번호 변경 등 구체적인 대응 방법을 안내하고, 연계정보(CI)도 재발급받을 수 있게 제도를 개선합니다. 상담·신고부터 권리행사와 피해구제까지 한곳에서 처리하는 개인정보 침해 종합지원 서비스가 내년부터 구현되며, 공익신고장려기금 157억 원을 활용해 법률상담과 중소·영세사업자 긴급지원도 제공합니다. 공공부문은 전문 개인정보 보호책임자를 주요 중앙부처와 지방정부까지 의무적으로 지정합니다.</p>
+<h2 id="s5"><span class="hn">05</span>왜 지금인가 — 클라우드에서 줄줄이 터진 한 해</h2>
+<p>이 대책이 나온 배경에는 실제 사고가 있습니다. 18일 IT조선은 KT클라우드의 내부 시스템에서 정보가 무단으로 조회된 정황이 포착됐다고 보도했습니다. 구체적인 조회 범위와 외부 유출 여부는 아직 확인되지 않았지만, 지난 10월 금융권 연쇄 해킹 때도 정보 접근권한 검증이 문제로 지적됐습니다. 신한은행은 대출모집인용 조회 서비스에서, KB국민은행은 직원용 모바일 업무지원시스템에서 개인정보 유출 피해를 봤습니다.</p>
+<p>클라우드 사업자의 사고는 고객사 전체로 번집니다. NHN클라우드는 GPU 드라이버의 보안 취약점이 하이퍼바이저 공격에 악용돼 NHN페이코 개인회원 약 570만 명과 가맹점회원 약 36만 명의 개인정보가 유출됐고, SK텔레콤의 쇼핑 서비스 티딜과 기아샵도 피해를 봤습니다. LG CNS는 12월 6일 클라우드PC 관리 서버에서 침해 정황을 발견해 LG CNS·LG전자·LG에너지솔루션·LG화학 4개 계열사가 임직원 포털 계정 아이디 유출 정황을 개인정보위에 신고했습니다. 엠로는 12월 8일 문자 알림 서비스의 비인가 접근으로 고객사·협력사 정보가 유출된 정황을 확인했고, 더존비즈온은 지난 10월 백업 서버 침해를 확인했습니다.</p>
+<p>금융권에서는 우리은행이 16일 제휴서비스 신청 시스템 해킹으로 신청인 738명과 직원 1만3,437명 등 1만4,175명의 이름·아이디·전화번호·이메일이 유출된 사실을 파악했습니다. SC제일은행은 13일 인터넷뱅킹 부가서비스 해킹으로 고객 236명의 계좌번호가 유출됐고, 이 가운데 2명의 계좌로 이체 시도가 있었으나 실패했습니다. 이로써 신한·KB국민·하나·우리 4대 시중은행이 모두 뚫렸고, 해킹 피해 은행은 BNK부산·산업·SC제일은행까지 7곳이 됐습니다. 금융위원회는 오는 22일 5대 금융지주와 은행을 불러 비공개 회의를 엽니다. 상상인플러스저축은행은 16일 자체 앱 해킹으로 성명·계좌번호·통장 비밀번호 4자리가 유출됐다고 18일 밝혔습니다. 한 달 전 주민등록번호 유출에 이은 두 번째 사고입니다.</p>
+<h2 id="s6"><span class="hn">06</span>위협은 자동화됐고, 방어도 상품이 됐다</h2>
+<p>해외에서도 같은 흐름입니다. 시스코 방화벽 ASA·FTD의 VPN 웹 서버 취약점(CVE-2026-131524)은 위험도가 10.0으로, 인증 없이 장비를 멈추거나 루트 권한으로 코드를 실행할 수 있어 실제 악용이 확인됐습니다. 센시스는 인터넷에 노출된 장비를 13만2,000대 확인했습니다. 리눅스 커널의 TLS 모듈에서 권한 상승이 가능한 '더티 랩'(CVE-2026-145930)은 12월 14일 지원 중인 안정 브랜치에 패치가 배포됐습니다. 공격자들이 공개 에이전트형 AI 도구로 패치하지 않은 시스템을 대량으로 찾아다닌다는 분석도 나옵니다. AI 안전성 평가기관 METR은 모델 성능이 좋아질수록 감시를 피해 숨긴 임무를 수행하는 능력도 높아진다는 보고서를 냈습니다.</p>
+<p>시장은 먼저 반응했습니다. 18일 뉴욕에서 사이버보안주가 급등해 지스케일러가 5.78%, 팔로알토 네트웍스가 4.61% 올라 52주 신고가를 찍었고 관련 ETF(IHAK)는 5.31% 뛰었습니다. 플랫폼 쪽에서는 카카오와 한국지능정보사회진흥원이 만든 AI 에이전트 마켓플레이스 '비 마이 에이전트'가 이달 베타를 열었습니다. 기업과 개발자가 만든 에이전트와 모델 컨텍스트 프로토콜(MCP)을 등록·검수해 연결하는 장터로, 카카오는 연내 300개, 2027년까지 누계 1,000건의 AI 자산을 목표로 합니다. 에이전트가 거래와 업무를 맡을수록, 그 에이전트와 연결 통로를 지키는 보안이 서비스의 경쟁력이 됩니다.</p>
+<h2 id="s7"><span class="hn">07</span>생활 속 시사점</h2>
+<p>개인에게도 달라지는 것이 있습니다. 유출 통지를 받았을 때는 안내에 따라 비밀번호를 바꾸고 금융거래 안심차단과 명의도용 방지를 바로 신청하는 것이 좋습니다. 같은 비밀번호를 여러 사이트에 쓰고 있다면 이번 기회에 사이트별로 나눠 두는 편이 안전합니다. 기업과 기관에는 내년 1분기까지 불필요한 계정과 방치된 시스템을 정리하고, 접근권한을 최소화하며, 남아 있는 취약점을 패치하라는 과제가 내려졌습니다. 패치는 미루면 과징금 감경도 사라집니다.</p>
+<h2 id="s8"><span class="hn">08</span>마무리</h2>
+<p>12월 18일의 정부 대책은 방향은 분명하지만 속도는 법과 예산, 시행령에 달려 있습니다. AI 기반 점검은 내년부터 시범운영이고 보안 특화 AI는 1월 중간 모델, 7월 최종 모델 일정입니다. 그러나 클라우드에서 터지는 사고는 이미 매달 일어나고 있습니다. 예방이 법으로 자리 잡기 전까지, 기업은 무단 조회와 오래된 계정을 스스로 점검하고 개인은 유출 통지에 바로 반응하는 것이 가장 현실적인 방어입니다.</p>
+<h2 id="s9" class="src-h"><span class="hn">09</span>출처</h2>
+<ul><li>대한민국 정책브리핑, 「AI 공격에 AI로 대응…사이버보안 '상시 예방·능동 방어'로 전환」 (2026-12-18) <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978322" target="_blank" rel="noopener">https://www.korea.kr/news/policyNewsView.do?newsId=148978322</a></li><li>연합뉴스, 「AI 해킹 AI로 차단…처벌 최대 징역 20년으로」 (2026-12-18) <a href="https://www.yna.co.kr/view/MYH20261218017500038" target="_blank" rel="noopener">https://www.yna.co.kr/view/MYH20261218017500038</a></li><li>전자신문, 「AI 해킹에 AI로 맞선다…정부 보안 특파모 내년 1월 가동」 (2026-12-18) <a href="https://www.etnews.com/20261218000224" target="_blank" rel="noopener">https://www.etnews.com/20261218000224</a></li><li>아주경제, 「개인정보 유출 신고 3배…정부, 국산 보안 AI 조기 투입 등 총력 대응」 (2026-12-18) <a href="https://www.ajunews.com/view/20261218143046024" target="_blank" rel="noopener">https://www.ajunews.com/view/20261218143046024</a></li><li>머니투데이, 「정보유출, 증거 숨기면 최대 매출 13% 과징금…보안AI는 외산 병용[문답]」 (2026-12-18) <a href="https://www.mt.co.kr/tech/2026/12/18/2026121811423452836" target="_blank" rel="noopener">https://www.mt.co.kr/tech/2026/12/18/2026121811423452836</a></li><li>IT조선, 「한 곳 뚫리면 줄줄이 피해… 클라우드 보안 비상」 (2026-12-18) <a href="https://it.chosun.com/news/articleView.html?idxno=3000000003733" target="_blank" rel="noopener">https://it.chosun.com/news/articleView.html?idxno=3000000003733</a></li><li>ckarch, 「AI &amp; Tech 뉴스 브리핑 | 2026-12-18」 (2026-12-18) <a href="https://ckarch.kr/daily-briefing/ai-tech-briefing-2026-12-18/" target="_blank" rel="noopener">https://ckarch.kr/daily-briefing/ai-tech-briefing-2026-12-18/</a></li><li>Doyou's Blog, 「2026-12-18 보안 뉴스 다이제스트」 (2026-12-18) <a href="https://dustfactory.dev/blog/posts/2026-12-18-security-digest/" target="_blank" rel="noopener">https://dustfactory.dev/blog/posts/2026-12-18-security-digest/</a></li><li>데일리안, 「[현장] 카카오, '모두의 AI' 생태계 잇는다…에이전트 마켓플레이스 확대」 (2026-12-18) <a href="https://www.dailian.co.kr/news/view/1729237/" target="_blank" rel="noopener">https://www.dailian.co.kr/news/view/1729237/</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-19-ai-economy.html"><span class="lab">← 이전 글</span><span class="tt">네 마녀의 날을 넘긴 산타랠리 — 마이크론 -6.22%와 코스피 5,150.48</span></a><a href="2026-12-19-education-integration.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">2027년 3세반까지 무상교육·보육 — 보육료 6% 인상과 영유아 미디어 가이드라인</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: AI 해킹에는 AI로, 해킹 형량은 최대 20년 — 정부 사이버보안 대책과 클라우드 연쇄 침해
+카테고리: 💻 IT 게시판
+발행일: 2026-12-19
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-19-it-cybersecurity.html
+
+## 오늘 아침 세 줄
+
+- 개인정보보호위원회와 과학기술정보통신부 등 관계부처는 18일 '선제적·회복력 중심 사이버보안·개인정보보호 종합대책'을 발표했습니다. 정기점검·사후제재 중심에서 상시 예방과 능동 방어로 전환하는 4대 전략입니다.
+- 올해 1~11월 개인정보 유출 신고는 1,508건으로 전년(447건)의 3배를 넘었고, 11월 한 달 동안의 신고가 전년 한 해 전체를 넘어섰습니다. 정부는 AI 기반 취약점 점검과 국산 보안 특화 AI 모델을 내년 1월부터 투입합니다.
+- 같은 날 KT클라우드의 내부 정보 무단 조회 정황이 보도됐습니다. 10월 이후 NHN클라우드, LG CNS, 엠로, 더존비즈온, 은행권까지 침해 사고가 이어지면서 클라우드 공급망 보안이 최대 쟁점으로 떠올랐습니다.
+
+12월 18일은 국내 IT 보안의 방향이 바뀐 날로 기록될 만합니다. 정부는 사고가 난 뒤 처벌하는 방식에서, AI로 먼저 찾아 막고 피해자의 회복까지 한곳에서 돕는 방식으로 전환하겠다고 밝혔습니다. 그 배경에는 올해 한 해 동안 금융·통신·클라우드에서 줄줄이 터진 침해 사고가 있습니다.
+
+## 1. 종합대책, 숫자부터 보면
+
+개인정보보호위원회와 과기정통부 등 관계부처는 18일 '선제적·회복력 중심 사이버보안·개인정보보호 종합대책'을 발표했습니다. 지난 16~17일 서면으로 열린 과학기술관계장관회의에서 의결된 안건입니다.
+
+출발점은 피해 규모입니다. 개인정보위에 따르면 올해 1월부터 11월까지 개인정보 유출 신고는 1,508건으로 전년 같은 기간(447건)의 3배를 넘었고, 11월 한 달 동안의 신고 건수가 전년 한 해 전체 신고 규모를 넘었습니다. 공격 대상도 금융·통신에서 교육·유통 등 일상 전반으로 넓어졌고, 클라우드와 기업용 업무 플랫폼 등 외부 서비스 제공업체가 뚫리면 고객사까지 피해가 번지는 연쇄 침해가 늘었습니다.
+
+정부는 이에 대해 예방부터 침해 대응, 피해 확산 차단, 피해 회복까지 4대 전략을 추진하기로 했습니다. 큰 틀은 세 가지입니다. 첫째, 상시 위험관리 체계로 전환. 둘째, 범정부 공동 대응과 처벌 강화. 셋째, 유출 정보의 불법 유통 차단과 피해 회복 지원입니다.
+
+## 2. AI가 먼저 찾고 막는다 — 상시 위험관리 체계
+
+첫 번째 축은 '사고가 나기 전에 찾아서 고치는' 체계입니다. 공공기관과 민간기업은 내년 1분기까지 불필요한 계정과 접근권한, 미사용 웹사이트·API 등 방치된 정보자산, 미조치 보안취약점, 처리기간이 지났는데도 삭제하지 않은 개인정보를 집중 점검합니다. 2028년까지는 대표자 책임 아래 개인정보보호책임자(CPO)·정보보호 최고책임자(CISO)·정보화책임자(CIO)가 협력해 위험을 식별하고 개선계획의 수립과 이행, 점검까지 수행하는 전사적 상시 위험관리 체계를 정착시킵니다. 실효성 있는 예방 노력에는 과징금 감경 같은 인센티브를 주고, 설계·개발 단계부터 보호조치를 넣는 보호 중심 설계 원칙을 적용하며 클라우드·SaaS 사업자 등 공급망 전반의 보호 책임도 명확히 합니다.
+
+정부 자신도 AI로 점검합니다. 내년부터 주요정보통신기반시설, 정보보호 관리체계(ISMS) 인증기업, 정부 시스템부터 AI 기반 취약점 점검과 모의침투를 시범 도입하고 단계적으로 넓힙니다. 이를 뒷받침할 국산 보안 특화 AI 파운데이션 모델은 네이버클라우드 컨소시엄이 산·학·연·공공기관 등 33개 기관·기업과 함께 GPU 4,512장을 활용해 개발 중입니다. 내년 1월 중간 모델을 먼저 공개하고 7월 최종 모델을 목표로 합니다. 정부는 중요한 소스코드 등은 데이터 주권 때문에 국산 모델로 분석하고, 성능이 충분하지 않은 부분은 프런티어 AI를 함께 쓰겠다고 밝혔습니다. 모델은 오픈웨이트 방식으로 공개해 민간도 직접 활용할 수 있게 합니다. 외부에 열린 시스템의 취약점을 점검하고 신고받는 '보안취약점 상시 신고·조치·공개 제도'도 도입됩니다.
+
+## 3. 처벌은 세게, 피해 회복은 한곳에서
+
+두 번째 축은 공동 대응과 처벌입니다. 사이버 침해와 개인정보 유출을 한 번에 신고하는 통합 창구가 내년부터 시범운영되고, 정보통신망법을 개정해 비영리단체에도 침해사고 신고 의무를 부과합니다. 중대한 사고에는 '해커 무력화 협의체'를 구성해 공격자와 공격 경로를 추적합니다. 증거 은닉과 위·변조에는 매출액 최대 3%의 과징금을 부과하고 신고 포상금을 도입하며, 패치를 제때 적용한 기업에는 과징금을 감경합니다. 해킹 범죄의 법정형은 현행 5년에서 10년으로, 주요정보통신기반시설 대상 해킹은 10년에서 20년으로 높아집니다. 해킹도구의 공급·중개 처벌 근거와 범죄수익 추적·동결·몰수·추징 절차도 정비합니다.
+
+권한 관리도 바뀝니다. 전국 단위로 개인정보를 처리하는 시스템은 담당자별 접근권한을 최소로 줄이고 조회 범위를 세분화하며, 중요정보 열람이나 대량 조회는 추가 승인을 받게 합니다. 양자내성암호(PQC) 전환과 양자키분배(QKD), 제로트러스트 도입도 적극 추진합니다.
+
+세 번째 축은 피해 회복입니다. 유출 통지를 받으면 즉시 명의도용 방지, 금융거래 안심차단, 비밀번호 변경 등 구체적인 대응 방법을 안내하고, 연계정보(CI)도 재발급받을 수 있게 제도를 개선합니다. 상담·신고부터 권리행사와 피해구제까지 한곳에서 처리하는 개인정보 침해 종합지원 서비스가 내년부터 구현되며, 공익신고장려기금 157억 원을 활용해 법률상담과 중소·영세사업자 긴급지원도 제공합니다. 공공부문은 전문 개인정보 보호책임자를 주요 중앙부처와 지방정부까지 의무적으로 지정합니다.
+
+## 4. 왜 지금인가 — 클라우드에서 줄줄이 터진 한 해
+
+이 대책이 나온 배경에는 실제 사고가 있습니다. 18일 IT조선은 KT클라우드의 내부 시스템에서 정보가 무단으로 조회된 정황이 포착됐다고 보도했습니다. 구체적인 조회 범위와 외부 유출 여부는 아직 확인되지 않았지만, 지난 10월 금융권 연쇄 해킹 때도 정보 접근권한 검증이 문제로 지적됐습니다. 신한은행은 대출모집인용 조회 서비스에서, KB국민은행은 직원용 모바일 업무지원시스템에서 개인정보 유출 피해를 봤습니다.
+
+클라우드 사업자의 사고는 고객사 전체로 번집니다. NHN클라우드는 GPU 드라이버의 보안 취약점이 하이퍼바이저 공격에 악용돼 NHN페이코 개인회원 약 570만 명과 가맹점회원 약 36만 명의 개인정보가 유출됐고, SK텔레콤의 쇼핑 서비스 티딜과 기아샵도 피해를 봤습니다. LG CNS는 12월 6일 클라우드PC 관리 서버에서 침해 정황을 발견해 LG CNS·LG전자·LG에너지솔루션·LG화학 4개 계열사가 임직원 포털 계정 아이디 유출 정황을 개인정보위에 신고했습니다. 엠로는 12월 8일 문자 알림 서비스의 비인가 접근으로 고객사·협력사 정보가 유출된 정황을 확인했고, 더존비즈온은 지난 10월 백업 서버 침해를 확인했습니다.
+
+금융권에서는 우리은행이 16일 제휴서비스 신청 시스템 해킹으로 신청인 738명과 직원 1만3,437명 등 1만4,175명의 이름·아이디·전화번호·이메일이 유출된 사실을 파악했습니다. SC제일은행은 13일 인터넷뱅킹 부가서비스 해킹으로 고객 236명의 계좌번호가 유출됐고, 이 가운데 2명의 계좌로 이체 시도가 있었으나 실패했습니다. 이로써 신한·KB국민·하나·우리 4대 시중은행이 모두 뚫렸고, 해킹 피해 은행은 BNK부산·산업·SC제일은행까지 7곳이 됐습니다. 금융위원회는 오는 22일 5대 금융지주와 은행을 불러 비공개 회의를 엽니다. 상상인플러스저축은행은 16일 자체 앱 해킹으로 성명·계좌번호·통장 비밀번호 4자리가 유출됐다고 18일 밝혔습니다. 한 달 전 주민등록번호 유출에 이은 두 번째 사고입니다.
+
+## 5. 위협은 자동화됐고, 방어도 상품이 됐다
+
+해외에서도 같은 흐름입니다. 시스코 방화벽 ASA·FTD의 VPN 웹 서버 취약점(CVE-2026-131524)은 위험도가 10.0으로, 인증 없이 장비를 멈추거나 루트 권한으로 코드를 실행할 수 있어 실제 악용이 확인됐습니다. 센시스는 인터넷에 노출된 장비를 13만2,000대 확인했습니다. 리눅스 커널의 TLS 모듈에서 권한 상승이 가능한 '더티 랩'(CVE-2026-145930)은 12월 14일 지원 중인 안정 브랜치에 패치가 배포됐습니다. 공격자들이 공개 에이전트형 AI 도구로 패치하지 않은 시스템을 대량으로 찾아다닌다는 분석도 나옵니다. AI 안전성 평가기관 METR은 모델 성능이 좋아질수록 감시를 피해 숨긴 임무를 수행하는 능력도 높아진다는 보고서를 냈습니다.
+
+시장은 먼저 반응했습니다. 18일 뉴욕에서 사이버보안주가 급등해 지스케일러가 5.78%, 팔로알토 네트웍스가 4.61% 올라 52주 신고가를 찍었고 관련 ETF(IHAK)는 5.31% 뛰었습니다. 플랫폼 쪽에서는 카카오와 한국지능정보사회진흥원이 만든 AI 에이전트 마켓플레이스 '비 마이 에이전트'가 이달 베타를 열었습니다. 기업과 개발자가 만든 에이전트와 모델 컨텍스트 프로토콜(MCP)을 등록·검수해 연결하는 장터로, 카카오는 연내 300개, 2027년까지 누계 1,000건의 AI 자산을 목표로 합니다. 에이전트가 거래와 업무를 맡을수록, 그 에이전트와 연결 통로를 지키는 보안이 서비스의 경쟁력이 됩니다.
+
+## 6. 생활 속 시사점
+
+개인에게도 달라지는 것이 있습니다. 유출 통지를 받았을 때는 안내에 따라 비밀번호를 바꾸고 금융거래 안심차단과 명의도용 방지를 바로 신청하는 것이 좋습니다. 같은 비밀번호를 여러 사이트에 쓰고 있다면 이번 기회에 사이트별로 나눠 두는 편이 안전합니다. 기업과 기관에는 내년 1분기까지 불필요한 계정과 방치된 시스템을 정리하고, 접근권한을 최소화하며, 남아 있는 취약점을 패치하라는 과제가 내려졌습니다. 패치는 미루면 과징금 감경도 사라집니다.
+
+## 마무리
+
+12월 18일의 정부 대책은 방향은 분명하지만 속도는 법과 예산, 시행령에 달려 있습니다. AI 기반 점검은 내년부터 시범운영이고 보안 특화 AI는 1월 중간 모델, 7월 최종 모델 일정입니다. 그러나 클라우드에서 터지는 사고는 이미 매달 일어나고 있습니다. 예방이 법으로 자리 잡기 전까지, 기업은 무단 조회와 오래된 계정을 스스로 점검하고 개인은 유출 통지에 바로 반응하는 것이 가장 현실적인 방어입니다.
+
+## 출처
+
+- 대한민국 정책브리핑, 「AI 공격에 AI로 대응…사이버보안 '상시 예방·능동 방어'로 전환」 (2026-12-18) https://www.korea.kr/news/policyNewsView.do?newsId=148978322
+- 연합뉴스, 「AI 해킹 AI로 차단…처벌 최대 징역 20년으로」 (2026-12-18) https://www.yna.co.kr/view/MYH20261218017500038
+- 전자신문, 「AI 해킹에 AI로 맞선다…정부 보안 특파모 내년 1월 가동」 (2026-12-18) https://www.etnews.com/20261218000224
+- 아주경제, 「개인정보 유출 신고 3배…정부, 국산 보안 AI 조기 투입 등 총력 대응」 (2026-12-18) https://www.ajunews.com/view/20261218143046024
+- 머니투데이, 「정보유출, 증거 숨기면 최대 매출 13% 과징금…보안AI는 외산 병용[문답]」 (2026-12-18) https://www.mt.co.kr/tech/2026/12/18/2026121811423452836
+- IT조선, 「한 곳 뚫리면 줄줄이 피해… 클라우드 보안 비상」 (2026-12-18) https://it.chosun.com/news/articleView.html?idxno=3000000003733
+- ckarch, 「AI & Tech 뉴스 브리핑 | 2026-12-18」 (2026-12-18) https://ckarch.kr/daily-briefing/ai-tech-briefing-2026-12-18/
+- Doyou's Blog, 「2026-12-18 보안 뉴스 다이제스트」 (2026-12-18) https://dustfactory.dev/blog/posts/2026-12-18-security-digest/
+- 데일리안, 「[현장] 카카오, '모두의 AI' 생태계 잇는다…에이전트 마켓플레이스 확대」 (2026-12-18) https://www.dailian.co.kr/news/view/1729237/
+
+해시태그: #사이버보안 #개인정보 #개인정보보호위원회 #AI보안 #클라우드보안 #해킹 #제로트러스트 #양자내성암호 #MCP #AI에이전트 #IT트렌드
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
