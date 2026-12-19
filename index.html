@@ -120,6 +120,15 @@
   .storenav a.gum{border-color:rgba(255,122,69,.5)}
   .storenav a.etsy{border-color:rgba(188,96,58,.5)}
   .storenav b{font-size:.95rem}
+  .sheepline{margin:10px 0 2px;padding:12px 12px 11px;border-radius:16px;background:linear-gradient(135deg,#fff1ee,#fff9f4);border:1.5px solid rgba(201,92,80,.35);box-shadow:var(--shadow)}
+  .sheepline-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 2px 9px;font-size:.8rem;color:var(--ink)}
+  .sheepline-head b{font-size:.86rem;font-weight:900}
+  .sheepline-head span{font-size:.7rem;font-weight:700;color:var(--ink2)}
+  .sheepline img{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid rgba(201,92,80,.25);margin:0 0 10px}
+  .sheepline-links{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .sheepline-links a{display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;background:var(--card);border:1.5px solid rgba(201,92,80,.32);border-radius:11px;padding:9px 6px;font-size:.75rem;font-weight:900;color:var(--ink)}
+  .sheepline-links a:active{transform:scale(.99)}
+  @media (prefers-color-scheme: dark){ .sheepline{background:linear-gradient(135deg,#33221f,#2a1f1b);border-color:rgba(201,92,80,.5)} }
 </style>
 </head>
 <body>
@@ -139,9 +148,20 @@
   </nav>
 
   <nav class="storenav" aria-label="Mireu Studio 도안 스토어">
-    <a class="gum" href="https://mireustudio.gumroad.com" target="_blank" rel="noopener"><b>🎨</b> Gumroad 도안 20종</a>
+    <a class="gum" href="https://mireustudio.gumroad.com" target="_blank" rel="noopener"><b>🎨</b> Gumroad 도안 37종</a>
     <a class="etsy" href="https://www.etsy.com/shop/MireuStudio" target="_blank" rel="noopener"><b>🛍️</b> Etsy 샵 11종</a>
   </nav>
+
+  <section class="sheepline" aria-label="2027 붉은양 수채 컬렉션">
+    <a href="https://mireustudio.gumroad.com/l/red-sheep-2027-diary" target="_blank" rel="noopener"><img src="img/red-sheep-2027.jpg" alt="2027 붉은양 수채 디지털 컬렉션 미리보기" loading="lazy" /></a>
+    <div class="sheepline-head"><b>🐑 2027 붉은양 수채 컬렉션</b><span>다이어리 · 캘린더 · 떡메모지 · 해빗 포스트잇</span></div>
+    <div class="sheepline-links">
+      <a href="https://mireustudio.gumroad.com/l/red-sheep-2027-diary" target="_blank" rel="noopener">📔 2027 다이어리</a>
+      <a href="https://mireustudio.gumroad.com/l/red-sheep-2027-calendar" target="_blank" rel="noopener">🗓️ 2027 캘린더</a>
+      <a href="https://mireustudio.gumroad.com/l/red-sheep-2027-memo-pads" target="_blank" rel="noopener">📝 떡메모지</a>
+      <a href="https://mireustudio.gumroad.com/l/red-sheep-2027-habit-sticky-notes" target="_blank" rel="noopener">✅ 해빗·포스트잇</a>
+    </div>
+  </section>
 
   <div class="searchwrap">
     <div class="searchbox">
@@ -317,7 +337,7 @@
       <span class="r">→</span>
     </a>
     <a href="https://mireustudio.gumroad.com" target="_blank" rel="noopener">
-      <span>🎨 Mireu Studio 도안 20종<span class="s">Gumroad · 인쇄용 컬러링 PDF</span></span>
+      <span>🎨 Mireu Studio 도안 37종<span class="s">Gumroad · 컬러링·플래너·2027 붉은양 컬렉션</span></span>
       <span class="r">→</span>
     </a>
     <a href="https://www.etsy.com/shop/MireuStudio" target="_blank" rel="noopener">
