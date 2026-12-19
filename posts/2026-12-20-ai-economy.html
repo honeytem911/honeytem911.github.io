@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI 투자붐이 금리를 밀어 올린다 — 코스피 5,000선 공방과 12월 23일 PCE · HONEYTEM 게시판</title>
+<meta name="description" content="AI·경제 · AI 투자붐이 금리를 밀어 올린다 — 코스피 5,000선 공방과 12월 23일 PCE">
+<meta property="og:title" content="AI 투자붐이 금리를 밀어 올린다 — 코스피 5,000선 공방과 12월 23일 PCE">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-20-ai-economy.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge econ">📈 AI·경제 게시판</span></p>
+  <h1 class="title">AI 투자붐이 금리를 밀어 올린다 — 코스피 5,000선 공방과 12월 23일 PCE</h1>
+  <div class="meta mono">
+    <span>2026.12.20</span><span class="dot">·</span><span>약 10분</span><span class="dot">·</span><span>4,975자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">한 달짜리 롤러코스터 — 4,862에서 5,236까지</a></li><li><a href="#s3">AI가 물가를 올린다는 역설 — 윌리엄스와 굴스비</a></li><li><a href="#s4">앤트로픽, 21일 나스닥100 입성 — 시가총액 2조 달러</a></li><li><a href="#s5">12월 23일 PCE와 산타랠리 — 다음 주 일정</a></li><li><a href="#s6">생활 속 시사점</a></li><li><a href="#s7">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>코스피는 최근 한 달간 4,000대 중반에서 5,000대 중반 사이를 오르내렸습니다. 18일 종가는 5,150.48(-0.06%), 주간으로는 1.70% 올랐지만 외국인은 12월 4일부터 11거래일 연속 순매도하며 12조 원 넘게 팔았습니다.</li><li>뉴욕 연방준비은행의 존 윌리엄스 총재는 18일 "AI 관련 투자와 지출 때문에 소비자물가와 생산자물가가 꽤 많이 오르고 있다"며 추가 긴축 가능성을 내비쳤습니다. 11월 미국 자본재 수입물가는 전월 대비 1.8% 올라 1989년 통계 시작 이후 가장 큰 상승폭을 기록했습니다.</li><li>다음 주의 두 고비는 21일 앤트로픽의 나스닥100 편입과 23일 미국 11월 PCE 물가지수입니다. 시장은 근원 PCE가 전년 대비 3.3% 오를 것으로 보고 있습니다.</li></ul>
+<p>AI 투자 붐은 오랫동안 증시에 가장 든든한 호재였습니다. 그런데 12월 셋째 주가 끝나자 이 호재가 역설적으로 긴축의 근거로 읽히기 시작했습니다. AI 데이터센터와 반도체에 돈이 쏟아질수록 전력·장비·건설 수요가 물가를 밀어 올리고, 물가가 오르면 금리를 더 올려야 하며, 금리가 오르면 AI 투자 자체가 비싸지는 구조입니다. 이번 주 증시가 5,000선을 두고 널뛰기한 배경입니다.</p>
+<h2 id="s2"><span class="hn">02</span>한 달짜리 롤러코스터 — 4,862에서 5,236까지</h2>
+<p>12월의 코스피는 방향을 정하지 못한 채 큰 폭으로 흔들렸습니다. 연합뉴스가 20일 한국거래소 자료를 정리한 것에 따르면 코스피는 최근 한 달간 4,000대 중반과 5,000대 중반을 오가며 심리적 지지선인 5,000선 사수 공방전을 벌였습니다.</p>
+<p>눈에 띄는 것은 이틀 사이의 진폭입니다. 16일 장중에는 4,862.12까지 밀렸고, 불과 이틀 뒤인 18일에는 장중 5,236.44까지 치솟았습니다. 18일 종가는 전 거래일보다 3.18포인트(0.06%) 내린 5,150.48이었고, 주간 수익률은 1.70%였습니다. 이번 주 코스닥은 5.52% 오른 746.92로 나스닥 주간 상승률(5.51%)을 근소하게 앞섰습니다.</p>
+<div class="tw"><table><thead><tr><th>지표</th><th>12월 18일</th><th>주간</th><th>비고</th></tr></thead><tbody><tr><td>코스피</td><td>5,150.48</td><td>+1.70%</td><td>장중 4,862.12(16일)~5,236.44(18일)</td></tr><tr><td>코스닥</td><td>746.92</td><td>+5.52%</td><td>주간 상승폭 나스닥 상회</td></tr><tr><td>원/달러 환율</td><td>1,338.1원</td><td>-11.9원(2일)</td><td>달러인덱스는 8주 연속 상승 중</td></tr><tr><td>외국인 순매도</td><td>11거래일 연속</td><td>누적 12조 원↑</td><td>12월 4일 이후</td></tr></tbody></table></div>
+<p>12월 11일의 '검은 금요일'도 기억해야 합니다. 코스피가 하루에 5% 넘게 급락한 이날의 도화선은 영국 네오클라우드 기업 엔스케일이 미국 웨스트버지니아주에 짓던 데이터센터 공사를 일시 중단했다는 소식이었습니다. 앤트로픽에 연산 자원을 공급할 예정이던 이 사업은 고금리 속 자금조달에 어려움을 겪었습니다.</p>
+<p>그럼에도 국내 수출 지표는 반등의 근거를 제공했습니다. 관세청에 따르면 12월 1~10일 수출액은 377억 달러로 전년 동기 대비 83.4% 늘었고, 반도체 수출은 181억 달러로 같은 기간 기준 역대 최대를 기록했습니다. 21일 발표되는 12월 1~20일 수출 실적에서 반도체 호조가 다시 확인되는지가 다음 주 첫 변수입니다.</p>
+<h2 id="s3"><span class="hn">03</span>AI가 물가를 올린다는 역설 — 윌리엄스와 굴스비</h2>
+<p>이번 주 뉴욕 연방준비제도 인사들의 발언은 한 방향으로 모였습니다. 존 윌리엄스 뉴욕 연은 총재는 18일 CNBC에 출연해 "AI와 관련한 투자와 지출을 통한 매우 상당하고 더 지속적인 수요가 관측된다"며 "그 때문에 소비자 물가와 생산자 물가가 꽤 많이 오르고 있다"고 말했습니다. 그는 이런 상황이 향후 몇 년간 더 많은 인플레이션 압력으로 이어질 수 있어, 현 수준보다 다소 높은 금리가 필요함을 시사한다고 덧붙였습니다.</p>
+<p>같은 날 오스탄 굴스비 시카고 연은 총재도 AI 데이터센터 투자가 과열되며 경기 과열형 물가 상승으로 번지고 있다고 지적했습니다. 미셸 보우먼 연준 부의장은 투자 수익이 늘어난 자금 조달 비용에 미치지 못하면 주가 조정과 신용 경색이 나타날 수 있다고 경고했습니다.</p>
+<p>물가 지표도 이를 뒷받침합니다. KB증권 안소은 연구원은 11월 미국 수입물가가 전월 대비 0.8% 올라 시장 예상을 넘었다며, 컴퓨터·주변기기·반도체·통신장비가 포함된 자본재 수입물가가 전월 대비 1.8% 상승해 1989년 집계 이후 최대를 기록했다고 짚었습니다.</p>
+<p>금리는 이미 반응했습니다. 글로벌 금리의 준거인 미국 10년물 국채금리는 지난주 초 4.8%대 초반까지 내려가기도 했지만 주 후반에는 5.0% 턱밑(4.99%)까지 반등했습니다. 2년물은 4.815%였고, 선물시장은 2027년 1월 추가 금리 인상 가능성을 약 86% 반영했습니다. 미래에셋증권 민지희·정형기 연구원은 "내년 1월 연준의 연속 금리 인상 가능성을 배제하기 어려워졌다"면서도 "금리 인상이 단행될수록 AI 관련 기업들의 신용위험이 점차 높아질 전망"이라고 진단했습니다.</p>
+<p>정리하면 이렇습니다. AI 투자는 증시에 호재이지만 동시에 물가를 자극합니다. 물가를 잡으려면 금리를 올려야 하고, 금리가 오르면 AI 인프라의 자금조달 비용이 올라갑니다. 12월 증시의 변동성은 이 고리가 어느 쪽으로도 깔끔하게 풀리지 않는다는 사실을 보여줬습니다.</p>
+<h2 id="s4"><span class="hn">04</span>앤트로픽, 21일 나스닥100 입성 — 시가총액 2조 달러</h2>
+<p>다음 주 첫 이벤트는 21일(현지시간) 개장 전에 이뤄지는 앤트로픽의 나스닥100 정기 편입입니다. 앤트로픽은 상장 한 달 만에 지수에 들어가는 '패스트 엔트리' 규정을 적용받았습니다. 나스닥은 12월 11일 편입을 발표했습니다.</p>
+<p>지난 18일 앤트로픽 주가는 전날보다 12.78% 뛴 155.07달러에 마감하며 6거래일 연속 상승과 사상 최고가를 기록했습니다. 시가총액은 약 2조700억 달러로 메타·브로드컴·TSMC를 제치고 세계 7위에 올랐습니다. 지난달 19일 83달러 공모가로 9억8,000만주를 팔아 813억 달러를 조달한 역대 최대 IPO 기업입니다. 상장 직후 공모가를 밑돌며 73.85달러까지 내려갔던 것과 비교하면 두 배가 넘는 반등입니다.</p>
+<p>지수 편입의 기계적 효과도 큽니다. JP모건은 앤트로픽이 나스닥100에서 약 2.4%의 비중을 차지하며, 지수 추종 펀드의 매수 수요가 187억 달러를 넘을 수 있다고 추산했습니다. 다만 지난 15일 3억300만주가 보호예수에서 풀렸고, 1월과 2월에도 추가 해제가 예정돼 있습니다. 애널리스트 목표주가는 파이퍼샌들러 170달러, 모건스탠리 175달러입니다.</p>
+<p>앤트로픽은 엔비디아 칩을 직접 사들이기 위해 골드만삭스·아폴로·블랙스톤과 약 170억 달러 규모의 부채 조달을 협의 중이라는 보도도 나왔습니다. 성사되면 엔비디아의 5,000억 달러 AI 인프라 금융 지원 플랫폼에서 이뤄지는 첫 거래가 됩니다. 편입 이후의 방향은 돈이 아니라 실적과 수익화 능력에 달려 있습니다. 앤트로픽은 아직 분기 실적을 발표하지 않았고 첫 공시 의무는 2027년 3월 말입니다.</p>
+<h2 id="s5"><span class="hn">05</span>12월 23일 PCE와 산타랠리 — 다음 주 일정</h2>
+<p>다음 주 시장의 최대 고비는 23일 발표되는 미국 11월 개인소비지출(PCE) 물가지수입니다. 시장에서는 전체 PCE가 전년 대비 3.7% 올라 전월(3.8%)보다 상승률이 둔화하고, 전월 대비로는 보합을 기록할 것으로 예상합니다. 근원 PCE는 전월 대비 0.2%, 전년 대비 3.3% 상승이 예상치입니다.</p>
+<p>연준은 이달 기준금리를 연 4.00~4.25%로 올렸습니다. 물가가 예상보다 낮게 나오면 1월 추가 인상 우려가 완화되며 최근 반등한 기술주에 힘이 실릴 수 있습니다. 키움증권 김유미 연구원은 근원 PCE 상승세가 둔화할 경우 미국 국채금리와 달러화의 하향 안정 요인이 될 수 있다고 전망했습니다. 반대로 물가가 예상을 웃돌면 AI·기술주의 변동성이 다시 커질 수 있습니다.</p>
+<div class="tw"><table><thead><tr><th>날짜(현지시간)</th><th>이벤트</th><th>시장의 관전 포인트</th></tr></thead><tbody><tr><td>12월 21일</td><td>앤트로픽 나스닥100 편입</td><td>기계적 매수 187억 달러 소화 후 차익 실현 여부</td></tr><tr><td>12월 21일</td><td>한국 12월 1~20일 수출</td><td>반도체 수출 181억 달러 흐름 재확인</td></tr><tr><td>12월 23일</td><td>미국 11월 PCE</td><td>헤드라인 +3.7%·근원 +3.3% 예상</td></tr><tr><td>12월 24일~1월 5일</td><td>미국 '산타랠리' 기간</td><td>통상 마지막 5거래일+새해 첫 2거래일</td></tr><tr><td>주중</td><td>우에다 BOJ 총재 연설·12월 도쿄 CPI</td><td>도쿄 CPI 3.2% 예상, 엔화 흐름</td></tr><tr><td>주중</td><td>국제유가</td><td>브렌트유 90달러 돌파, 중동 긴장</td></tr></tbody></table></div>
+<p>배경 지표도 나쁘지 않습니다. 18일 뉴욕에서 S&amp;P500은 1.46% 오른 7,301.33, 나스닥은 1.92% 오른 24,888.18, 다우는 1.23% 오른 49,574.63에 마감했습니다. 주간으로 S&amp;P500 3.33%, 나스닥 5.51% 상승이며, 나스닥은 마지막 3거래일간 7.7% 뛰었습니다. 일본은행(BOJ)이 18일 기준금리를 연 1.50%로 0.25%포인트 올렸는데도 닛케이225는 주간 5.1% 오른 6만482.35로 마감했습니다. 반면 중국 상하이종합과 홍콩 항셍은 각각 0.3%, 1.0% 하락하며 온도차를 보였습니다.</p>
+<h2 id="s6"><span class="hn">06</span>생활 속 시사점</h2>
+<p>첫째, 금리와 유가를 함께 봐야 합니다. 브렌트유가 다시 배럴당 90달러를 넘어선 상황에서 중동 긴장이 이어지면 물가 부담이 커져 연준의 긴축 경로가 길어질 수 있습니다. 반대로 중동 지정학적 갈등이 완화돼 원유·천연가스 공급이 정상화되면 국내 물가와 기업 원가 부담에는 긍정적입니다.</p>
+<p>둘째, 반도체 대형주의 주가를 볼 때는 '실적'보다 '기대치'를 함께 확인해야 합니다. 시장의 관심은 추가 긴축 가능성 자체에서 고금리의 후폭풍으로 옮겨가고 있습니다. 미국 장단기 금리차가 2년 만에 최저 수준까지 좁혀지고 신용스프레드가 확대됐다는 점은 AI 투자가 만드는 성장보다 그 과정에서 드는 비용이 크다는 신호로 읽힙니다.</p>
+<p>셋째, 환율은 1,338.1원으로 이틀간 11.9원 내렸지만 달러인덱스는 8주 연속 상승 중입니다. 연말에는 세금과 리밸런싱으로 수급 변동성이 평소보다 크므로 다음 주 PCE와 수출 지표를 확인한 뒤 움직이는 편이 낫습니다.</p>
+<h2 id="s7"><span class="hn">07</span>마무리</h2>
+<p>12월 셋째 주의 시장은 AI라는 호재가 스스로 금리를 끌어올려 부담으로 돌아오는 장면을 보여줬습니다. 코스피는 5,000선 위에서 방향을 잡지 못했고, 뉴욕은 사흘 연속 올랐지만 그 이면에서는 금리와 물가가 다시 고개를 들었습니다. 21일 앤트로픽의 나스닥100 입성과 23일 PCE가 이 딜레마의 다음 장을 열어 줍니다. AI 투자가 계속될수록 물가를 억누르는 일이 어려워진다는 사실은 내년 초 시장의 가장 큰 숙제로 남아 있습니다.</p>
+<h2 id="s8" class="src-h"><span class="hn">08</span>출처</h2>
+<ul><li>연합뉴스, 「AI 투자붐 지속이 '돈줄죄기' 근거…딜레마 직면한 증시」 (2026-12-20) <a href="https://www.yna.co.kr/view/AKR20261219049000008" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261219049000008</a></li><li>에너지경제신문, 「[이슈+] 美·日 증시 반등하는데 코스피 '롤러코스터'…연말 '산타랠리' 올까」 (2026-12-19) <a href="https://m.ekn.kr/view.php?key=20261219027145669" target="_blank" rel="noopener">https://m.ekn.kr/view.php?key=20261219027145669</a></li><li>아주경제, 「[주간증시전망] 코스피, 美물가·AI 투심에 영향권…연말 산타랠리, 가능할까」 (2026-12-19) <a href="https://news.nate.com/view/20261218n30855" target="_blank" rel="noopener">https://news.nate.com/view/20261218n30855</a></li><li>연합뉴스, 「앤트로픽 주가, 지수편입 기대에 13%↑…스페이스X시총 턱밑추적」 (2026-12-19) <a href="https://www.yna.co.kr/view/AKR20261219029600091" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261219029600091</a></li><li>이데일리, 「앤트로픽, 상장 한 달 만에 시총 2조 달러…나스닥100 입성 앞두고 13%↑」 (2026-12-19) <a href="https://www.edaily.co.kr/News/Read?newsId=01869606645680160" target="_blank" rel="noopener">https://www.edaily.co.kr/News/Read?newsId=01869606645680160</a></li><li>Investing.com, 「Anthropic 주가, 오늘 왜 급등했나?」 (2026-12-19) <a href="https://kr.investing.com/news/stock-market-news/article-93CH-2214776" target="_blank" rel="noopener">https://kr.investing.com/news/stock-market-news/article-93CH-2214776</a></li><li>Moby, 「Anthropic PBC (ANT) enters Nasdaq-100 index」 (2026-12-18) <a href="https://moby.co/news/news-amodei-charms-on-60-minutes-before-nasdaq-100-entry" target="_blank" rel="noopener">https://moby.co/news/news-amodei-charms-on-60-minutes-before-nasdaq-100-entry</a></li><li>이데일리, 「반도체지수 8% 급등…미국발 반도체 훈풍 이어질까」 (2026-12-18) <a href="https://marketin.edaily.co.kr/News/ReadE?newsId=01813846645679832" target="_blank" rel="noopener">https://marketin.edaily.co.kr/News/ReadE?newsId=01813846645679832</a></li><li>YTN, 「유가·금리 악재에도 AI 반도체 랠리...월가는 '신중론'」 (2026-12-18) <a href="https://m.ytn.co.kr/news_view.php?key=202612180949030255" target="_blank" rel="noopener">https://m.ytn.co.kr/news_view.php?key=202612180949030255</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><span></span><a href="2026-12-20-it-ai-infra.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">446억 달러 계약 앞에서 멈춘 공사 — 엔스케일 데이터센터와 AI 인프라 자금줄의 균열</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: AI 투자붐이 금리를 밀어 올린다 — 코스피 5,000선 공방과 12월 23일 PCE
+카테고리: 📈 AI·경제 게시판
+발행일: 2026-12-20
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-20-ai-economy.html
+
+## 오늘 아침 세 줄
+
+- 코스피는 최근 한 달간 4,000대 중반에서 5,000대 중반 사이를 오르내렸습니다. 18일 종가는 5,150.48(-0.06%), 주간으로는 1.70% 올랐지만 외국인은 12월 4일부터 11거래일 연속 순매도하며 12조 원 넘게 팔았습니다.
+- 뉴욕 연방준비은행의 존 윌리엄스 총재는 18일 "AI 관련 투자와 지출 때문에 소비자물가와 생산자물가가 꽤 많이 오르고 있다"며 추가 긴축 가능성을 내비쳤습니다. 11월 미국 자본재 수입물가는 전월 대비 1.8% 올라 1989년 통계 시작 이후 가장 큰 상승폭을 기록했습니다.
+- 다음 주의 두 고비는 21일 앤트로픽의 나스닥100 편입과 23일 미국 11월 PCE 물가지수입니다. 시장은 근원 PCE가 전년 대비 3.3% 오를 것으로 보고 있습니다.
+
+AI 투자 붐은 오랫동안 증시에 가장 든든한 호재였습니다. 그런데 12월 셋째 주가 끝나자 이 호재가 역설적으로 긴축의 근거로 읽히기 시작했습니다. AI 데이터센터와 반도체에 돈이 쏟아질수록 전력·장비·건설 수요가 물가를 밀어 올리고, 물가가 오르면 금리를 더 올려야 하며, 금리가 오르면 AI 투자 자체가 비싸지는 구조입니다. 이번 주 증시가 5,000선을 두고 널뛰기한 배경입니다.
+
+## 1. 한 달짜리 롤러코스터 — 4,862에서 5,236까지
+
+12월의 코스피는 방향을 정하지 못한 채 큰 폭으로 흔들렸습니다. 연합뉴스가 20일 한국거래소 자료를 정리한 것에 따르면 코스피는 최근 한 달간 4,000대 중반과 5,000대 중반을 오가며 심리적 지지선인 5,000선 사수 공방전을 벌였습니다.
+
+눈에 띄는 것은 이틀 사이의 진폭입니다. 16일 장중에는 4,862.12까지 밀렸고, 불과 이틀 뒤인 18일에는 장중 5,236.44까지 치솟았습니다. 18일 종가는 전 거래일보다 3.18포인트(0.06%) 내린 5,150.48이었고, 주간 수익률은 1.70%였습니다. 이번 주 코스닥은 5.52% 오른 746.92로 나스닥 주간 상승률(5.51%)을 근소하게 앞섰습니다.
+
+| 지표 | 12월 18일 | 주간 | 비고 |
+| --- | --- | --- | --- |
+| 코스피 | 5,150.48 | +1.70% | 장중 4,862.12(16일)~5,236.44(18일) |
+| 코스닥 | 746.92 | +5.52% | 주간 상승폭 나스닥 상회 |
+| 원/달러 환율 | 1,338.1원 | -11.9원(2일) | 달러인덱스는 8주 연속 상승 중 |
+| 외국인 순매도 | 11거래일 연속 | 누적 12조 원↑ | 12월 4일 이후 |
+
+12월 11일의 '검은 금요일'도 기억해야 합니다. 코스피가 하루에 5% 넘게 급락한 이날의 도화선은 영국 네오클라우드 기업 엔스케일이 미국 웨스트버지니아주에 짓던 데이터센터 공사를 일시 중단했다는 소식이었습니다. 앤트로픽에 연산 자원을 공급할 예정이던 이 사업은 고금리 속 자금조달에 어려움을 겪었습니다.
+
+그럼에도 국내 수출 지표는 반등의 근거를 제공했습니다. 관세청에 따르면 12월 1~10일 수출액은 377억 달러로 전년 동기 대비 83.4% 늘었고, 반도체 수출은 181억 달러로 같은 기간 기준 역대 최대를 기록했습니다. 21일 발표되는 12월 1~20일 수출 실적에서 반도체 호조가 다시 확인되는지가 다음 주 첫 변수입니다.
+
+## 2. AI가 물가를 올린다는 역설 — 윌리엄스와 굴스비
+
+이번 주 뉴욕 연방준비제도 인사들의 발언은 한 방향으로 모였습니다. 존 윌리엄스 뉴욕 연은 총재는 18일 CNBC에 출연해 "AI와 관련한 투자와 지출을 통한 매우 상당하고 더 지속적인 수요가 관측된다"며 "그 때문에 소비자 물가와 생산자 물가가 꽤 많이 오르고 있다"고 말했습니다. 그는 이런 상황이 향후 몇 년간 더 많은 인플레이션 압력으로 이어질 수 있어, 현 수준보다 다소 높은 금리가 필요함을 시사한다고 덧붙였습니다.
+
+같은 날 오스탄 굴스비 시카고 연은 총재도 AI 데이터센터 투자가 과열되며 경기 과열형 물가 상승으로 번지고 있다고 지적했습니다. 미셸 보우먼 연준 부의장은 투자 수익이 늘어난 자금 조달 비용에 미치지 못하면 주가 조정과 신용 경색이 나타날 수 있다고 경고했습니다.
+
+물가 지표도 이를 뒷받침합니다. KB증권 안소은 연구원은 11월 미국 수입물가가 전월 대비 0.8% 올라 시장 예상을 넘었다며, 컴퓨터·주변기기·반도체·통신장비가 포함된 자본재 수입물가가 전월 대비 1.8% 상승해 1989년 집계 이후 최대를 기록했다고 짚었습니다.
+
+금리는 이미 반응했습니다. 글로벌 금리의 준거인 미국 10년물 국채금리는 지난주 초 4.8%대 초반까지 내려가기도 했지만 주 후반에는 5.0% 턱밑(4.99%)까지 반등했습니다. 2년물은 4.815%였고, 선물시장은 2027년 1월 추가 금리 인상 가능성을 약 86% 반영했습니다. 미래에셋증권 민지희·정형기 연구원은 "내년 1월 연준의 연속 금리 인상 가능성을 배제하기 어려워졌다"면서도 "금리 인상이 단행될수록 AI 관련 기업들의 신용위험이 점차 높아질 전망"이라고 진단했습니다.
+
+정리하면 이렇습니다. AI 투자는 증시에 호재이지만 동시에 물가를 자극합니다. 물가를 잡으려면 금리를 올려야 하고, 금리가 오르면 AI 인프라의 자금조달 비용이 올라갑니다. 12월 증시의 변동성은 이 고리가 어느 쪽으로도 깔끔하게 풀리지 않는다는 사실을 보여줬습니다.
+
+## 3. 앤트로픽, 21일 나스닥100 입성 — 시가총액 2조 달러
+
+다음 주 첫 이벤트는 21일(현지시간) 개장 전에 이뤄지는 앤트로픽의 나스닥100 정기 편입입니다. 앤트로픽은 상장 한 달 만에 지수에 들어가는 '패스트 엔트리' 규정을 적용받았습니다. 나스닥은 12월 11일 편입을 발표했습니다.
+
+지난 18일 앤트로픽 주가는 전날보다 12.78% 뛴 155.07달러에 마감하며 6거래일 연속 상승과 사상 최고가를 기록했습니다. 시가총액은 약 2조700억 달러로 메타·브로드컴·TSMC를 제치고 세계 7위에 올랐습니다. 지난달 19일 83달러 공모가로 9억8,000만주를 팔아 813억 달러를 조달한 역대 최대 IPO 기업입니다. 상장 직후 공모가를 밑돌며 73.85달러까지 내려갔던 것과 비교하면 두 배가 넘는 반등입니다.
+
+지수 편입의 기계적 효과도 큽니다. JP모건은 앤트로픽이 나스닥100에서 약 2.4%의 비중을 차지하며, 지수 추종 펀드의 매수 수요가 187억 달러를 넘을 수 있다고 추산했습니다. 다만 지난 15일 3억300만주가 보호예수에서 풀렸고, 1월과 2월에도 추가 해제가 예정돼 있습니다. 애널리스트 목표주가는 파이퍼샌들러 170달러, 모건스탠리 175달러입니다.
+
+앤트로픽은 엔비디아 칩을 직접 사들이기 위해 골드만삭스·아폴로·블랙스톤과 약 170억 달러 규모의 부채 조달을 협의 중이라는 보도도 나왔습니다. 성사되면 엔비디아의 5,000억 달러 AI 인프라 금융 지원 플랫폼에서 이뤄지는 첫 거래가 됩니다. 편입 이후의 방향은 돈이 아니라 실적과 수익화 능력에 달려 있습니다. 앤트로픽은 아직 분기 실적을 발표하지 않았고 첫 공시 의무는 2027년 3월 말입니다.
+
+## 4. 12월 23일 PCE와 산타랠리 — 다음 주 일정
+
+다음 주 시장의 최대 고비는 23일 발표되는 미국 11월 개인소비지출(PCE) 물가지수입니다. 시장에서는 전체 PCE가 전년 대비 3.7% 올라 전월(3.8%)보다 상승률이 둔화하고, 전월 대비로는 보합을 기록할 것으로 예상합니다. 근원 PCE는 전월 대비 0.2%, 전년 대비 3.3% 상승이 예상치입니다.
+
+연준은 이달 기준금리를 연 4.00~4.25%로 올렸습니다. 물가가 예상보다 낮게 나오면 1월 추가 인상 우려가 완화되며 최근 반등한 기술주에 힘이 실릴 수 있습니다. 키움증권 김유미 연구원은 근원 PCE 상승세가 둔화할 경우 미국 국채금리와 달러화의 하향 안정 요인이 될 수 있다고 전망했습니다. 반대로 물가가 예상을 웃돌면 AI·기술주의 변동성이 다시 커질 수 있습니다.
+
+| 날짜(현지시간) | 이벤트 | 시장의 관전 포인트 |
+| --- | --- | --- |
+| 12월 21일 | 앤트로픽 나스닥100 편입 | 기계적 매수 187억 달러 소화 후 차익 실현 여부 |
+| 12월 21일 | 한국 12월 1~20일 수출 | 반도체 수출 181억 달러 흐름 재확인 |
+| 12월 23일 | 미국 11월 PCE | 헤드라인 +3.7%·근원 +3.3% 예상 |
+| 12월 24일~1월 5일 | 미국 '산타랠리' 기간 | 통상 마지막 5거래일+새해 첫 2거래일 |
+| 주중 | 우에다 BOJ 총재 연설·12월 도쿄 CPI | 도쿄 CPI 3.2% 예상, 엔화 흐름 |
+| 주중 | 국제유가 | 브렌트유 90달러 돌파, 중동 긴장 |
+
+배경 지표도 나쁘지 않습니다. 18일 뉴욕에서 S&P500은 1.46% 오른 7,301.33, 나스닥은 1.92% 오른 24,888.18, 다우는 1.23% 오른 49,574.63에 마감했습니다. 주간으로 S&P500 3.33%, 나스닥 5.51% 상승이며, 나스닥은 마지막 3거래일간 7.7% 뛰었습니다. 일본은행(BOJ)이 18일 기준금리를 연 1.50%로 0.25%포인트 올렸는데도 닛케이225는 주간 5.1% 오른 6만482.35로 마감했습니다. 반면 중국 상하이종합과 홍콩 항셍은 각각 0.3%, 1.0% 하락하며 온도차를 보였습니다.
+
+## 5. 생활 속 시사점
+
+첫째, 금리와 유가를 함께 봐야 합니다. 브렌트유가 다시 배럴당 90달러를 넘어선 상황에서 중동 긴장이 이어지면 물가 부담이 커져 연준의 긴축 경로가 길어질 수 있습니다. 반대로 중동 지정학적 갈등이 완화돼 원유·천연가스 공급이 정상화되면 국내 물가와 기업 원가 부담에는 긍정적입니다.
+
+둘째, 반도체 대형주의 주가를 볼 때는 '실적'보다 '기대치'를 함께 확인해야 합니다. 시장의 관심은 추가 긴축 가능성 자체에서 고금리의 후폭풍으로 옮겨가고 있습니다. 미국 장단기 금리차가 2년 만에 최저 수준까지 좁혀지고 신용스프레드가 확대됐다는 점은 AI 투자가 만드는 성장보다 그 과정에서 드는 비용이 크다는 신호로 읽힙니다.
+
+셋째, 환율은 1,338.1원으로 이틀간 11.9원 내렸지만 달러인덱스는 8주 연속 상승 중입니다. 연말에는 세금과 리밸런싱으로 수급 변동성이 평소보다 크므로 다음 주 PCE와 수출 지표를 확인한 뒤 움직이는 편이 낫습니다.
+
+## 마무리
+
+12월 셋째 주의 시장은 AI라는 호재가 스스로 금리를 끌어올려 부담으로 돌아오는 장면을 보여줬습니다. 코스피는 5,000선 위에서 방향을 잡지 못했고, 뉴욕은 사흘 연속 올랐지만 그 이면에서는 금리와 물가가 다시 고개를 들었습니다. 21일 앤트로픽의 나스닥100 입성과 23일 PCE가 이 딜레마의 다음 장을 열어 줍니다. AI 투자가 계속될수록 물가를 억누르는 일이 어려워진다는 사실은 내년 초 시장의 가장 큰 숙제로 남아 있습니다.
+
+## 출처
+
+- 연합뉴스, 「AI 투자붐 지속이 '돈줄죄기' 근거…딜레마 직면한 증시」 (2026-12-20) https://www.yna.co.kr/view/AKR20261219049000008
+- 에너지경제신문, 「[이슈+] 美·日 증시 반등하는데 코스피 '롤러코스터'…연말 '산타랠리' 올까」 (2026-12-19) https://m.ekn.kr/view.php?key=20261219027145669
+- 아주경제, 「[주간증시전망] 코스피, 美물가·AI 투심에 영향권…연말 산타랠리, 가능할까」 (2026-12-19) https://news.nate.com/view/20261218n30855
+- 연합뉴스, 「앤트로픽 주가, 지수편입 기대에 13%↑…스페이스X시총 턱밑추적」 (2026-12-19) https://www.yna.co.kr/view/AKR20261219029600091
+- 이데일리, 「앤트로픽, 상장 한 달 만에 시총 2조 달러…나스닥100 입성 앞두고 13%↑」 (2026-12-19) https://www.edaily.co.kr/News/Read?newsId=01869606645680160
+- Investing.com, 「Anthropic 주가, 오늘 왜 급등했나?」 (2026-12-19) https://kr.investing.com/news/stock-market-news/article-93CH-2214776
+- Moby, 「Anthropic PBC (ANT) enters Nasdaq-100 index」 (2026-12-18) https://moby.co/news/news-amodei-charms-on-60-minutes-before-nasdaq-100-entry
+- 이데일리, 「반도체지수 8% 급등…미국발 반도체 훈풍 이어질까」 (2026-12-18) https://marketin.edaily.co.kr/News/ReadE?newsId=01813846645679832
+- YTN, 「유가·금리 악재에도 AI 반도체 랠리...월가는 '신중론'」 (2026-12-18) https://m.ytn.co.kr/news_view.php?key=202612180949030255
+
+해시태그: #코스피 #5000선 #AI투자 #미국물가 #PCE #앤트로픽 #나스닥100 #연준 #금리인상 #반도체 #산타랠리 #환율 #AI경제
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
