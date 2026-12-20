@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>앤트로픽 나스닥100 입성 첫날 — 9시 수출과 23일 PCE 사이의 코스피 · HONEYTEM 게시판</title>
+<meta name="description" content="AI·경제 · 앤트로픽 나스닥100 입성 첫날 — 9시 수출과 23일 PCE 사이의 코스피">
+<meta property="og:title" content="앤트로픽 나스닥100 입성 첫날 — 9시 수출과 23일 PCE 사이의 코스피">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-21-ai-economy.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge econ">📈 AI·경제 게시판</span></p>
+  <h1 class="title">앤트로픽 나스닥100 입성 첫날 — 9시 수출과 23일 PCE 사이의 코스피</h1>
+  <div class="meta mono">
+    <span>2026.12.21</span><span class="dot">·</span><span>약 14분</span><span class="dot">·</span><span>7,342자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">12월 18일 마감 — 5,150.48, 반도체가 쉬고 조선·자동차가 달렸다</a></li><li><a href="#s3">뉴욕은 사흘째 상승 — 마이크론 -6.2%와 앤트로픽 2조 달러</a></li><li><a href="#s4">오늘의 시계 — 9시 수출, 10시 중국 LPR, 밤 나스닥100 편입</a></li><li><a href="#s5">이번 주 최대 변수 — 23일 PCE와 1월 금리 인상 80%</a></li><li><a href="#s6">주말의 두 변수 — 합의 없는 한미 정상회담, 90달러의 브렌트유</a></li><li><a href="#s7">오늘 장에서 볼 것 — 환율과 외국인 12거래일째</a></li><li><a href="#s8">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>12월 18일 코스피는 3.18포인트(0.06%) 내린 5,150.48에 마감했습니다. 장중 5,236.44까지 올랐다가 오름폭을 반납했고, 외국인은 11거래일 연속 순매도했지만 강도는 15일 2조8,000억 원대에서 18일 2,900억 원 안팎까지 줄었습니다.</li><li>오늘 밤(한국시간 21일 개장 전) 앤트로픽이 나스닥100 지수에 편입됩니다. 18일 주가는 12.78% 오른 155.07달러로 시가총액 2조 달러를 처음 넘었고, 지수를 추종하는 펀드의 의무 매수 규모는 JP모건 추산 약 127억 달러(약 17조 원)입니다.</li><li>이번 주는 성탄절 휴장으로 21~24일 나흘만 거래합니다. 오늘 오전 9시 관세청의 12월 1~20일 수출입 잠정치, 23일 밤 미국 11월 PCE 물가지수가 연말 반등의 방향을 가릅니다.</li></ul>
+<p>12월 셋째 주 마지막 거래일은 '기대와 부담'이 한 몸으로 움직인 하루였습니다. 간밤 뉴욕 증시가 기술주 중심으로 사흘째 급등하고 필라델피아 반도체지수가 전날까지 이틀간 15% 넘게 뛰었는데도, 국내 반도체 대형주는 오름폭을 끝까지 지키지 못했습니다. 마이크론의 호실적이 '지금이 정점'이라는 우려와 함께 읽혔고, 외국인은 11거래일째 팔았습니다. 대신 조선·자동차·건설로 순환매가 옮겨 붙으며 지수를 지탱했습니다.</p>
+<h2 id="s2"><span class="hn">02</span>12월 18일 마감 — 5,150.48, 반도체가 쉬고 조선·자동차가 달렸다</h2>
+<p>18일 유가증권시장에서 코스피는 전 거래일보다 3.18포인트(0.06%) 내린 5,150.48에 장을 마쳤습니다. 시가는 5,145.57, 장중 고점은 5,236.44(6거래일 만에 5,200선 회복), 저점은 5,113.76이었습니다. 장 초반 1% 넘게 올랐다가 막판 밀린 뒤 낙폭을 대부분 만회하는 등 변동성이 컸습니다. 다만 주간 기준으로는 직전 금요일(11일) 종가 5,064.32보다 86.16포인트(1.70%) 높은 수준입니다. 11일 '검은 금요일'(-5.36%)의 낙폭을 일주일 만에 상당 부분 되돌렸습니다.</p>
+<div class="tw"><table><thead><tr><th>지표</th><th>12월 18일</th><th>주간</th><th>비고</th></tr></thead><tbody><tr><td>코스피</td><td>5,150.48 (-0.06%)</td><td>+1.70%</td><td>장중 5,113.76~5,236.44</td></tr><tr><td>코스닥</td><td>746.92 (+0.47%)</td><td>+5.52%</td><td>11거래일 만의 최고</td></tr><tr><td>원/달러(주간 종가)</td><td>1,338.1원 (-6.7원)</td><td>+18.50원</td><td>야간 1,343.5원, 주간 범위 1,318.5~1,360.0원</td></tr><tr><td>외국인(코스피)</td><td>-2,920.5억 원</td><td>11거래일 연속</td><td>12월 4일 이후 누적 12조1,580억 원</td></tr><tr><td>기관(코스피)</td><td>+4,227.9억 원</td><td>—</td><td>개인 -1,997.4억, 기타법인 +718.2억</td></tr></tbody></table></div>
+<p>수급의 핵심은 외국인입니다. 12월 4일부터 18일까지 11거래일 연속 코스피에서 순매도했고, 이 기간 누적 규모는 12조1,580억 원에 이릅니다. 올해 6월 19일~7월 7일(13거래일) 이후 가장 긴 매도 행렬입니다. 다만 일별 규모를 보면 15일 -2조8,000억 원대에서 16일 -8,090억 원, 17일 -4,030억 원, 18일 -2,680억~2,900억 원 수준으로 빠르게 줄었습니다. 직전 10거래일의 일평균 순매도(약 1조1,872억 원)와 비교하면 매도 강도는 확실히 약해졌습니다.</p>
+<p>업종별로는 순환매가 뚜렷했습니다. 삼성전자는 0.50% 내린 178,100원, SK하이닉스는 0.08% 오른 122만5,000원에 마감했습니다. 간밤 엔비디아와 AMD가 각각 11% 넘게 뛰고 반도체지수가 8.65% 급등했지만 국내로 훈풍이 이어지지 않았습니다. 대신 조선·원전·자동차·건설이 강세를 보였습니다. 마이크론의 분기 실적이 예상치를 웃돌았는데도 향후 매출 증가율 둔화 우려에 시간 외 거래에서 약세를 보인 점이 반도체 투자심리를 눌렀습니다.</p>
+<p>매도를 받아 주던 버팀목도 하나 사라졌습니다. 약 20조 원 규모로 35거래일간 이어진 SK하이닉스의 자사주 매입이 16일 종료됐습니다. 여기에 미국 상장 한국 ETF(EWY)의 분배금 지급(주당 16.08달러, 약 3조1,000억 원)에 따른 환전 수요가 18일을 기점으로 진정될 전망이라는 점이 수급의 변수로 꼽힙니다.</p>
+<h2 id="s3"><span class="hn">03</span>뉴욕은 사흘째 상승 — 마이크론 -6.2%와 앤트로픽 2조 달러</h2>
+<p>같은 날 뉴욕 증시는 사흘 연속 올랐습니다. 다우존스30 산업평균지수는 600.84포인트(1.23%) 오른 49,574.63, S&amp;P500은 104.73포인트(1.46%) 오른 7,301.33, 나스닥 종합지수는 468.00포인트(1.92%) 오른 24,888.18에 마감했습니다. 주간으로 S&amp;P500은 3.33%, 나스닥은 5.51%, 다우는 1.19% 상승했습니다. 사흘간 S&amp;P500은 5.9%, 나스닥은 7.7% 올라 각각 2025년 4월 말 이후 가장 큰 3일 상승폭을 기록했습니다. 공포지수(VIX)는 17.39로 14% 넘게 내렸습니다.</p>
+<p>상승을 이끈 것은 최근 두 달간 크게 빠진 기술주와 소비재였고, 발목을 잡은 것은 마이크론이었습니다. 마이크론 주가는 6.2% 하락했고 필라델피아 반도체지수는 0.1% 오르는 데 그쳤습니다. 그 전 이틀간 반도체지수는 15.2% 급등해 2002년 11월 이후 최대 2일 상승률을 기록한 터였습니다. 미·중 반도체 갈등 완화 기대와 연말 손실 절도 매도(세일링) 진정이 반등의 배경으로 해석됩니다.</p>
+<p>이날 가장 눈에 띈 종목은 앤트로픽입니다. 주가는 12.78% 급등한 155.07달러에 마감하며 사상 최고치를 새로 썼고, 종가 시가총액은 약 2조730억 달러(약 2,788조 원)로 사상 처음 2조 달러를 넘었습니다. 세계 시총 순위 7위로, 스페이스X(약 2조900억 달러)를 턱밑까지 쫓았습니다. 6거래일 연속 상승이며 주간 상승률은 27.48%입니다. 지난달 19일 공모가(83달러)보다 87% 높은 수준입니다. 상장 첫날 종가 기준 시총은 1조2,800억 달러였고, 11월 24일에는 73.85달러까지 밀렸으니 한 달 사이의 반전이 컸습니다.</p>
+<p>반등의 재료는 세 가지로 정리됩니다. 첫째는 지수 편입입니다. 나스닥은 12월 연례 조정에서 앤트로픽을 21일 개장 전부터 나스닥100에 넣기로 했습니다. 올해 도입된 '신속 편입(Fast Entry)' 규정에 따른 것으로 스페이스X에 이은 두 번째 사례입니다. 같은 날 제너럴모터스(GM), 힐튼 월드와이드, 킴벌리클라크, 메드라인이 들어오고 코어위브, 앨나일람 파마슈티컬스, 덱스컴, 마이크로칩 테크놀로지, 올드도미니언 프레이트라인이 빠집니다. JP모건은 지수를 따라가는 펀드들이 사들여야 할 물량을 약 127억 달러로 추산했습니다. 둘째는 기업용 AI 시장에서의 입지와 AI 기반 사이버 공격 대응 수요입니다. 셋째는 엔비디아 칩을 약 170억 달러 규모로 구매하는 방안을 논의 중이라는 보도입니다. 파이퍼 샌들러는 목표주가 170달러에 '비중 확대' 의견을 제시했습니다.</p>
+<p>다만 보호예수 해제 부담은 남아 있습니다. 15일부터 최대 3억300만 주가 시장에 나올 수 있게 됐고, 1월과 2월에도 추가 해제가 예정돼 있습니다. 지수 편입 매수 수요가 이 물량을 얼마나 흡수할지가 오늘 밤 이후의 관전 포인트입니다.</p>
+<h2 id="s4"><span class="hn">04</span>오늘의 시계 — 9시 수출, 10시 중국 LPR, 밤 나스닥100 편입</h2>
+<p>이번 주 국내 증시의 첫 관문은 오늘 오전 9시에 발표되는 12월 1~20일 수출입 잠정치입니다. 직전 지표인 12월 1~10일 수출은 377억 달러로 전년 동기 대비 83.4% 늘었고, 반도체 수출은 243.8% 늘어난 181억 달러로 같은 기간 기준 역대 최대를 기록했습니다. 전체 수출에서 반도체가 차지하는 비중은 48.1%입니다.</p>
+<div class="tw"><table><thead><tr><th>구간</th><th>수출</th><th>반도체</th><th>비고</th></tr></thead><tbody><tr><td>12월 1~10일</td><td>377억 달러 (+83.4%)</td><td>181억 달러 (+243.8%)</td><td>반도체 비중 48.1%</td></tr><tr><td>11월 1~20일</td><td>774억 달러 (+101.5%)</td><td>384.7억 달러 (+294.4%)</td><td>반도체 비중 49.7%</td></tr><tr><td>11월 한 달</td><td>—</td><td>629.8억 달러 (+264.9%)</td><td>전체의 51.8%</td></tr></tbody></table></div>
+<p>증권가는 증가율보다 세 가지를 보라고 말합니다. 금액이 11월 1~20일(약 385억 달러)을 넘는지, 일평균이 11월 1~20일(약 24억1,000만 달러)보다 늘었는지, 반도체 비중이 50%를 지키는지입니다. 지난해 기저가 높아진 데다 조업일수 영향도 있어 증가율 둔화만으로 '메모리 피크아웃'이라고 단정하기는 이르다고 봅니다. 대신증권 이경민 연구원은 12월 1~20일 수출이 메모리 업황 정점 논란을 완화하고 국내 기업의 실적 모멘텀을 재확인하는 요인이 될 것으로 봤습니다.</p>
+<p>오전 10시에는 중국의 대출우대금리(LPR)가 나옵니다. 1년물 3.00%, 5년물 3.50% 동결이 예상됩니다. 인하가 나오면 깜짝 재료가 될 수 있습니다.</p>
+<p>밤에는 앤트로픽의 나스닥100 편입이 적용됩니다. 지수 편입이 실제로는 '예정된 재료의 소멸'이 되는 경우도 많습니다. 지난주 27% 넘게 오른 주가에 이미 기대가 상당 부분 반영됐다는 지적도 있어, 편입 이후 차익 실현 매물이 나올지도 함께 봐야 합니다.</p>
+<h2 id="s5"><span class="hn">05</span>이번 주 최대 변수 — 23일 PCE와 1월 금리 인상 80%</h2>
+<p>이번 주 최대 재료는 23일(현지시간) 밤 10시 30분에 나오는 미국 11월 개인소비지출(PCE) 물가지수입니다. 블룸버그 컨센서스는 헤드라인이 전년 대비 3.7%, 근원 PCE가 전년 대비 3.3%(전월 대비 0.2%) 오를 것으로 봅니다. 같은 날 3분기 GDP 확정치(전망 연율 4.3%)와 내구재 신규 수주도 발표됩니다.</p>
+<p>연준은 지난 9일 정책금리를 4.00~4.25%로 25bp 인상했습니다. 선물시장은 1월 추가 인상 가능성을 80%대에서 86%까지 반영하고 있습니다. 존 윌리엄스 뉴욕 연은 총재는 "통화정책이 약간 더 제약적일 필요가 있다"며 추가 인상을 시사했습니다. MUFG는 "탄탄한 성장과 3.3% 안팎의 근원 PCE가 맞물리면 매파적 기조를 유지해야 한다는 압박이 커진다"며 단기 달러 강세를 지지한다고 봤고, 스코샤뱅크는 근원 PCE의 3개월 이동평균 연율이 3.25%에 가까워 여전히 뜨겁다고 진단했습니다. 반대로 신한투자증권은 1월 인상이 이미 상당 부분 반영돼 달러의 추가 강세 동력은 제한적이라고 봤습니다.</p>
+<p>국내 밸류에이션은 낮아진 상태입니다. NH투자증권은 코스피의 12개월 선행 PBR이 0.96배로 예상 순자산 가치를 밑돈다고 짚었습니다. 후행 PBR도 1.25배로 일본(1.77배), 신흥국(1.86배)보다 낮습니다. 대신증권은 선행 PER이 3.49배까지 낮아진 반면 선행 EPS는 1,476.7포인트로 오르고 있다고 봤습니다. NH투자증권은 이번 주 코스피 예상 범위를 4,800~5,800으로 제시하며 저가 매수세와 AI 에이전트 확산을 상승 요인, 미국의 AI 규제와 추가 긴축 가능성을 하락 요인으로 꼽았습니다. 신한투자증권은 50일·100일·200일 이동평균선이 역배열에 들어간 점을 들어 반등이 매도 기회로 쓰일 수 있다고 경고했습니다.</p>
+<h2 id="s6"><span class="hn">06</span>주말의 두 변수 — 합의 없는 한미 정상회담, 90달러의 브렌트유</h2>
+<p>주말 사이 국제 정세는 증시에 크게 좋지도 나쁘지도 않은 쪽으로 정리됐습니다.</p>
+<p>18일(현지시간) 미국 플로리다주 마러라고에서 열린 한미 정상회담은 약 2시간 동안 진행됐지만 공동성명이나 새 합의문 없이 끝났습니다. 양 정상은 핵추진잠수함, 우라늄 농축·재처리, 조선 협력, 전시작전통제권 등 기존 합의의 이행을 가속하기로 공감대를 확인했고, 안보 실무협의는 내년 초 재개될 전망입니다. 다만 트럼프 대통령은 회담에서 대(對)한국 무역적자가 900억 달러에 달한다며 불공정 관계라고 압박했고, 주한미군 주둔 비용 문제와 함께 "상태가 시정되지 않으면 미군이 떠날 수밖에 없다"고 말했습니다. 위성락 국가안보실장은 브리핑에서 양국이 늘어나는 무역적자 문제를 계속 협의하기로 했다고 전했습니다. 시장에서는 조선·관세에 새로 정해진 내용이 없었다는 점에서 중립적인 재료로 읽는 분위기입니다.</p>
+<p>원유 시장은 다시 긴장이 높아졌습니다. 이란 혁명수비대(IRGC) 해군은 19일 호르무즈 해협에서 유조선 4척이 폭발·화재했다고 발표했습니다. 오전에 2척이 기뢰에 부딪혔다고 밝힌 데 이어 저녁에는 해협 동부에서 선박 간 원유 환적 중이던 2척이 추가로 폭발했다고 주장했습니다. 선박 신원과 선원 피해는 공개되지 않았고 외신의 독립 확인도 없었습니다. 해운·안보 전문가들은 기뢰가 아니라 드론과 대함미사일 공격으로 보고 있습니다. 이란 당국은 기상 악화를 이유로 19일 저녁부터 20일 오전까지 해협 통항을 일시 중단했습니다.</p>
+<p>국제유가는 18일 브렌트유 2월물이 0.40% 오른 배럴당 90.02달러, WTI 1월물이 0.32% 내린 81.25달러에 마감했습니다. 브렌트유는 주간 6% 안팎 올라 두 달여 만에 가장 큰 주간 상승폭을 기록했습니다. 케이플러에 따르면 12월 10~16일 호르무즈 해협을 통과한 석유는 하루 평균 990만 배럴로 전쟁 전의 약 58% 수준입니다. 유가가 다시 뛰면 '에너지발 물가'가 1월 금리 인상 명분을 키우는 만큼 국내 증시에는 부담으로 작용합니다.</p>
+<h2 id="s7"><span class="hn">07</span>오늘 장에서 볼 것 — 환율과 외국인 12거래일째</h2>
+<p>월요일 장은 오르며 출발할 가능성이 큽니다. 18일 밤 코스피200 야간선물은 1.14~1.16% 올랐고(791.45), 야간 시세로 환산한 예상 시초가는 5,166~5,215입니다. 삼성전자와 SK하이닉스의 휴장가도 각각 179,800원(전일 대비 +1.90%), 1,237,000원(+1.57%) 수준으로 매수 우위를 가리켰습니다. 다만 미국 상장 반도체 3배 ETF(SOXL)는 휴장 중 3.14% 내려 삼성전자·SK하이닉스 시초가에 부담이 될 수 있습니다.</p>
+<p>환율은 1,340원대 안착 시도가 관건입니다. 18일 주간 거래 종가는 1,338.1원이었지만 야간 거래는 1,343.5원, 역외 NDF 1개월물은 1,343.20원이었습니다. 달러인덱스는 106.44로 8주 연속 올랐고, 달러·엔은 161.79엔으로 7월 말 이후 최고입니다. 신한투자증권은 분배금 환전 수요가 해소되고 연말 수출업체 네고와 반도체 수출 호조가 상단을 제한해 1,340원 부근 등락을 예상했습니다. 외국인 순매도가 진정되면 1,330원대 안착을 시도할 수 있다고 봤습니다.</p>
+<p>수급에서는 외국인이 12거래일 만에 매수로 돌아서는지, 수출 숫자가 11월 수준을 웃도는지가 5,200선 안착의 열쇠입니다. 외국인 매도가 다시 조 단위로 커지거나 유가가 급등하면 5,150선 아래로 밀릴 수 있습니다.</p>
+<h2 id="s8"><span class="hn">08</span>마무리</h2>
+<p>오늘 한국 시장은 세 개의 시계를 동시에 봐야 합니다. 오전 9시의 12월 1~20일 수출은 반도체 '피크아웃' 논쟁에 답을 주고, 밤의 앤트로픽 나스닥100 편입은 AI 대장주의 수급을 시험하며, 23일의 미국 PCE는 1월 금리 인상을 가릅니다. 코스피의 12개월 선행 PBR이 1배를 밑돌 만큼 가격 매력은 커졌지만, 외국인이 11거래일째 팔고 SK하이닉스 자사주라는 버팀목도 사라진 상태입니다. 반등의 재료와 매도의 이유가 같은 곳(AI 투자와 물가)에서 나오는 한, 변동성은 연말까지 이어질 전망입니다.</p>
+<h2 id="s9" class="src-h"><span class="hn">09</span>출처</h2>
+<ul><li>한국일보, 「코스피 등진 외국인, 11거래일 '팔자'… 하이닉스 자사주 매입도 종료」 (2026-12-18) <a href="https://www.hankookilbo.com/news/article/A2026121816200000843" target="_blank" rel="noopener">https://www.hankookilbo.com/news/article/A2026121816200000843</a></li><li>ETF114, 「반도체 제자리에 코스피 0.06%↓…장중 1.6% 오름폭 내주고 조선·자동차는 강세」 (2026-12-18) <a href="https://etf114.com/news/20261218-close" target="_blank" rel="noopener">https://etf114.com/news/20261218-close</a></li><li>연합뉴스, 「뉴욕증시, AI 불안 완화에 사흘째 상승…나스닥 1.9%↑(종합)」 (2026-12-19) <a href="https://www.yna.co.kr/view/AKR20261219008951072" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261219008951072</a></li><li>Reuters/Investing.com, 「Stocks close higher for third day but Micron weighs on chip rally」 (2026-12-18) <a href="https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-weighs-on-chip-rally-5095535" target="_blank" rel="noopener">https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-weighs-on-chip-rally-5095535</a></li><li>연합뉴스, 「앤트로픽 주가, 지수편입 기대에 13%↑…스페이스X시총 턱밑추적」 (2026-12-19) <a href="https://www.yna.co.kr/view/AKR20261219029600091" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261219029600091</a></li><li>이데일리, 「앤트로픽, 상장 한 달 만에 시총 2조 달러…나스닥100 입성 앞두고 13%↑」 (2026-12-19) <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01869606645680160" target="_blank" rel="noopener">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01869606645680160</a></li><li>ZDNet Korea, 「앤트로픽, 상장 한 달 만에 나스닥100 편입...코어위브 제외」 (2026-12-13) <a href="https://zdnet.co.kr/view/?no=20261213075026" target="_blank" rel="noopener">https://zdnet.co.kr/view/?no=20261213075026</a></li><li>연합인포맥스, 「[외환-주간] 美 PCE가 연준 '백투백' 이끌까…상방 압력 시험대」 (2026-12-20) <a href="https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261220130002604" target="_blank" rel="noopener">https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261220130002604</a></li><li>뉴스투데이, 「코스피 반등 불씨 살릴까…수출·美 물가·외국인 수급 '변수'」 (2026-12-21) <a href="https://www.news2day.co.kr/article/20261220500076" target="_blank" rel="noopener">https://www.news2day.co.kr/article/20261220500076</a></li><li>머니투데이, 「연말 반등 모색하는 코스피…한국 수출·미국 물가 촉각」 (2026-12-20) <a href="https://www.mt.co.kr/stock/2026/12/20/2026122014143354555" target="_blank" rel="noopener">https://www.mt.co.kr/stock/2026/12/20/2026122014143354555</a></li><li>데일리스탁, 「오늘 코스피, 얼마에 시작할까? 12월 21일 (월) 예상 시초가·전망」 (2026-12-21) <a href="https://daily-stock.kr/tomorrow-kospi" target="_blank" rel="noopener">https://daily-stock.kr/tomorrow-kospi</a></li><li>연합뉴스, 「이란 혁명수비대 \"호르무즈서 하루 새 유조선 4척 폭발\"」 (2026-12-20) <a href="https://www.yna.co.kr/view/AKR20261220001400079" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261220001400079</a></li><li>청와대/정책브리핑, 「한미 정상회담 결과 관련 위성락 국가안보실장 브리핑」 (2026-12-19) <a href="https://www.korea.kr/briefing/presidentView.do?newsId=148978358" target="_blank" rel="noopener">https://www.korea.kr/briefing/presidentView.do?newsId=148978358</a></li><li>뉴스핌, 「[뉴스분석] 새 합의 없는 한·미 정상회담...관계 재정비 토대 마련 성과」 (2026-12-19) <a href="https://www.newspim.com/news/view/20261219000104" target="_blank" rel="noopener">https://www.newspim.com/news/view/20261219000104</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><span></span><a href="2026-12-21-it-ai-security.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">보안 점검용 AI가 공격 무기로 — 아르텍스 확산과 GPT-Live-1.2, 그리고 '사전학습 차단'</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: 앤트로픽 나스닥100 입성 첫날 — 9시 수출과 23일 PCE 사이의 코스피
+카테고리: 📈 AI·경제 게시판
+발행일: 2026-12-21
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-21-ai-economy.html
+
+## 오늘 아침 세 줄
+
+- 12월 18일 코스피는 3.18포인트(0.06%) 내린 5,150.48에 마감했습니다. 장중 5,236.44까지 올랐다가 오름폭을 반납했고, 외국인은 11거래일 연속 순매도했지만 강도는 15일 2조8,000억 원대에서 18일 2,900억 원 안팎까지 줄었습니다.
+- 오늘 밤(한국시간 21일 개장 전) 앤트로픽이 나스닥100 지수에 편입됩니다. 18일 주가는 12.78% 오른 155.07달러로 시가총액 2조 달러를 처음 넘었고, 지수를 추종하는 펀드의 의무 매수 규모는 JP모건 추산 약 127억 달러(약 17조 원)입니다.
+- 이번 주는 성탄절 휴장으로 21~24일 나흘만 거래합니다. 오늘 오전 9시 관세청의 12월 1~20일 수출입 잠정치, 23일 밤 미국 11월 PCE 물가지수가 연말 반등의 방향을 가릅니다.
+
+12월 셋째 주 마지막 거래일은 '기대와 부담'이 한 몸으로 움직인 하루였습니다. 간밤 뉴욕 증시가 기술주 중심으로 사흘째 급등하고 필라델피아 반도체지수가 전날까지 이틀간 15% 넘게 뛰었는데도, 국내 반도체 대형주는 오름폭을 끝까지 지키지 못했습니다. 마이크론의 호실적이 '지금이 정점'이라는 우려와 함께 읽혔고, 외국인은 11거래일째 팔았습니다. 대신 조선·자동차·건설로 순환매가 옮겨 붙으며 지수를 지탱했습니다.
+
+## 1. 12월 18일 마감 — 5,150.48, 반도체가 쉬고 조선·자동차가 달렸다
+
+18일 유가증권시장에서 코스피는 전 거래일보다 3.18포인트(0.06%) 내린 5,150.48에 장을 마쳤습니다. 시가는 5,145.57, 장중 고점은 5,236.44(6거래일 만에 5,200선 회복), 저점은 5,113.76이었습니다. 장 초반 1% 넘게 올랐다가 막판 밀린 뒤 낙폭을 대부분 만회하는 등 변동성이 컸습니다. 다만 주간 기준으로는 직전 금요일(11일) 종가 5,064.32보다 86.16포인트(1.70%) 높은 수준입니다. 11일 '검은 금요일'(-5.36%)의 낙폭을 일주일 만에 상당 부분 되돌렸습니다.
+
+| 지표 | 12월 18일 | 주간 | 비고 |
+| --- | --- | --- | --- |
+| 코스피 | 5,150.48 (-0.06%) | +1.70% | 장중 5,113.76~5,236.44 |
+| 코스닥 | 746.92 (+0.47%) | +5.52% | 11거래일 만의 최고 |
+| 원/달러(주간 종가) | 1,338.1원 (-6.7원) | +18.50원 | 야간 1,343.5원, 주간 범위 1,318.5~1,360.0원 |
+| 외국인(코스피) | -2,920.5억 원 | 11거래일 연속 | 12월 4일 이후 누적 12조1,580억 원 |
+| 기관(코스피) | +4,227.9억 원 | — | 개인 -1,997.4억, 기타법인 +718.2억 |
+
+수급의 핵심은 외국인입니다. 12월 4일부터 18일까지 11거래일 연속 코스피에서 순매도했고, 이 기간 누적 규모는 12조1,580억 원에 이릅니다. 올해 6월 19일~7월 7일(13거래일) 이후 가장 긴 매도 행렬입니다. 다만 일별 규모를 보면 15일 -2조8,000억 원대에서 16일 -8,090억 원, 17일 -4,030억 원, 18일 -2,680억~2,900억 원 수준으로 빠르게 줄었습니다. 직전 10거래일의 일평균 순매도(약 1조1,872억 원)와 비교하면 매도 강도는 확실히 약해졌습니다.
+
+업종별로는 순환매가 뚜렷했습니다. 삼성전자는 0.50% 내린 178,100원, SK하이닉스는 0.08% 오른 122만5,000원에 마감했습니다. 간밤 엔비디아와 AMD가 각각 11% 넘게 뛰고 반도체지수가 8.65% 급등했지만 국내로 훈풍이 이어지지 않았습니다. 대신 조선·원전·자동차·건설이 강세를 보였습니다. 마이크론의 분기 실적이 예상치를 웃돌았는데도 향후 매출 증가율 둔화 우려에 시간 외 거래에서 약세를 보인 점이 반도체 투자심리를 눌렀습니다.
+
+매도를 받아 주던 버팀목도 하나 사라졌습니다. 약 20조 원 규모로 35거래일간 이어진 SK하이닉스의 자사주 매입이 16일 종료됐습니다. 여기에 미국 상장 한국 ETF(EWY)의 분배금 지급(주당 16.08달러, 약 3조1,000억 원)에 따른 환전 수요가 18일을 기점으로 진정될 전망이라는 점이 수급의 변수로 꼽힙니다.
+
+## 2. 뉴욕은 사흘째 상승 — 마이크론 -6.2%와 앤트로픽 2조 달러
+
+같은 날 뉴욕 증시는 사흘 연속 올랐습니다. 다우존스30 산업평균지수는 600.84포인트(1.23%) 오른 49,574.63, S&P500은 104.73포인트(1.46%) 오른 7,301.33, 나스닥 종합지수는 468.00포인트(1.92%) 오른 24,888.18에 마감했습니다. 주간으로 S&P500은 3.33%, 나스닥은 5.51%, 다우는 1.19% 상승했습니다. 사흘간 S&P500은 5.9%, 나스닥은 7.7% 올라 각각 2025년 4월 말 이후 가장 큰 3일 상승폭을 기록했습니다. 공포지수(VIX)는 17.39로 14% 넘게 내렸습니다.
+
+상승을 이끈 것은 최근 두 달간 크게 빠진 기술주와 소비재였고, 발목을 잡은 것은 마이크론이었습니다. 마이크론 주가는 6.2% 하락했고 필라델피아 반도체지수는 0.1% 오르는 데 그쳤습니다. 그 전 이틀간 반도체지수는 15.2% 급등해 2002년 11월 이후 최대 2일 상승률을 기록한 터였습니다. 미·중 반도체 갈등 완화 기대와 연말 손실 절도 매도(세일링) 진정이 반등의 배경으로 해석됩니다.
+
+이날 가장 눈에 띈 종목은 앤트로픽입니다. 주가는 12.78% 급등한 155.07달러에 마감하며 사상 최고치를 새로 썼고, 종가 시가총액은 약 2조730억 달러(약 2,788조 원)로 사상 처음 2조 달러를 넘었습니다. 세계 시총 순위 7위로, 스페이스X(약 2조900억 달러)를 턱밑까지 쫓았습니다. 6거래일 연속 상승이며 주간 상승률은 27.48%입니다. 지난달 19일 공모가(83달러)보다 87% 높은 수준입니다. 상장 첫날 종가 기준 시총은 1조2,800억 달러였고, 11월 24일에는 73.85달러까지 밀렸으니 한 달 사이의 반전이 컸습니다.
+
+반등의 재료는 세 가지로 정리됩니다. 첫째는 지수 편입입니다. 나스닥은 12월 연례 조정에서 앤트로픽을 21일 개장 전부터 나스닥100에 넣기로 했습니다. 올해 도입된 '신속 편입(Fast Entry)' 규정에 따른 것으로 스페이스X에 이은 두 번째 사례입니다. 같은 날 제너럴모터스(GM), 힐튼 월드와이드, 킴벌리클라크, 메드라인이 들어오고 코어위브, 앨나일람 파마슈티컬스, 덱스컴, 마이크로칩 테크놀로지, 올드도미니언 프레이트라인이 빠집니다. JP모건은 지수를 따라가는 펀드들이 사들여야 할 물량을 약 127억 달러로 추산했습니다. 둘째는 기업용 AI 시장에서의 입지와 AI 기반 사이버 공격 대응 수요입니다. 셋째는 엔비디아 칩을 약 170억 달러 규모로 구매하는 방안을 논의 중이라는 보도입니다. 파이퍼 샌들러는 목표주가 170달러에 '비중 확대' 의견을 제시했습니다.
+
+다만 보호예수 해제 부담은 남아 있습니다. 15일부터 최대 3억300만 주가 시장에 나올 수 있게 됐고, 1월과 2월에도 추가 해제가 예정돼 있습니다. 지수 편입 매수 수요가 이 물량을 얼마나 흡수할지가 오늘 밤 이후의 관전 포인트입니다.
+
+## 3. 오늘의 시계 — 9시 수출, 10시 중국 LPR, 밤 나스닥100 편입
+
+이번 주 국내 증시의 첫 관문은 오늘 오전 9시에 발표되는 12월 1~20일 수출입 잠정치입니다. 직전 지표인 12월 1~10일 수출은 377억 달러로 전년 동기 대비 83.4% 늘었고, 반도체 수출은 243.8% 늘어난 181억 달러로 같은 기간 기준 역대 최대를 기록했습니다. 전체 수출에서 반도체가 차지하는 비중은 48.1%입니다.
+
+| 구간 | 수출 | 반도체 | 비고 |
+| --- | --- | --- | --- |
+| 12월 1~10일 | 377억 달러 (+83.4%) | 181억 달러 (+243.8%) | 반도체 비중 48.1% |
+| 11월 1~20일 | 774억 달러 (+101.5%) | 384.7억 달러 (+294.4%) | 반도체 비중 49.7% |
+| 11월 한 달 | — | 629.8억 달러 (+264.9%) | 전체의 51.8% |
+
+증권가는 증가율보다 세 가지를 보라고 말합니다. 금액이 11월 1~20일(약 385억 달러)을 넘는지, 일평균이 11월 1~20일(약 24억1,000만 달러)보다 늘었는지, 반도체 비중이 50%를 지키는지입니다. 지난해 기저가 높아진 데다 조업일수 영향도 있어 증가율 둔화만으로 '메모리 피크아웃'이라고 단정하기는 이르다고 봅니다. 대신증권 이경민 연구원은 12월 1~20일 수출이 메모리 업황 정점 논란을 완화하고 국내 기업의 실적 모멘텀을 재확인하는 요인이 될 것으로 봤습니다.
+
+오전 10시에는 중국의 대출우대금리(LPR)가 나옵니다. 1년물 3.00%, 5년물 3.50% 동결이 예상됩니다. 인하가 나오면 깜짝 재료가 될 수 있습니다.
+
+밤에는 앤트로픽의 나스닥100 편입이 적용됩니다. 지수 편입이 실제로는 '예정된 재료의 소멸'이 되는 경우도 많습니다. 지난주 27% 넘게 오른 주가에 이미 기대가 상당 부분 반영됐다는 지적도 있어, 편입 이후 차익 실현 매물이 나올지도 함께 봐야 합니다.
+
+## 4. 이번 주 최대 변수 — 23일 PCE와 1월 금리 인상 80%
+
+이번 주 최대 재료는 23일(현지시간) 밤 10시 30분에 나오는 미국 11월 개인소비지출(PCE) 물가지수입니다. 블룸버그 컨센서스는 헤드라인이 전년 대비 3.7%, 근원 PCE가 전년 대비 3.3%(전월 대비 0.2%) 오를 것으로 봅니다. 같은 날 3분기 GDP 확정치(전망 연율 4.3%)와 내구재 신규 수주도 발표됩니다.
+
+연준은 지난 9일 정책금리를 4.00~4.25%로 25bp 인상했습니다. 선물시장은 1월 추가 인상 가능성을 80%대에서 86%까지 반영하고 있습니다. 존 윌리엄스 뉴욕 연은 총재는 "통화정책이 약간 더 제약적일 필요가 있다"며 추가 인상을 시사했습니다. MUFG는 "탄탄한 성장과 3.3% 안팎의 근원 PCE가 맞물리면 매파적 기조를 유지해야 한다는 압박이 커진다"며 단기 달러 강세를 지지한다고 봤고, 스코샤뱅크는 근원 PCE의 3개월 이동평균 연율이 3.25%에 가까워 여전히 뜨겁다고 진단했습니다. 반대로 신한투자증권은 1월 인상이 이미 상당 부분 반영돼 달러의 추가 강세 동력은 제한적이라고 봤습니다.
+
+국내 밸류에이션은 낮아진 상태입니다. NH투자증권은 코스피의 12개월 선행 PBR이 0.96배로 예상 순자산 가치를 밑돈다고 짚었습니다. 후행 PBR도 1.25배로 일본(1.77배), 신흥국(1.86배)보다 낮습니다. 대신증권은 선행 PER이 3.49배까지 낮아진 반면 선행 EPS는 1,476.7포인트로 오르고 있다고 봤습니다. NH투자증권은 이번 주 코스피 예상 범위를 4,800~5,800으로 제시하며 저가 매수세와 AI 에이전트 확산을 상승 요인, 미국의 AI 규제와 추가 긴축 가능성을 하락 요인으로 꼽았습니다. 신한투자증권은 50일·100일·200일 이동평균선이 역배열에 들어간 점을 들어 반등이 매도 기회로 쓰일 수 있다고 경고했습니다.
+
+## 5. 주말의 두 변수 — 합의 없는 한미 정상회담, 90달러의 브렌트유
+
+주말 사이 국제 정세는 증시에 크게 좋지도 나쁘지도 않은 쪽으로 정리됐습니다.
+
+18일(현지시간) 미국 플로리다주 마러라고에서 열린 한미 정상회담은 약 2시간 동안 진행됐지만 공동성명이나 새 합의문 없이 끝났습니다. 양 정상은 핵추진잠수함, 우라늄 농축·재처리, 조선 협력, 전시작전통제권 등 기존 합의의 이행을 가속하기로 공감대를 확인했고, 안보 실무협의는 내년 초 재개될 전망입니다. 다만 트럼프 대통령은 회담에서 대(對)한국 무역적자가 900억 달러에 달한다며 불공정 관계라고 압박했고, 주한미군 주둔 비용 문제와 함께 "상태가 시정되지 않으면 미군이 떠날 수밖에 없다"고 말했습니다. 위성락 국가안보실장은 브리핑에서 양국이 늘어나는 무역적자 문제를 계속 협의하기로 했다고 전했습니다. 시장에서는 조선·관세에 새로 정해진 내용이 없었다는 점에서 중립적인 재료로 읽는 분위기입니다.
+
+원유 시장은 다시 긴장이 높아졌습니다. 이란 혁명수비대(IRGC) 해군은 19일 호르무즈 해협에서 유조선 4척이 폭발·화재했다고 발표했습니다. 오전에 2척이 기뢰에 부딪혔다고 밝힌 데 이어 저녁에는 해협 동부에서 선박 간 원유 환적 중이던 2척이 추가로 폭발했다고 주장했습니다. 선박 신원과 선원 피해는 공개되지 않았고 외신의 독립 확인도 없었습니다. 해운·안보 전문가들은 기뢰가 아니라 드론과 대함미사일 공격으로 보고 있습니다. 이란 당국은 기상 악화를 이유로 19일 저녁부터 20일 오전까지 해협 통항을 일시 중단했습니다.
+
+국제유가는 18일 브렌트유 2월물이 0.40% 오른 배럴당 90.02달러, WTI 1월물이 0.32% 내린 81.25달러에 마감했습니다. 브렌트유는 주간 6% 안팎 올라 두 달여 만에 가장 큰 주간 상승폭을 기록했습니다. 케이플러에 따르면 12월 10~16일 호르무즈 해협을 통과한 석유는 하루 평균 990만 배럴로 전쟁 전의 약 58% 수준입니다. 유가가 다시 뛰면 '에너지발 물가'가 1월 금리 인상 명분을 키우는 만큼 국내 증시에는 부담으로 작용합니다.
+
+## 6. 오늘 장에서 볼 것 — 환율과 외국인 12거래일째
+
+월요일 장은 오르며 출발할 가능성이 큽니다. 18일 밤 코스피200 야간선물은 1.14~1.16% 올랐고(791.45), 야간 시세로 환산한 예상 시초가는 5,166~5,215입니다. 삼성전자와 SK하이닉스의 휴장가도 각각 179,800원(전일 대비 +1.90%), 1,237,000원(+1.57%) 수준으로 매수 우위를 가리켰습니다. 다만 미국 상장 반도체 3배 ETF(SOXL)는 휴장 중 3.14% 내려 삼성전자·SK하이닉스 시초가에 부담이 될 수 있습니다.
+
+환율은 1,340원대 안착 시도가 관건입니다. 18일 주간 거래 종가는 1,338.1원이었지만 야간 거래는 1,343.5원, 역외 NDF 1개월물은 1,343.20원이었습니다. 달러인덱스는 106.44로 8주 연속 올랐고, 달러·엔은 161.79엔으로 7월 말 이후 최고입니다. 신한투자증권은 분배금 환전 수요가 해소되고 연말 수출업체 네고와 반도체 수출 호조가 상단을 제한해 1,340원 부근 등락을 예상했습니다. 외국인 순매도가 진정되면 1,330원대 안착을 시도할 수 있다고 봤습니다.
+
+수급에서는 외국인이 12거래일 만에 매수로 돌아서는지, 수출 숫자가 11월 수준을 웃도는지가 5,200선 안착의 열쇠입니다. 외국인 매도가 다시 조 단위로 커지거나 유가가 급등하면 5,150선 아래로 밀릴 수 있습니다.
+
+## 마무리
+
+오늘 한국 시장은 세 개의 시계를 동시에 봐야 합니다. 오전 9시의 12월 1~20일 수출은 반도체 '피크아웃' 논쟁에 답을 주고, 밤의 앤트로픽 나스닥100 편입은 AI 대장주의 수급을 시험하며, 23일의 미국 PCE는 1월 금리 인상을 가릅니다. 코스피의 12개월 선행 PBR이 1배를 밑돌 만큼 가격 매력은 커졌지만, 외국인이 11거래일째 팔고 SK하이닉스 자사주라는 버팀목도 사라진 상태입니다. 반등의 재료와 매도의 이유가 같은 곳(AI 투자와 물가)에서 나오는 한, 변동성은 연말까지 이어질 전망입니다.
+
+## 출처
+
+- 한국일보, 「코스피 등진 외국인, 11거래일 '팔자'… 하이닉스 자사주 매입도 종료」 (2026-12-18) https://www.hankookilbo.com/news/article/A2026121816200000843
+- ETF114, 「반도체 제자리에 코스피 0.06%↓…장중 1.6% 오름폭 내주고 조선·자동차는 강세」 (2026-12-18) https://etf114.com/news/20261218-close
+- 연합뉴스, 「뉴욕증시, AI 불안 완화에 사흘째 상승…나스닥 1.9%↑(종합)」 (2026-12-19) https://www.yna.co.kr/view/AKR20261219008951072
+- Reuters/Investing.com, 「Stocks close higher for third day but Micron weighs on chip rally」 (2026-12-18) https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-weighs-on-chip-rally-5095535
+- 연합뉴스, 「앤트로픽 주가, 지수편입 기대에 13%↑…스페이스X시총 턱밑추적」 (2026-12-19) https://www.yna.co.kr/view/AKR20261219029600091
+- 이데일리, 「앤트로픽, 상장 한 달 만에 시총 2조 달러…나스닥100 입성 앞두고 13%↑」 (2026-12-19) https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01869606645680160
+- ZDNet Korea, 「앤트로픽, 상장 한 달 만에 나스닥100 편입...코어위브 제외」 (2026-12-13) https://zdnet.co.kr/view/?no=20261213075026
+- 연합인포맥스, 「[외환-주간] 美 PCE가 연준 '백투백' 이끌까…상방 압력 시험대」 (2026-12-20) https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261220130002604
+- 뉴스투데이, 「코스피 반등 불씨 살릴까…수출·美 물가·외국인 수급 '변수'」 (2026-12-21) https://www.news2day.co.kr/article/20261220500076
+- 머니투데이, 「연말 반등 모색하는 코스피…한국 수출·미국 물가 촉각」 (2026-12-20) https://www.mt.co.kr/stock/2026/12/20/2026122014143354555
+- 데일리스탁, 「오늘 코스피, 얼마에 시작할까? 12월 21일 (월) 예상 시초가·전망」 (2026-12-21) https://daily-stock.kr/tomorrow-kospi
+- 연합뉴스, 「이란 혁명수비대 \"호르무즈서 하루 새 유조선 4척 폭발\"」 (2026-12-20) https://www.yna.co.kr/view/AKR20261220001400079
+- 청와대/정책브리핑, 「한미 정상회담 결과 관련 위성락 국가안보실장 브리핑」 (2026-12-19) https://www.korea.kr/briefing/presidentView.do?newsId=148978358
+- 뉴스핌, 「[뉴스분석] 새 합의 없는 한·미 정상회담...관계 재정비 토대 마련 성과」 (2026-12-19) https://www.newspim.com/news/view/20261219000104
+
+해시태그: #코스피 #5150 #앤트로픽 #나스닥100 #수출 #PCE #금리인상 #환율 #외국인 #반도체 #호르무즈 #한미정상회담 #AI경제
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>

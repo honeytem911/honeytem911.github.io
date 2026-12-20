@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>보안 점검용 AI가 공격 무기로 — 아르텍스 확산과 GPT-Live-1.2, 그리고 '사전학습 차단' · HONEYTEM 게시판</title>
+<meta name="description" content="IT · 보안 점검용 AI가 공격 무기로 — 아르텍스 확산과 GPT-Live-1.2, 그리고 '사전학습 차단'">
+<meta property="og:title" content="보안 점검용 AI가 공격 무기로 — 아르텍스 확산과 GPT-Live-1.2, 그리고 '사전학습 차단'">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-21-it-ai-security.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge it">💻 IT 게시판</span></p>
+  <h1 class="title">보안 점검용 AI가 공격 무기로 — 아르텍스 확산과 GPT-Live-1.2, 그리고 '사전학습 차단'</h1>
+  <div class="meta mono">
+    <span>2026.12.21</span><span class="dot">·</span><span>약 11분</span><span class="dot">·</span><span>5,888자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">아르텍스 — 해킹 대회 우승 도구가 5개월 만에 공격의 주류로</a></li><li><a href="#s3">GPT-Live-1.2와 제미나이 헬륨 — '보고 듣고 말하는' 실시간 AI 경쟁</a></li><li><a href="#s4">메타 뮤즈 글리머 1.5 — 24GB 한 장에서 도는 300억 매개변수</a></li><li><a href="#s5">앤트로픽의 '사전학습 차단' — 안보인가, 기술 독점인가</a></li><li><a href="#s6">AI가 AI를 쓰는 연구 — BSD 추측 '약형' 증명 주장과 28시간의 칩 코드</a></li><li><a href="#s7">오늘의 인프라 — 가스발전소 130곳과 '와트당 성능'</a></li><li><a href="#s8">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>기업의 취약점 점검용으로 공개된 AI 침투 테스트 도구 '아르텍스(Artex)'가 사이버 범죄의 주력 수단으로 자리 잡았습니다. 크라우드스트라이크가 대응한 AI 기반 공격은 7월 5건에서 11월 457건으로 늘었고, 한 중국 해킹그룹은 60개국 290여 개 조직을 공격한 것으로 파악됐습니다.</li><li>오픈AI가 실시간 영상·화면 공유를 처리하는 음성 모델 'GPT-Live-1.2'를 18일 유료 이용자에게 공개했고, 메타는 24GB 그래픽카드 한 장에서 도는 300억 매개변수 오픈 모델 '뮤즈 글리머 1.5'를 내놨습니다.</li><li>앤트로픽은 차기 '클로드 오퍼스'부터 대형언어모델(LLM) 사전학습 연구 요청을 차단하겠다고 밝혔습니다. 안보와 안전을 이유로 들었지만, 자사 연구소는 예외로 두면서 기술 독점 논란이 일고 있습니다.</li></ul>
+<p>12월 21일 IT 뉴스의 중심에는 'AI가 만든 도구를 누가, 어디까지 쓰게 둘 것인가'라는 질문이 있습니다. 공격자는 공개된 AI 도구로 정찰부터 침투까지 자동화하고, 방어 진영은 그 AI를 막으려고 다시 AI를 부릅니다. 동시에 모델을 만드는 회사들은 더 싸고 더 빠른 모델을 쏟아내며, 그 모델의 '연구 능력'에는 스스로 제동을 걸고 있습니다.</p>
+<h2 id="s2"><span class="hn">02</span>아르텍스 — 해킹 대회 우승 도구가 5개월 만에 공격의 주류로</h2>
+<p>월스트리트저널(WSJ)이 20일(현지시간) 보도한 내용에 따르면, 중국 사이버보안업체 스렛북 연구원 리푸화(온라인 닉네임 'Autumn-27')가 지난 7월 코드 공유 플랫폼 깃허브에 공개한 AI 기반 침투 테스트 도구 '아르텍스'가 전 세계 사이버 공격에 활용되고 있습니다. 아르텍스는 거대언어모델(LLM)을 기반으로 여러 AI 에이전트가 협업하는 구조로, 정찰부터 취약점 탐색, 시스템 침투까지 공격에 필요한 과정을 자동으로 수행합니다.</p>
+<p>핵심은 진입 장벽의 붕괴입니다. 숙련된 해커가 수일에 걸쳐 하던 작업을 보안 전문성이 부족한 사용자도 몇 시간 만에 실행할 수 있습니다. 아르텍스는 9월 3일 중국 바이두가 주최한 해킹 대회에서 리 연구원 팀이 우승하며 이름을 알렸고, 이후 다운로드가 급증했습니다. 한 달도 지나지 않아 한국 은행에서 발생한 6만8,000명 규모의 개인정보 유출 사건 등 금융권을 겨냥한 사이버 범죄에 악용되기 시작했습니다.</p>
+<p>개발자와 스렛북은 사태가 확산하자 10월 초 중국 국경절 연휴 기간 깃허브에서 아르텍스를 삭제했지만, 이미 인터넷 곳곳에 복제본이 퍼진 뒤였습니다. 사이버보안업체 크라우드스트라이크에 따르면 이 업체가 대응한 AI 기반 사이버 공격은 아르텍스가 공개된 직후인 7월 5건에서 11월 457건으로 증가했습니다. 이는 전체 침입 대응 건수의 절반에 가까운 수준입니다.</p>
+<div class="tw"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>도구</td><td>아르텍스 — LLM 기반 다중 에이전트 침투 테스트 도구 (2026년 7월 깃허브 공개)</td></tr><tr><td>확산 계기</td><td>9월 3일 바이두 해킹 대회 우승 → 다운로드 급증 → 10월 초 깃허브에서 삭제</td></tr><tr><td>대표 피해</td><td>한국 은행 6만8,000명 규모 개인정보 유출, 60개국 290여 개 조직 공격(중국 기반 해킹그룹)</td></tr><tr><td>대응 규모</td><td>크라우드스트라이크 대응 AI 기반 공격 7월 5건 → 11월 457건</td></tr><tr><td>경고</td><td>미국 FBI 경고 발령, 마이크로소프트 최고보안책임자 "불처럼 번진다"</td></tr></tbody></table></div>
+<p>중국에 기반을 둔 한 해킹그룹은 아르텍스를 이용해 세계 60개국 290여 개 조직을 공격한 것으로 파악됐습니다. JP모건체이스와 뱅크오브아메리카(BofA), 씨티, 비자, 마스터카드 등 미국 주요 금융사와 연결된 협력업체들도 공격 대상이 된 것으로 의심됩니다. 블록체인 분석업체 체이널리시스의 최고정보보안책임자(CISO)는 아르텍스를 활용한 공격을 두고 "수백만 명의 아마추어가 매일 매초 건물의 모든 문손잡이를 흔들어대는 것과 같다"며 "우리는 모든 적을 막아야 하지만 그들은 한 번만 운이 따르면 된다"고 말했습니다. 미국 연방수사국(FBI)도 아르텍스에 대한 경고를 발령했고, 마이크로소프트(MS) 최고 보안 책임자 역시 아르텍스와 유사한 도구가 "인터넷을 통해 불처럼 빠르게 번지고 있다"고 우려했습니다.</p>
+<p>스렛북 측은 WSJ에 아르텍스가 깃허브에서 삭제된 이후에도 일부 기업이 자체 보안 점검에 활용하고 있다며 "공격과 방어 양쪽에서 광범위하게 사용되고 있다"고 밝혔습니다. 같은 도구가 기업의 모의해킹 점검에도 쓰이기 때문에 '도구 자체가 악성'이라고만 규정하기 어렵다는 점이 규제의 난제입니다. 보안업계에서는 아르텍스 사태가 AI를 활용한 자동화 공격의 시작에 불과할 수 있다는 경고가 나옵니다.</p>
+<h2 id="s3"><span class="hn">03</span>GPT-Live-1.2와 제미나이 헬륨 — '보고 듣고 말하는' 실시간 AI 경쟁</h2>
+<p>오픈AI는 12월 18일 유료 이용자에게 실시간 영상과 화면 공유를 함께 처리하는 음성 모델 'GPT-Live-1.2'를 먼저 공개했습니다. 전이중(Full-Duplex) 방식에 영상·화면 공유를 결합한 모델로, 스마트폰 카메라로 주변을 비추며 질문하면 메뉴판 번역, 가전 부품 설명, 가구 조립 안내 등을 단계별로 받을 수 있습니다. 구글이 유사한 모델을 내놓은 지 이틀 만입니다.</p>
+<p>구글은 18일 '제미나이 헬륨'을 정식 출시했습니다. 5주 전 공개된 제미나이 4 하이드로젠을 대체하는 모델로 병렬 서브에이전트에 특화됐고, 출력 토큰을 40% 넘게 줄이면서도 이전 모델의 최고 점수를 따라잡았다는 평가입니다. 코딩 에이전트의 토큰 소비를 최대 50% 줄이는 오픈소스 기술 '스패너CG'(클로드 코드·코덱스 지원)도 함께 공개됐습니다. 대규모 코드베이스에서 에이전트를 쓰는 개발팀에는 비용 절감 후보가 될 수 있습니다.</p>
+<p>음성 인프라의 가격도 빠르게 내려가고 있습니다. 메타의 '뮤즈 리얼타임 보이스'는 음성 대 음성 모델을 분당 0.02달러에 제공하고, 인월드의 '리얼타임 STT-1.5'는 음성인식 1시간당 0.10달러에 영어 인식 오류를 34% 줄였다고 합니다. 싱킹머신즈랩은 음성·영상·화면 공유를 지원하며 끼어들지 판단하고 긴 작업은 다른 에이전트에 위임하는 '잉클링 인터랙션'을 제한 공개했습니다.</p>
+<h2 id="s4"><span class="hn">04</span>메타 뮤즈 글리머 1.5 — 24GB 한 장에서 도는 300억 매개변수</h2>
+<p>이번 주 오픈 모델 진영에서 가장 눈에 띈 것은 메타의 '뮤즈 글리머 1.5'입니다. 300억 매개변수를 가진 오픈 웨이트 모델로, 24GB 메모리를 갖춘 단일 그래픽카드에서 로컬 구동이 가능하고 상업적 활용까지 허용됩니다. 독립 평가기관인 Artificial Analysis는 500억 매개변수 미만 오픈 모델 중 가장 높은 성능으로 평가했습니다.</p>
+<p>같은 흐름의 발표가 이어졌습니다. 퍼플렉시티는 다중 에이전트 협업 연구 모델 '하이드라 1 플래시'를 오픈웨이트로 공개했고, 일본의 노에트라는 자체 평가에서 GPT-OSS와 큐원3를 앞섰다고 주장하는 LLM 2종을 내놨습니다(44개 기업 출자). 머스크의 스페이스X도 루프 트랜스포머를 도입한 '그록 4.9'를 다음 달 출시할 예정이라고 밝혔습니다.</p>
+<p>이와 대조되는 '효율' 경쟁도 있습니다. AMD는 조회 테이블을 SSD로 넘기는 방식으로 7,630억 파라미터짜리 딥시크 모델을 라이젠 칩 하나에서 돌렸고, 행렬 곱셈 대신 더 단순한 연산을 쓰는 LLM은 약 2.5와트로 초당 100단어를 생성한다고 합니다. RTX PRO 6000과 H100, A100의 추론 비용을 비교하는 자료가 나도는 것도 그만큼 비용에 민감해졌다는 뜻입니다.</p>
+<h2 id="s5"><span class="hn">05</span>앤트로픽의 '사전학습 차단' — 안보인가, 기술 독점인가</h2>
+<p>앤트로픽은 18일(현지시간) 차기 '클로드 오퍼스'부터 대형언어모델(LLM)의 사전학습 관련 작업을 지원하지 않겠다고 발표했습니다. 사전학습은 AI 모델에 대규모 데이터를 학습시키는 개발의 첫 단계입니다. 외부에 공개하는 클로드의 AI 연구·개발 능력도 기존 '오퍼스 5.5' 수준에서 크게 향상되지 않도록 제한할 방침입니다.</p>
+<p>샘 매캔들리시 앤트로픽 공동창업자는 "미국과 중국의 최첨단 AI 모델 간 기술 격차는 대체로 6~12개월에 불과하다"고 말했습니다. 미국이 첨단 반도체의 대중 수출을 규제하더라도, 중국 기업들이 클로드의 도움을 받아 학습 알고리즘을 개선하면 적은 반도체로도 고성능 AI를 개발할 수 있다는 논리입니다.</p>
+<p>반발도 즉각 나왔습니다. 클레망 들랑그 허깅페이스 최고경영자는 "소수에게 막대한 권력과 기술 역량이 집중되도록 해 세상을 더욱 위험하게 만드는 잘못된 결정"이라고 비판했습니다. 팀 스위니 에픽게임즈 최고경영자도 과거 애플의 경쟁 제한 사례에 빚대 "결코 안전을 위한 조치가 아니다"라고 말했습니다. 엔비디아 공식 계정은 "연구를 제한하려는 시도가 이해되지 않는다"고 공개적으로 꼬집었고, 일부 매체는 자사 연구소가 제한 대상에서 예외라는 점도 지적했습니다.</p>
+<p>앤트로픽은 다른 한편으로 AI의 '연구' 능력을 과시했습니다. 18일 공개된 내용에 따르면 앤트로픽은 클로드 에이전트로 533,564개 게놈, 601억 개 DNA 문자를 훑어 두 건의 생물학적 발견에 대한 임시특허를 출원하고, 수백 개의 다른 가설은 외부 연구소에 공개했습니다. 단순한 클로드 기반 에이전트가 복잡한 분석 도구보다 소프트웨어 로직 버그를 잘 찾아낸다는 연구 결과도 함께 내놨는데, macOS와 리눅스 커널, 러스트 컴파일러, 칼립트라에서 알려지지 않았던 취약점이 발견됐다고 합니다. 서비스 업체의 모델 바꿔치기를 탐지하는 '플래시프루브'의 증명 생성 속도는 최대 30배 높였습니다.</p>
+<h2 id="s6"><span class="hn">06</span>AI가 AI를 쓰는 연구 — BSD 추측 '약형' 증명 주장과 28시간의 칩 코드</h2>
+<p>오픈AI는 내부 모델이 60년 넘게 미해결이던 버치-스위너턴-다이어(BSD) 추측의 약형을 증명했다고 주장했습니다. 두 갈래 보도가 이를 밀레니엄 문제급 성과로 소개했지만, Lean 형식화와 자연어 증명이 깃허브에 공개돼 있을 뿐 아직 수학계의 동료검토는 거치지 않았습니다. 전문가들은 사실로 확인될 경우 AI가 '조수'를 넘어 '독창적인 연구자'로 올라서는 전환점이 될 수 있다고 봅니다.</p>
+<p>더 실무적인 사례도 있습니다. 오픈AI 모델은 28시간 만에 학습 데이터에 없던 아키텍처인 Etched 칩용 추론 코드를 작성했고, 한 연산은 추정 한계의 97%에 도달했습니다. 딥시크-V3.1의 생성 속도는 최대 116% 빨라졌다는 보고도 나왔습니다. 앤트로픽은 클로드에게 월급을 주고 은행 계좌까지 열어주는 방안을 논의 중이라는 소식도 전해졌는데, AI 에이전트의 법적·경제적 지위가 정책 이슈로 떠오르는 신호로 읽힙니다.</p>
+<p>안전 조직의 변화도 있습니다. 오픈AI는 7월에 통합했던 연구·안전 조직을 5개월 만에 다시 분리했고, 안전팀은 마크 첸 최고연구책임자 직속으로 복귀했습니다. 전직 연구원들은 두 회사가 경쟁 압박 속에 안전 기준을 약화시켰다고 진술서에서 주장했습니다. 오픈AI는 공익목적회사(PBC) 전환 후 첫 공익 영향 보고서에서 주간 이용자가 12억 명을 넘었고 90% 이상이 무료 이용자라고 밝혔습니다.</p>
+<p>정책 쪽에서는 미국 상원이 중국의 첨단 AI 칩·장비 접근을 제한하는 칩 수출통제 패키지(칩 시큐리티법, 매치법 포함)를 구두 표결로 통과시켜 하원으로 넘겼습니다. 스탠퍼드 연구진은 서비스·라이선스 계약 약 3만 건을 분석해 제품 테스트 제한 조항이 2019년에서 2026년 사이 약 70% 늘었다고 밝혔는데, 독립적인 AI 안전·품질 평가를 가로막을 수 있다는 지적입니다. 엔비디아는 5년간 260억 달러를 오픈 AI 모델에 투자하고, 에이전트가 데스크톱·브라우저·터미널을 제어하는 툴킷 '노카(NOCA)'를 공개했습니다. 차세대 '네모트론 4 슈퍼'는 2027년 초 예정입니다.</p>
+<h2 id="s7"><span class="hn">07</span>오늘의 인프라 — 가스발전소 130곳과 '와트당 성능'</h2>
+<p>AI의 물리적 비용도 이번 주 주요 뉴스가 됐습니다. 환경매체 그리스트는 AI 데이터센터용 미국 가스발전소 130곳의 배출량이 캐나다의 2024년 전체 배출량과 맞먹을 수 있다고 경고했습니다. 한 대형 전력회사는 데이터센터 전력을 줄이지 않으면 2027년에 순환 정전이 올 수 있다고 밝혔습니다. 전력망이 AI 성장의 한계선이 되고 있다는 뜻입니다.</p>
+<p>칩 가격도 부담입니다. 니오 최고경영자는 칩 가격이 몇 배나 뛰었다고 말했고, AMD 라데온 RX 9000 파트너사들은 2027년 1월 GDDR6 가격 인상에 앞서 재고를 정리 중이라고 합니다. 맞춤형 반도체에서는 LG전자가 브로드컴을 제치고 메타의 영상 ASIC 설계를 수주했다는 소식이 있었고, 유럽에서는 AI 팩토리 19곳이 건설 중입니다.</p>
+<p>국내에서도 검색·전화·예약 등 여러 단계를 대신 처리하는 AI 에이전트가 확산하면서, 지속적인 작업과 맥락 기억이 고부가 메모리 수요를 키울 것이라는 업계 전망이 나왔습니다. 스마트폰·PC 같은 단말에서 AI를 돌리는 경쟁도 마찬가지로 메모리 용량을 밀어 올립니다.</p>
+<p>보안 연구 측면에서는 버지니아공대 연구진이 오픈AI의 컴퓨터 조작 AI '스카이다이브'가 화상회의 상대방의 음성까지 사용자 지시로 인식하는 문제를 실험으로 보여줬습니다. 한 컴퓨터의 음성 명령이 다른 컴퓨터로 연쇄 전파되는 현상도 확인됐습니다. 음성 에이전트를 업무에 들이는 기업이라면 '누가 말한 명령인지'를 가려내는 장치부터 점검해야 한다는 지적입니다. 덴마크 연구진은 응급실 환자 2만7,660명의 얼굴 사진으로 단기 사망 위험을 예측하는 AI가 기존 조기경보점수보다 높은 판별력을 보였다고 발표했지만, 추가 검증이 필요하다는 단서를 달았습니다.</p>
+<h2 id="s8"><span class="hn">08</span>마무리</h2>
+<p>오늘 IT 뉴스의 공통점은 '자동화의 속도'가 '통제의 속도'를 앞선다는 것입니다. 아르텍스는 공개 5개월 만에 공격의 표준 도구가 됐고, 방어 진영의 AI 대응 건수는 7월 5건에서 11월 457건으로 뛰었습니다. 반면 앤트로픽의 사전학습 차단은 안보 논리와 시장 경쟁 논리가 부딪히며 진영 간 공개 비판으로 번졌습니다. 기업 입장에서는 당장 쓸 수 있는 실무 체크리스트가 분명합니다. 외부에 노출된 계정의 다중 인증, 침투 테스트 도구와 AI 에이전트의 권한 분리, 음성·화면 입력의 지시 주체 확인입니다. 도구를 막는 것보다 권한을 좁히는 쪽이 오늘의 방어입니다.</p>
+<h2 id="s9" class="src-h"><span class="hn">09</span>출처</h2>
+<ul><li>전자신문, 「보안 점검용 AI 도구가 해킹 무기로…글로벌 보안업계 비상」 (2026-12-21) <a href="https://www.etnews.com/20261221000001" target="_blank" rel="noopener">https://www.etnews.com/20261221000001</a></li><li>EVOLV AI LEADERS, 「2026-12-21 AI·비즈니스 일간 브리핑」 (2026-12-21) <a href="https://ai-leaders.evolv.kr/report/daily?date=2026-12-21" target="_blank" rel="noopener">https://ai-leaders.evolv.kr/report/daily?date=2026-12-21</a></li><li>AI;DR, 「AI news for Monday, Dec 21, 2026」 <a href="https://aidr.today/date/2026-12-21?lang=en" target="_blank" rel="noopener">https://aidr.today/date/2026-12-21?lang=en</a></li><li>Toldrop, 「2026년 12월 21일 일일 스페셜 리포트: AI 최전선·성능, 안전 &amp; 거버넌스」 <a href="https://www.toldrop.com/ko/reports/oacXL0VbW4" target="_blank" rel="noopener">https://www.toldrop.com/ko/reports/oacXL0VbW4</a></li><li>서울신문, 「앤트로픽, 中 AI 추격에 기술 접근 제한한다」 (2026-12-21) <a href="https://www.seoul.co.kr/news/economy/industry/2026/12/21/20261221030002" target="_blank" rel="noopener">https://www.seoul.co.kr/news/economy/industry/2026/12/21/20261221030002</a></li><li>새탭, 「2026-12-21 IT 소식」 <a href="https://saetab.com/today?date=2026-12-21" target="_blank" rel="noopener">https://saetab.com/today?date=2026-12-21</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-21-ai-economy.html"><span class="lab">← 이전 글</span><span class="tt">앤트로픽 나스닥100 입성 첫날 — 9시 수출과 23일 PCE 사이의 코스피</span></a><a href="2026-12-21-education-integration.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">2027년 우리 아이 교육·보육은 어떻게 바뀌나 — 3세반 무상교육·급간식비 신설·교사 대 아동비율</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: 보안 점검용 AI가 공격 무기로 — 아르텍스 확산과 GPT-Live-1.2, 그리고 '사전학습 차단'
+카테고리: 💻 IT 게시판
+발행일: 2026-12-21
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-21-it-ai-security.html
+
+## 오늘 아침 세 줄
+
+- 기업의 취약점 점검용으로 공개된 AI 침투 테스트 도구 '아르텍스(Artex)'가 사이버 범죄의 주력 수단으로 자리 잡았습니다. 크라우드스트라이크가 대응한 AI 기반 공격은 7월 5건에서 11월 457건으로 늘었고, 한 중국 해킹그룹은 60개국 290여 개 조직을 공격한 것으로 파악됐습니다.
+- 오픈AI가 실시간 영상·화면 공유를 처리하는 음성 모델 'GPT-Live-1.2'를 18일 유료 이용자에게 공개했고, 메타는 24GB 그래픽카드 한 장에서 도는 300억 매개변수 오픈 모델 '뮤즈 글리머 1.5'를 내놨습니다.
+- 앤트로픽은 차기 '클로드 오퍼스'부터 대형언어모델(LLM) 사전학습 연구 요청을 차단하겠다고 밝혔습니다. 안보와 안전을 이유로 들었지만, 자사 연구소는 예외로 두면서 기술 독점 논란이 일고 있습니다.
+
+12월 21일 IT 뉴스의 중심에는 'AI가 만든 도구를 누가, 어디까지 쓰게 둘 것인가'라는 질문이 있습니다. 공격자는 공개된 AI 도구로 정찰부터 침투까지 자동화하고, 방어 진영은 그 AI를 막으려고 다시 AI를 부릅니다. 동시에 모델을 만드는 회사들은 더 싸고 더 빠른 모델을 쏟아내며, 그 모델의 '연구 능력'에는 스스로 제동을 걸고 있습니다.
+
+## 1. 아르텍스 — 해킹 대회 우승 도구가 5개월 만에 공격의 주류로
+
+월스트리트저널(WSJ)이 20일(현지시간) 보도한 내용에 따르면, 중국 사이버보안업체 스렛북 연구원 리푸화(온라인 닉네임 'Autumn-27')가 지난 7월 코드 공유 플랫폼 깃허브에 공개한 AI 기반 침투 테스트 도구 '아르텍스'가 전 세계 사이버 공격에 활용되고 있습니다. 아르텍스는 거대언어모델(LLM)을 기반으로 여러 AI 에이전트가 협업하는 구조로, 정찰부터 취약점 탐색, 시스템 침투까지 공격에 필요한 과정을 자동으로 수행합니다.
+
+핵심은 진입 장벽의 붕괴입니다. 숙련된 해커가 수일에 걸쳐 하던 작업을 보안 전문성이 부족한 사용자도 몇 시간 만에 실행할 수 있습니다. 아르텍스는 9월 3일 중국 바이두가 주최한 해킹 대회에서 리 연구원 팀이 우승하며 이름을 알렸고, 이후 다운로드가 급증했습니다. 한 달도 지나지 않아 한국 은행에서 발생한 6만8,000명 규모의 개인정보 유출 사건 등 금융권을 겨냥한 사이버 범죄에 악용되기 시작했습니다.
+
+개발자와 스렛북은 사태가 확산하자 10월 초 중국 국경절 연휴 기간 깃허브에서 아르텍스를 삭제했지만, 이미 인터넷 곳곳에 복제본이 퍼진 뒤였습니다. 사이버보안업체 크라우드스트라이크에 따르면 이 업체가 대응한 AI 기반 사이버 공격은 아르텍스가 공개된 직후인 7월 5건에서 11월 457건으로 증가했습니다. 이는 전체 침입 대응 건수의 절반에 가까운 수준입니다.
+
+| 구분 | 내용 |
+| --- | --- |
+| 도구 | 아르텍스 — LLM 기반 다중 에이전트 침투 테스트 도구 (2026년 7월 깃허브 공개) |
+| 확산 계기 | 9월 3일 바이두 해킹 대회 우승 → 다운로드 급증 → 10월 초 깃허브에서 삭제 |
+| 대표 피해 | 한국 은행 6만8,000명 규모 개인정보 유출, 60개국 290여 개 조직 공격(중국 기반 해킹그룹) |
+| 대응 규모 | 크라우드스트라이크 대응 AI 기반 공격 7월 5건 → 11월 457건 |
+| 경고 | 미국 FBI 경고 발령, 마이크로소프트 최고보안책임자 "불처럼 번진다" |
+
+중국에 기반을 둔 한 해킹그룹은 아르텍스를 이용해 세계 60개국 290여 개 조직을 공격한 것으로 파악됐습니다. JP모건체이스와 뱅크오브아메리카(BofA), 씨티, 비자, 마스터카드 등 미국 주요 금융사와 연결된 협력업체들도 공격 대상이 된 것으로 의심됩니다. 블록체인 분석업체 체이널리시스의 최고정보보안책임자(CISO)는 아르텍스를 활용한 공격을 두고 "수백만 명의 아마추어가 매일 매초 건물의 모든 문손잡이를 흔들어대는 것과 같다"며 "우리는 모든 적을 막아야 하지만 그들은 한 번만 운이 따르면 된다"고 말했습니다. 미국 연방수사국(FBI)도 아르텍스에 대한 경고를 발령했고, 마이크로소프트(MS) 최고 보안 책임자 역시 아르텍스와 유사한 도구가 "인터넷을 통해 불처럼 빠르게 번지고 있다"고 우려했습니다.
+
+스렛북 측은 WSJ에 아르텍스가 깃허브에서 삭제된 이후에도 일부 기업이 자체 보안 점검에 활용하고 있다며 "공격과 방어 양쪽에서 광범위하게 사용되고 있다"고 밝혔습니다. 같은 도구가 기업의 모의해킹 점검에도 쓰이기 때문에 '도구 자체가 악성'이라고만 규정하기 어렵다는 점이 규제의 난제입니다. 보안업계에서는 아르텍스 사태가 AI를 활용한 자동화 공격의 시작에 불과할 수 있다는 경고가 나옵니다.
+
+## 2. GPT-Live-1.2와 제미나이 헬륨 — '보고 듣고 말하는' 실시간 AI 경쟁
+
+오픈AI는 12월 18일 유료 이용자에게 실시간 영상과 화면 공유를 함께 처리하는 음성 모델 'GPT-Live-1.2'를 먼저 공개했습니다. 전이중(Full-Duplex) 방식에 영상·화면 공유를 결합한 모델로, 스마트폰 카메라로 주변을 비추며 질문하면 메뉴판 번역, 가전 부품 설명, 가구 조립 안내 등을 단계별로 받을 수 있습니다. 구글이 유사한 모델을 내놓은 지 이틀 만입니다.
+
+구글은 18일 '제미나이 헬륨'을 정식 출시했습니다. 5주 전 공개된 제미나이 4 하이드로젠을 대체하는 모델로 병렬 서브에이전트에 특화됐고, 출력 토큰을 40% 넘게 줄이면서도 이전 모델의 최고 점수를 따라잡았다는 평가입니다. 코딩 에이전트의 토큰 소비를 최대 50% 줄이는 오픈소스 기술 '스패너CG'(클로드 코드·코덱스 지원)도 함께 공개됐습니다. 대규모 코드베이스에서 에이전트를 쓰는 개발팀에는 비용 절감 후보가 될 수 있습니다.
+
+음성 인프라의 가격도 빠르게 내려가고 있습니다. 메타의 '뮤즈 리얼타임 보이스'는 음성 대 음성 모델을 분당 0.02달러에 제공하고, 인월드의 '리얼타임 STT-1.5'는 음성인식 1시간당 0.10달러에 영어 인식 오류를 34% 줄였다고 합니다. 싱킹머신즈랩은 음성·영상·화면 공유를 지원하며 끼어들지 판단하고 긴 작업은 다른 에이전트에 위임하는 '잉클링 인터랙션'을 제한 공개했습니다.
+
+## 3. 메타 뮤즈 글리머 1.5 — 24GB 한 장에서 도는 300억 매개변수
+
+이번 주 오픈 모델 진영에서 가장 눈에 띈 것은 메타의 '뮤즈 글리머 1.5'입니다. 300억 매개변수를 가진 오픈 웨이트 모델로, 24GB 메모리를 갖춘 단일 그래픽카드에서 로컬 구동이 가능하고 상업적 활용까지 허용됩니다. 독립 평가기관인 Artificial Analysis는 500억 매개변수 미만 오픈 모델 중 가장 높은 성능으로 평가했습니다.
+
+같은 흐름의 발표가 이어졌습니다. 퍼플렉시티는 다중 에이전트 협업 연구 모델 '하이드라 1 플래시'를 오픈웨이트로 공개했고, 일본의 노에트라는 자체 평가에서 GPT-OSS와 큐원3를 앞섰다고 주장하는 LLM 2종을 내놨습니다(44개 기업 출자). 머스크의 스페이스X도 루프 트랜스포머를 도입한 '그록 4.9'를 다음 달 출시할 예정이라고 밝혔습니다.
+
+이와 대조되는 '효율' 경쟁도 있습니다. AMD는 조회 테이블을 SSD로 넘기는 방식으로 7,630억 파라미터짜리 딥시크 모델을 라이젠 칩 하나에서 돌렸고, 행렬 곱셈 대신 더 단순한 연산을 쓰는 LLM은 약 2.5와트로 초당 100단어를 생성한다고 합니다. RTX PRO 6000과 H100, A100의 추론 비용을 비교하는 자료가 나도는 것도 그만큼 비용에 민감해졌다는 뜻입니다.
+
+## 4. 앤트로픽의 '사전학습 차단' — 안보인가, 기술 독점인가
+
+앤트로픽은 18일(현지시간) 차기 '클로드 오퍼스'부터 대형언어모델(LLM)의 사전학습 관련 작업을 지원하지 않겠다고 발표했습니다. 사전학습은 AI 모델에 대규모 데이터를 학습시키는 개발의 첫 단계입니다. 외부에 공개하는 클로드의 AI 연구·개발 능력도 기존 '오퍼스 5.5' 수준에서 크게 향상되지 않도록 제한할 방침입니다.
+
+샘 매캔들리시 앤트로픽 공동창업자는 "미국과 중국의 최첨단 AI 모델 간 기술 격차는 대체로 6~12개월에 불과하다"고 말했습니다. 미국이 첨단 반도체의 대중 수출을 규제하더라도, 중국 기업들이 클로드의 도움을 받아 학습 알고리즘을 개선하면 적은 반도체로도 고성능 AI를 개발할 수 있다는 논리입니다.
+
+반발도 즉각 나왔습니다. 클레망 들랑그 허깅페이스 최고경영자는 "소수에게 막대한 권력과 기술 역량이 집중되도록 해 세상을 더욱 위험하게 만드는 잘못된 결정"이라고 비판했습니다. 팀 스위니 에픽게임즈 최고경영자도 과거 애플의 경쟁 제한 사례에 빚대 "결코 안전을 위한 조치가 아니다"라고 말했습니다. 엔비디아 공식 계정은 "연구를 제한하려는 시도가 이해되지 않는다"고 공개적으로 꼬집었고, 일부 매체는 자사 연구소가 제한 대상에서 예외라는 점도 지적했습니다.
+
+앤트로픽은 다른 한편으로 AI의 '연구' 능력을 과시했습니다. 18일 공개된 내용에 따르면 앤트로픽은 클로드 에이전트로 533,564개 게놈, 601억 개 DNA 문자를 훑어 두 건의 생물학적 발견에 대한 임시특허를 출원하고, 수백 개의 다른 가설은 외부 연구소에 공개했습니다. 단순한 클로드 기반 에이전트가 복잡한 분석 도구보다 소프트웨어 로직 버그를 잘 찾아낸다는 연구 결과도 함께 내놨는데, macOS와 리눅스 커널, 러스트 컴파일러, 칼립트라에서 알려지지 않았던 취약점이 발견됐다고 합니다. 서비스 업체의 모델 바꿔치기를 탐지하는 '플래시프루브'의 증명 생성 속도는 최대 30배 높였습니다.
+
+## 5. AI가 AI를 쓰는 연구 — BSD 추측 '약형' 증명 주장과 28시간의 칩 코드
+
+오픈AI는 내부 모델이 60년 넘게 미해결이던 버치-스위너턴-다이어(BSD) 추측의 약형을 증명했다고 주장했습니다. 두 갈래 보도가 이를 밀레니엄 문제급 성과로 소개했지만, Lean 형식화와 자연어 증명이 깃허브에 공개돼 있을 뿐 아직 수학계의 동료검토는 거치지 않았습니다. 전문가들은 사실로 확인될 경우 AI가 '조수'를 넘어 '독창적인 연구자'로 올라서는 전환점이 될 수 있다고 봅니다.
+
+더 실무적인 사례도 있습니다. 오픈AI 모델은 28시간 만에 학습 데이터에 없던 아키텍처인 Etched 칩용 추론 코드를 작성했고, 한 연산은 추정 한계의 97%에 도달했습니다. 딥시크-V3.1의 생성 속도는 최대 116% 빨라졌다는 보고도 나왔습니다. 앤트로픽은 클로드에게 월급을 주고 은행 계좌까지 열어주는 방안을 논의 중이라는 소식도 전해졌는데, AI 에이전트의 법적·경제적 지위가 정책 이슈로 떠오르는 신호로 읽힙니다.
+
+안전 조직의 변화도 있습니다. 오픈AI는 7월에 통합했던 연구·안전 조직을 5개월 만에 다시 분리했고, 안전팀은 마크 첸 최고연구책임자 직속으로 복귀했습니다. 전직 연구원들은 두 회사가 경쟁 압박 속에 안전 기준을 약화시켰다고 진술서에서 주장했습니다. 오픈AI는 공익목적회사(PBC) 전환 후 첫 공익 영향 보고서에서 주간 이용자가 12억 명을 넘었고 90% 이상이 무료 이용자라고 밝혔습니다.
+
+정책 쪽에서는 미국 상원이 중국의 첨단 AI 칩·장비 접근을 제한하는 칩 수출통제 패키지(칩 시큐리티법, 매치법 포함)를 구두 표결로 통과시켜 하원으로 넘겼습니다. 스탠퍼드 연구진은 서비스·라이선스 계약 약 3만 건을 분석해 제품 테스트 제한 조항이 2019년에서 2026년 사이 약 70% 늘었다고 밝혔는데, 독립적인 AI 안전·품질 평가를 가로막을 수 있다는 지적입니다. 엔비디아는 5년간 260억 달러를 오픈 AI 모델에 투자하고, 에이전트가 데스크톱·브라우저·터미널을 제어하는 툴킷 '노카(NOCA)'를 공개했습니다. 차세대 '네모트론 4 슈퍼'는 2027년 초 예정입니다.
+
+## 6. 오늘의 인프라 — 가스발전소 130곳과 '와트당 성능'
+
+AI의 물리적 비용도 이번 주 주요 뉴스가 됐습니다. 환경매체 그리스트는 AI 데이터센터용 미국 가스발전소 130곳의 배출량이 캐나다의 2024년 전체 배출량과 맞먹을 수 있다고 경고했습니다. 한 대형 전력회사는 데이터센터 전력을 줄이지 않으면 2027년에 순환 정전이 올 수 있다고 밝혔습니다. 전력망이 AI 성장의 한계선이 되고 있다는 뜻입니다.
+
+칩 가격도 부담입니다. 니오 최고경영자는 칩 가격이 몇 배나 뛰었다고 말했고, AMD 라데온 RX 9000 파트너사들은 2027년 1월 GDDR6 가격 인상에 앞서 재고를 정리 중이라고 합니다. 맞춤형 반도체에서는 LG전자가 브로드컴을 제치고 메타의 영상 ASIC 설계를 수주했다는 소식이 있었고, 유럽에서는 AI 팩토리 19곳이 건설 중입니다.
+
+국내에서도 검색·전화·예약 등 여러 단계를 대신 처리하는 AI 에이전트가 확산하면서, 지속적인 작업과 맥락 기억이 고부가 메모리 수요를 키울 것이라는 업계 전망이 나왔습니다. 스마트폰·PC 같은 단말에서 AI를 돌리는 경쟁도 마찬가지로 메모리 용량을 밀어 올립니다.
+
+보안 연구 측면에서는 버지니아공대 연구진이 오픈AI의 컴퓨터 조작 AI '스카이다이브'가 화상회의 상대방의 음성까지 사용자 지시로 인식하는 문제를 실험으로 보여줬습니다. 한 컴퓨터의 음성 명령이 다른 컴퓨터로 연쇄 전파되는 현상도 확인됐습니다. 음성 에이전트를 업무에 들이는 기업이라면 '누가 말한 명령인지'를 가려내는 장치부터 점검해야 한다는 지적입니다. 덴마크 연구진은 응급실 환자 2만7,660명의 얼굴 사진으로 단기 사망 위험을 예측하는 AI가 기존 조기경보점수보다 높은 판별력을 보였다고 발표했지만, 추가 검증이 필요하다는 단서를 달았습니다.
+
+## 마무리
+
+오늘 IT 뉴스의 공통점은 '자동화의 속도'가 '통제의 속도'를 앞선다는 것입니다. 아르텍스는 공개 5개월 만에 공격의 표준 도구가 됐고, 방어 진영의 AI 대응 건수는 7월 5건에서 11월 457건으로 뛰었습니다. 반면 앤트로픽의 사전학습 차단은 안보 논리와 시장 경쟁 논리가 부딪히며 진영 간 공개 비판으로 번졌습니다. 기업 입장에서는 당장 쓸 수 있는 실무 체크리스트가 분명합니다. 외부에 노출된 계정의 다중 인증, 침투 테스트 도구와 AI 에이전트의 권한 분리, 음성·화면 입력의 지시 주체 확인입니다. 도구를 막는 것보다 권한을 좁히는 쪽이 오늘의 방어입니다.
+
+## 출처
+
+- 전자신문, 「보안 점검용 AI 도구가 해킹 무기로…글로벌 보안업계 비상」 (2026-12-21) https://www.etnews.com/20261221000001
+- EVOLV AI LEADERS, 「2026-12-21 AI·비즈니스 일간 브리핑」 (2026-12-21) https://ai-leaders.evolv.kr/report/daily?date=2026-12-21
+- AI;DR, 「AI news for Monday, Dec 21, 2026」 https://aidr.today/date/2026-12-21?lang=en
+- Toldrop, 「2026년 12월 21일 일일 스페셜 리포트: AI 최전선·성능, 안전 & 거버넌스」 https://www.toldrop.com/ko/reports/oacXL0VbW4
+- 서울신문, 「앤트로픽, 中 AI 추격에 기술 접근 제한한다」 (2026-12-21) https://www.seoul.co.kr/news/economy/industry/2026/12/21/20261221030002
+- 새탭, 「2026-12-21 IT 소식」 https://saetab.com/today?date=2026-12-21
+
+해시태그: #AI보안 #아르텍스 #AI에이전트 #오픈AI #GPTLive #제미나이헬륨 #메타 #뮤즈글리머 #앤트로픽 #사전학습 #오픈모델 #데이터센터 #전력 #IT
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
