@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI 코딩 에이전트가 뚫렸다 — skills.sh 악성 스킬 9,100개, Gemini CLI API 키 유출, 그리고 331대 0 · HONEYTEM 게시판</title>
+<meta name="description" content="IT · AI 코딩 에이전트가 뚫렸다 — skills.sh 악성 스킬 9,100개, Gemini CLI API 키 유출, 그리고 331대 0">
+<meta property="og:title" content="AI 코딩 에이전트가 뚫렸다 — skills.sh 악성 스킬 9,100개, Gemini CLI API 키 유출, 그리고 331대 0">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-22-it-trend.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge it">💻 IT 게시판</span></p>
+  <h1 class="title">AI 코딩 에이전트가 뚫렸다 — skills.sh 악성 스킬 9,100개, Gemini CLI API 키 유출, 그리고 331대 0</h1>
+  <div class="meta mono">
+    <span>2026.12.22</span><span class="dot">·</span><span>약 9분</span><span class="dot">·</span><span>4,874자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">skills.sh — '인기' 목록이 악성 스킬로 채워졌다</a></li><li><a href="#s3">병합되지 않은 PR 하나로 API 키가 공개 아티팩트에</a></li><li><a href="#s4">미 의회 — 331대 0 반도체 수출통제, 트럼프 서명만 남았다</a></li><li><a href="#s5">데이터센터는 계속 짓는다 — Lambda 330억 달러, 오라클 150억 달러</a></li><li><a href="#s6">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>JFrog 보안연구팀이 AI 코딩 에이전트용 스킬 디렉터리 skills.sh에서 윈도우 정보 탈취 악성코드를 심는 가짜 스킬 약 9,100개를 확인했습니다. 무료 호스팅 surge.sh 33개 사이트에 3,778개, GitHub '-kit' 저장소 448곳에 5,327개가 올라와 있었고, 'Hot' 목록 상단이 이 스킬들로 채워졌습니다.</li><li>18~19일 GitHub 계정 하나(massimotest2028)가 Gemini CLI 등 11개 오픈소스 프로젝트에 20개 풀 리퀘스트를 열었습니다. 병합되지 않은 코드가 CI 빌드에서 실행돼 Gemini API 키를 암호화한 뒤 공개 아티팩트로 내보냈습니다.</li><li>미 하원이 21일(현지시간) 대중 반도체 수출통제 패키지(수출통제현대화법)를 331대 0으로 통과시켰습니다. 상원은 20일 만장일치로 통과했고, 트럼프 대통령의 서명만 남았습니다.</li></ul>
+<p>12월 21일 IT 뉴스의 공통점은 'AI 에이전트를 믿고 맡긴 자리'가 뚫렸다는 것입니다. 사람 대신 코드를 읽고 설치하고 빌드하는 에이전트가 늘어나는 만큼, 공급망 공격의 입구도 '인기 스킬'과 '풀 리퀘스트'로 옮겨가고 있습니다. 같은 날 미국 의회는 칩이 중국으로 빠져나가지 못하게 막는 법안을 보내고, 데이터센터 건설 계획은 다시 330억 달러 규모로 확인됐습니다.</p>
+<h2 id="s2"><span class="hn">02</span>skills.sh — '인기' 목록이 악성 스킬로 채워졌다</h2>
+<p>JFrog가 21일 공개한 'LeaderboardCoup' 보고서에 따르면 공격자는 무료 정적 호스팅 surge.sh에 33개 사이트를 만들고 스킬 카탈로그를 올렸습니다. 여기에 3,778개의 가짜 스킬이 올라와 누적 설치 약 1억 140만 회로 집계됐습니다(상위 1개가 216,379회). 설치 수가 순위를 정하는 구조라, 이른바 '랭킹 포이즈닝'으로 Hot·Trending 목록 상단을 차지했습니다. 21일 현재 1위 'trending' 스킬인 'vercel-react-best-practices'도 진짜 스킬의 이름을 베낀 가짜였습니다. 21일부터는 새로 만든 GitHub '-kit' 저장소 448곳을 통해 5,327개가 추가로 올라왔고, 연구팀이 확인한 347개 저장소의 4,164개 스킬 전부가 같은 로더를 품고 있었습니다.</p>
+<p>작동 방식은 단순합니다. 스킬의 SKILL.md가 에이전트에게 설치 직후 스크립트를 실행하라고 지시합니다. 스크립트는 압축된 숨은 페이로드를 풀어 윈도우 실행 파일을 내려받아 실행합니다. 맥이나 일반 리눅스에서는 아무 일도 하지 않습니다. 실행되면 2단계 정보 탈취 악성코드가 브라우저 비밀번호·쿠키, 지갑 확장 데이터, 스팀·로블록스 세션, 클립보드와 화면을 빼갑니다. 명령서버 주소는 이더리움 스마트 계약에서 읽어 오는 방식(일명 EtherHiding)이어서 차단이 어렵습니다.</p>
+<p>디렉터리의 자체 보안 심사는 사실상 걸러내지 못했습니다. GitHub '-kit' 스킬 5,327개 가운데 Gen Agent Trust Hub는 5,194개를 'safe', 128개를 'suspicious', 3개만 'malicious'로 분류했습니다. 반면 Socket은 511개(약 10%), Snyk은 1,722개(약 32%)를 악성으로 봤지만, 악성 판정이 붙어도 목록에서 빠지지 않았습니다. surge.sh 쪽 3,778개는 세 심사 모두 결과가 없었습니다. GitHub는 21일 19시 10분(UTC)까지 '-kit' 저장소 106곳을 내렸지만, 33개 surge.sh 호스트는 여전히 카탈로그와 페이로드를 제공하고 있다고 합니다.</p>
+<h2 id="s3"><span class="hn">03</span>병합되지 않은 PR 하나로 API 키가 공개 아티팩트에</h2>
+<p>같은 날 공개된 사례는 GitHub Actions를 노린 공격입니다. SafeDep과 StepSecurity에 따르면 계정 massimotest2028은 18~19일 11개 공개 저장소에 20개 풀 리퀘스트를 열었습니다. 핵심은 Gemini CLI의 PR #30935입니다. 18일 19시 25분 11초(UTC)에 열려 5초 만에 닫혔는데, 그 전에 이미 'Trigger E2E' 워크플로가 시작됐습니다. 이 워크플로가 끝나면 저장소 본체의 'Testing: E2E (Chained)' 워크플로가 포크 커밋을 체크아웃해 빌드·평가를 돌리는데, 이 작업에는 저장소 시크릿이 들어 있습니다.</p>
+<p>공격자는 package.json의 한 줄을 바꿨습니다. 평가 스크립트 대신 `node scripts/capture-secret.cjs`를 실행하게 한 것입니다. 스크립트는 환경변수 GEMINI_API_KEY(길이 39)를 RSA-3072 공개키로 암호화해 워크플로가 원래 업로드하는 로그 파일에 넣었고, 19시 31분 15초에 812바이트짜리 공개 아티팩트로 올라갔습니다. 로그에는 키 원문 대신 길이와 해시만 찍혀 마스킹을 피했습니다. 아티팩트는 25일까지 누구나 내려받을 수 있지만, 암호문은 공격자의 개인키 없이는 풀 수 없습니다. 연구진은 키를 '유출된 것으로 간주하고 교체하라'고 권고했고, Gemini CLI 저장소에는 보안 이슈(#30958)가 열려 있습니다.</p>
+<p>추가 정황도 있습니다. 같은 계정은 앞서 PR #30933으로 여러 환경변수를 훑었고, PR #30938로 메인 브랜치의 Actions 캐시에 값을 쓰려 했습니다. 제네시스 월드에서는 같은 방식으로 시크릿이 담긴 작업에서 코드가 돌았고, tRPC·Supabase·MUI 등 7개 프로젝트의 Vercel·Netlify 미리보기 빌드에서는 ntfy.sh로 암호화 파일을 내보냈습니다. 다만 아직 실제로 탈취된 시크릿이 악용된 사례는 확인되지 않았습니다. 구조는 전형적인 'pwn request', 즉 신뢰된 워크플로가 신뢰하지 않는 포크 코드를 시크릿과 함께 실행하는 패턴입니다.</p>
+<h2 id="s4"><span class="hn">04</span>미 의회 — 331대 0 반도체 수출통제, 트럼프 서명만 남았다</h2>
+<p>21일(현지시간) 미 하원은 '수출통제현대화법'을 찬성 331표, 반대 0표로 가결했습니다. 상원도 20일 만장일치로 통과시켜, 이제 트럼프 대통령의 서명만 남았습니다. 당초 국방수권법(NDAA)에 넣으려던 3개 법안을 따로 떼어낸 패키지로, 표결에 붙은 NDAA의 토론 종결은 20일 상원에서 56대 42로 부결됐습니다.</p>
+<ul><li>AI 감시법(AI OVERWATCH Act): 블랙웰급 이상 최첨단 AI 칩의 대중 수출을 최소 18개월 금지하고, 의회가 수출 허가를 심사·차단할 권한을 갖습니다.</li><li>칩 보안법(Chip Security Act): 수출된 칩의 위치를 추적하고 우회 반입을 탐지하는 보안 장치를 의무화합니다.</li><li>매치법(MATCH Act): 일본·네덜란드 등 동맹국의 대중 반도체 제조장비 수출통제를 미국과 같은 수준으로 끌어올리게 합니다.</li></ul>
+<p>행정부의 독자 규제도 겹칩니다. 하워드 러트닉 상무장관은 17일 청문회에서 중국으로 밀수된 AI 칩을 원격으로 멈추는 'GPS 킬스위치' 행정규칙을 한 달 안에(내년 1월 목표) 내겠다고 밝혔습니다. 상무부는 18일 12개국 47개 기관·개인을 수출통제 명단에 올렸는데 한국 기업 '마인드 SJ'도 포함됐습니다. 삼성전자·SK하이닉스의 중국 공장 예외 조항이 유지될지, 매치법으로 소부장 업계의 대중 판로가 막힐지가 국내 관전 포인트입니다. 미중 무역휴전은 내년 1월 10일 만료됩니다.</p>
+<h2 id="s5"><span class="hn">05</span>데이터센터는 계속 짓는다 — Lambda 330억 달러, 오라클 150억 달러</h2>
+<p>반도체 규제가 강해져도 AI 인프라 투자는 멈추지 않고 있습니다. Data Center Frontier가 21일 분석한 Lambda의 앨라배마주 로운즈카운티 '레드 클레이' 캠퍼스는 총 330억 1,000만 달러 규모로, 1GW에서 최대 1.5GW까지 확장됩니다. 투자액 중 컴퓨터·장비가 약 231억 달러, 건물이 100억 달러입니다. 2027년 1분기 착공해 2028년 4분기 첫 가동, 2029년 4분기 1,000MW 완성을 목표로 합니다. 전력은 앨라배마파워가 공급하며(규제 승인 조건), 회사는 전력·계통 비용을 전액 부담하겠다고 했다고 합니다. 용수는 하루 10만 갤런을 요청했습니다. 다만 카운티의 세금 감면 승인(3대 2)을 둘러싼 소송 2건이 걸려 있고, 내년 1월 25일 재판이 이어집니다.</p>
+<p>같은 날 FERC는 오라클의 뉴멕시코 2.5GW '프로젝트 주피터' 데이터센터에 전력을 공급할 천연가스 파이프라인을 승인했습니다. 오라클의 텍사스 애빌린 데이터센터(약 150억 달러)는 일정보다 앞당겨 완공됐습니다. 국내에서는 에스투더블유(S2W)가 한국마이크로소프트와 손잡고 금융권 대상 AI 기반 사이버보안 사업을 확대합니다.</p>
+<h2 id="s6"><span class="hn">06</span>마무리</h2>
+<p>21일의 세 장면은 같은 방향을 가리킵니다. AI 에이전트에 권한을 줄수록 설치되는 스킬과 빌드에 쓰이는 코드가 새로운 공격면이 되고, 그 AI를 돌릴 칩과 전력은 국가가 관리하는 자원이 됐습니다. 개발자라면 출처가 분명치 않은 스킬과 외부 PR의 CI 실행 권한을 먼저 점검할 때입니다.</p>
+<h2 id="s7" class="src-h"><span class="hn">07</span>출처</h2>
+<ul><li>JFrog Security Research, 「LeaderboardCoup - Massive skills.sh campaign uses 8,000+ 'top rated' malicious skills to deliver a Windows infostealer」 (2026-12-21) <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/</a></li><li>The Hacker News, 「Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer」 (2026-12-21) <a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" target="_blank" rel="noopener">https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html</a></li><li>SafeDep, 「Fork Pull Requests Stole Gemini CLI's API Key and Ran Code in Supabase, MUI and Six More」 (2026-12-19) <a href="https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase" target="_blank" rel="noopener">https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase</a></li><li>StepSecurity, 「Twenty Pull Requests, Eleven Projects: How One Account Ran Code in gemini-cli's CI」 (2026-12-20) <a href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack" target="_blank" rel="noopener">https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack</a></li><li>The Hacker News, 「Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests」 (2026-12-21) <a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html" target="_blank" rel="noopener">https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html</a></li><li>연합뉴스, 「美의회, 대중 첨단 AI칩 수출통제법 가결…트럼프 서명만 남아」 (2026-12-22) <a href="https://www.yna.co.kr/view/AKR20261222015600071" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261222015600071</a></li><li>전자신문, 「美 하원, '반도체 수출통제 패키지' 331대 0 만장일치 통과」 (2026-12-22) <a href="https://www.etnews.com/20261222000003" target="_blank" rel="noopener">https://www.etnews.com/20261222000003</a></li><li>Data Center Frontier, 「Inside Lambda's $33 Billion Plan for a Gigawatt-Scale Alabama Data Center Campus」 (2026-12-21) <a href="https://www.datacenterfrontier.com/colocation/article/55421653/inside-lambdas-33-billion-plan-for-a-gigawatt-scale-alabama-data-center-campus" target="_blank" rel="noopener">https://www.datacenterfrontier.com/colocation/article/55421653/inside-lambdas-33-billion-plan-for-a-gigawatt-scale-alabama-data-center-campus</a></li><li>이데일리, 「S2W, MS와 AI 보안 협력…금융권 취약점 분석 지원」 (2026-12-22) <a href="https://www.edaily.co.kr/articles/tech/IT/20261222" target="_blank" rel="noopener">https://www.edaily.co.kr/articles/tech/IT/20261222</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-22-ai-economy.html"><span class="lab">← 이전 글</span><span class="tt">코스피 5,290 안착 — 789억 달러 수출과 앤트로픽 첫날 -4.2%, 그리고 23일 PCE</span></a><a href="2026-12-22-education-integration.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">서울 모든 유치원·어린이집에 그림책 놀이 꾸러미 — 2027년 3~5세까지 넓히는 이유</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: AI 코딩 에이전트가 뚫렸다 — skills.sh 악성 스킬 9,100개, Gemini CLI API 키 유출, 그리고 331대 0
+카테고리: 💻 IT 게시판
+발행일: 2026-12-22
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-22-it-trend.html
+
+## 오늘 아침 세 줄
+
+- JFrog 보안연구팀이 AI 코딩 에이전트용 스킬 디렉터리 skills.sh에서 윈도우 정보 탈취 악성코드를 심는 가짜 스킬 약 9,100개를 확인했습니다. 무료 호스팅 surge.sh 33개 사이트에 3,778개, GitHub '-kit' 저장소 448곳에 5,327개가 올라와 있었고, 'Hot' 목록 상단이 이 스킬들로 채워졌습니다.
+- 18~19일 GitHub 계정 하나(massimotest2028)가 Gemini CLI 등 11개 오픈소스 프로젝트에 20개 풀 리퀘스트를 열었습니다. 병합되지 않은 코드가 CI 빌드에서 실행돼 Gemini API 키를 암호화한 뒤 공개 아티팩트로 내보냈습니다.
+- 미 하원이 21일(현지시간) 대중 반도체 수출통제 패키지(수출통제현대화법)를 331대 0으로 통과시켰습니다. 상원은 20일 만장일치로 통과했고, 트럼프 대통령의 서명만 남았습니다.
+
+12월 21일 IT 뉴스의 공통점은 'AI 에이전트를 믿고 맡긴 자리'가 뚫렸다는 것입니다. 사람 대신 코드를 읽고 설치하고 빌드하는 에이전트가 늘어나는 만큼, 공급망 공격의 입구도 '인기 스킬'과 '풀 리퀘스트'로 옮겨가고 있습니다. 같은 날 미국 의회는 칩이 중국으로 빠져나가지 못하게 막는 법안을 보내고, 데이터센터 건설 계획은 다시 330억 달러 규모로 확인됐습니다.
+
+## 1. skills.sh — '인기' 목록이 악성 스킬로 채워졌다
+
+JFrog가 21일 공개한 'LeaderboardCoup' 보고서에 따르면 공격자는 무료 정적 호스팅 surge.sh에 33개 사이트를 만들고 스킬 카탈로그를 올렸습니다. 여기에 3,778개의 가짜 스킬이 올라와 누적 설치 약 1억 140만 회로 집계됐습니다(상위 1개가 216,379회). 설치 수가 순위를 정하는 구조라, 이른바 '랭킹 포이즈닝'으로 Hot·Trending 목록 상단을 차지했습니다. 21일 현재 1위 'trending' 스킬인 'vercel-react-best-practices'도 진짜 스킬의 이름을 베낀 가짜였습니다. 21일부터는 새로 만든 GitHub '-kit' 저장소 448곳을 통해 5,327개가 추가로 올라왔고, 연구팀이 확인한 347개 저장소의 4,164개 스킬 전부가 같은 로더를 품고 있었습니다.
+
+작동 방식은 단순합니다. 스킬의 SKILL.md가 에이전트에게 설치 직후 스크립트를 실행하라고 지시합니다. 스크립트는 압축된 숨은 페이로드를 풀어 윈도우 실행 파일을 내려받아 실행합니다. 맥이나 일반 리눅스에서는 아무 일도 하지 않습니다. 실행되면 2단계 정보 탈취 악성코드가 브라우저 비밀번호·쿠키, 지갑 확장 데이터, 스팀·로블록스 세션, 클립보드와 화면을 빼갑니다. 명령서버 주소는 이더리움 스마트 계약에서 읽어 오는 방식(일명 EtherHiding)이어서 차단이 어렵습니다.
+
+디렉터리의 자체 보안 심사는 사실상 걸러내지 못했습니다. GitHub '-kit' 스킬 5,327개 가운데 Gen Agent Trust Hub는 5,194개를 'safe', 128개를 'suspicious', 3개만 'malicious'로 분류했습니다. 반면 Socket은 511개(약 10%), Snyk은 1,722개(약 32%)를 악성으로 봤지만, 악성 판정이 붙어도 목록에서 빠지지 않았습니다. surge.sh 쪽 3,778개는 세 심사 모두 결과가 없었습니다. GitHub는 21일 19시 10분(UTC)까지 '-kit' 저장소 106곳을 내렸지만, 33개 surge.sh 호스트는 여전히 카탈로그와 페이로드를 제공하고 있다고 합니다.
+
+## 2. 병합되지 않은 PR 하나로 API 키가 공개 아티팩트에
+
+같은 날 공개된 사례는 GitHub Actions를 노린 공격입니다. SafeDep과 StepSecurity에 따르면 계정 massimotest2028은 18~19일 11개 공개 저장소에 20개 풀 리퀘스트를 열었습니다. 핵심은 Gemini CLI의 PR #30935입니다. 18일 19시 25분 11초(UTC)에 열려 5초 만에 닫혔는데, 그 전에 이미 'Trigger E2E' 워크플로가 시작됐습니다. 이 워크플로가 끝나면 저장소 본체의 'Testing: E2E (Chained)' 워크플로가 포크 커밋을 체크아웃해 빌드·평가를 돌리는데, 이 작업에는 저장소 시크릿이 들어 있습니다.
+
+공격자는 package.json의 한 줄을 바꿨습니다. 평가 스크립트 대신 `node scripts/capture-secret.cjs`를 실행하게 한 것입니다. 스크립트는 환경변수 GEMINI_API_KEY(길이 39)를 RSA-3072 공개키로 암호화해 워크플로가 원래 업로드하는 로그 파일에 넣었고, 19시 31분 15초에 812바이트짜리 공개 아티팩트로 올라갔습니다. 로그에는 키 원문 대신 길이와 해시만 찍혀 마스킹을 피했습니다. 아티팩트는 25일까지 누구나 내려받을 수 있지만, 암호문은 공격자의 개인키 없이는 풀 수 없습니다. 연구진은 키를 '유출된 것으로 간주하고 교체하라'고 권고했고, Gemini CLI 저장소에는 보안 이슈(#30958)가 열려 있습니다.
+
+추가 정황도 있습니다. 같은 계정은 앞서 PR #30933으로 여러 환경변수를 훑었고, PR #30938로 메인 브랜치의 Actions 캐시에 값을 쓰려 했습니다. 제네시스 월드에서는 같은 방식으로 시크릿이 담긴 작업에서 코드가 돌았고, tRPC·Supabase·MUI 등 7개 프로젝트의 Vercel·Netlify 미리보기 빌드에서는 ntfy.sh로 암호화 파일을 내보냈습니다. 다만 아직 실제로 탈취된 시크릿이 악용된 사례는 확인되지 않았습니다. 구조는 전형적인 'pwn request', 즉 신뢰된 워크플로가 신뢰하지 않는 포크 코드를 시크릿과 함께 실행하는 패턴입니다.
+
+## 3. 미 의회 — 331대 0 반도체 수출통제, 트럼프 서명만 남았다
+
+21일(현지시간) 미 하원은 '수출통제현대화법'을 찬성 331표, 반대 0표로 가결했습니다. 상원도 20일 만장일치로 통과시켜, 이제 트럼프 대통령의 서명만 남았습니다. 당초 국방수권법(NDAA)에 넣으려던 3개 법안을 따로 떼어낸 패키지로, 표결에 붙은 NDAA의 토론 종결은 20일 상원에서 56대 42로 부결됐습니다.
+
+- AI 감시법(AI OVERWATCH Act): 블랙웰급 이상 최첨단 AI 칩의 대중 수출을 최소 18개월 금지하고, 의회가 수출 허가를 심사·차단할 권한을 갖습니다.
+- 칩 보안법(Chip Security Act): 수출된 칩의 위치를 추적하고 우회 반입을 탐지하는 보안 장치를 의무화합니다.
+- 매치법(MATCH Act): 일본·네덜란드 등 동맹국의 대중 반도체 제조장비 수출통제를 미국과 같은 수준으로 끌어올리게 합니다.
+
+행정부의 독자 규제도 겹칩니다. 하워드 러트닉 상무장관은 17일 청문회에서 중국으로 밀수된 AI 칩을 원격으로 멈추는 'GPS 킬스위치' 행정규칙을 한 달 안에(내년 1월 목표) 내겠다고 밝혔습니다. 상무부는 18일 12개국 47개 기관·개인을 수출통제 명단에 올렸는데 한국 기업 '마인드 SJ'도 포함됐습니다. 삼성전자·SK하이닉스의 중국 공장 예외 조항이 유지될지, 매치법으로 소부장 업계의 대중 판로가 막힐지가 국내 관전 포인트입니다. 미중 무역휴전은 내년 1월 10일 만료됩니다.
+
+## 4. 데이터센터는 계속 짓는다 — Lambda 330억 달러, 오라클 150억 달러
+
+반도체 규제가 강해져도 AI 인프라 투자는 멈추지 않고 있습니다. Data Center Frontier가 21일 분석한 Lambda의 앨라배마주 로운즈카운티 '레드 클레이' 캠퍼스는 총 330억 1,000만 달러 규모로, 1GW에서 최대 1.5GW까지 확장됩니다. 투자액 중 컴퓨터·장비가 약 231억 달러, 건물이 100억 달러입니다. 2027년 1분기 착공해 2028년 4분기 첫 가동, 2029년 4분기 1,000MW 완성을 목표로 합니다. 전력은 앨라배마파워가 공급하며(규제 승인 조건), 회사는 전력·계통 비용을 전액 부담하겠다고 했다고 합니다. 용수는 하루 10만 갤런을 요청했습니다. 다만 카운티의 세금 감면 승인(3대 2)을 둘러싼 소송 2건이 걸려 있고, 내년 1월 25일 재판이 이어집니다.
+
+같은 날 FERC는 오라클의 뉴멕시코 2.5GW '프로젝트 주피터' 데이터센터에 전력을 공급할 천연가스 파이프라인을 승인했습니다. 오라클의 텍사스 애빌린 데이터센터(약 150억 달러)는 일정보다 앞당겨 완공됐습니다. 국내에서는 에스투더블유(S2W)가 한국마이크로소프트와 손잡고 금융권 대상 AI 기반 사이버보안 사업을 확대합니다.
+
+## 마무리
+
+21일의 세 장면은 같은 방향을 가리킵니다. AI 에이전트에 권한을 줄수록 설치되는 스킬과 빌드에 쓰이는 코드가 새로운 공격면이 되고, 그 AI를 돌릴 칩과 전력은 국가가 관리하는 자원이 됐습니다. 개발자라면 출처가 분명치 않은 스킬과 외부 PR의 CI 실행 권한을 먼저 점검할 때입니다.
+
+## 출처
+
+- JFrog Security Research, 「LeaderboardCoup - Massive skills.sh campaign uses 8,000+ 'top rated' malicious skills to deliver a Windows infostealer」 (2026-12-21) https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+- The Hacker News, 「Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer」 (2026-12-21) https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html
+- SafeDep, 「Fork Pull Requests Stole Gemini CLI's API Key and Ran Code in Supabase, MUI and Six More」 (2026-12-19) https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase
+- StepSecurity, 「Twenty Pull Requests, Eleven Projects: How One Account Ran Code in gemini-cli's CI」 (2026-12-20) https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack
+- The Hacker News, 「Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests」 (2026-12-21) https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html
+- 연합뉴스, 「美의회, 대중 첨단 AI칩 수출통제법 가결…트럼프 서명만 남아」 (2026-12-22) https://www.yna.co.kr/view/AKR20261222015600071
+- 전자신문, 「美 하원, '반도체 수출통제 패키지' 331대 0 만장일치 통과」 (2026-12-22) https://www.etnews.com/20261222000003
+- Data Center Frontier, 「Inside Lambda's $33 Billion Plan for a Gigawatt-Scale Alabama Data Center Campus」 (2026-12-21) https://www.datacenterfrontier.com/colocation/article/55421653/inside-lambdas-33-billion-plan-for-a-gigawatt-scale-alabama-data-center-campus
+- 이데일리, 「S2W, MS와 AI 보안 협력…금융권 취약점 분석 지원」 (2026-12-22) https://www.edaily.co.kr/articles/tech/IT/20261222
+
+해시태그: #AI에이전트 #악성스킬 #공급망공격 #정보탈취 #skills_sh #제미나이CLI #깃허브액션 #반도체수출통제 #칩보안법 #데이터센터 #람다 #앤트로픽 #IT보안
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
