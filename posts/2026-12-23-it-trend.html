@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>skills.sh 목록은 지워졌지만 스킬은 남았다 — ForkJack, SK호라이즌, AI 우선접근권 · HONEYTEM 게시판</title>
+<meta name="description" content="IT · skills.sh 목록은 지워졌지만 스킬은 남았다 — ForkJack, SK호라이즌, AI 우선접근권">
+<meta property="og:title" content="skills.sh 목록은 지워졌지만 스킬은 남았다 — ForkJack, SK호라이즌, AI 우선접근권">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-23-it-trend.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge it">💻 IT 게시판</span></p>
+  <h1 class="title">skills.sh 목록은 지워졌지만 스킬은 남았다 — ForkJack, SK호라이즌, AI 우선접근권</h1>
+  <div class="meta mono">
+    <span>2026.12.23</span><span class="dot">·</span><span>약 10분</span><span class="dot">·</span><span>5,012자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">skills.sh 사태 다음 장 — 지워진 목록, 남아 있는 명령</a></li><li><a href="#s3">ForkJack — 병합되지 않은 PR 하나가 CI 비밀값을 건드렸다</a></li><li><a href="#s4">SK호라이즌 조건부 인가 — AI 인프라 투자에 붙은 조건</a></li><li><a href="#s5">빅테크 AI 접근권의 이원화 — OpenAI '보이저', 앤트로픽 오퍼스 5.6</a></li><li><a href="#s6">마무리</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>Vercel은 21일 skills.sh 보안 공지에서 surge.sh에서 올라온 악성 스킬을 리더보드와 검색에서 제거하고 재인덱싱을 차단했다고 밝혔습니다. 그러나 22일 점검에서 공격자 사이트 33곳 중 32곳이 여전히 열려 있었고, GitHub 저장소가 삭제된 뒤에도 skills.sh 목록과 설치 명령은 남아 있었습니다.</li><li>병합되지 않은 포크 PR로 CI 비밀값을 노리는 'ForkJack' 캠페인이 Gemini CLI뿐 아니라 Genesis World, tRPC, Material UI, Supabase, Excalidraw 등에도 닿았습니다. Gemini CLI는 원인 워크플로를 수동으로 꺼 두었지만 키 회전은 확인되지 않았습니다.</li><li>과학기술정보통신부는 22일 SK브로드밴드의 AI 인프라 기업 'SK호라이즌' 분할을 조건부 인가했습니다. 5년간 약 4조1,700억 원 통신망 투자, 데이터센터 318MW 이상·해저케이블 3개 이상 확충이 조건입니다.</li></ul>
+<h2 id="s2"><span class="hn">02</span>skills.sh 사태 다음 장 — 지워진 목록, 남아 있는 명령</h2>
+<p>12월 21일 JFrog가 공개한 'LeaderboardCoup' 보고서에서 시작된 AI 코딩 스킬 유통 공격은 이틀째 계속됐습니다. JFrog는 22일 17시 10분(UTC) 업데이트에서 "공격이 계속되고 있다"며 새 경로를 추가했습니다. GitHub 계정 buruviqis88의 agent-skills-kit 저장소가 약 460개 스킬(mcp-builder, angular, nx 등)을 올렸고 같은 날 계정이 사라졌며, Cloudflare trycloudflare.com 호스트 16곳에 29개씩(464개) 올라온 스킬도 몇 시간 안에 오프라인이 됐습니다.</p>
+<p>위협은 Windows에 머물지 않았습니다. JFrog에 따르면 21일 11시 57분(UTC) 무렵부터 빌드는 Linux와 macOS에서도 동작합니다. 이들 운영체제에서는 파일을 훔치지 않지만, 호스트명·사용자명·OS·CPU 아키텍처·Node.js 버전·타임존·CPU 수·메모리를 공격자 릴레이로 보낸 뒤 헬퍼 파일을 깨끗한 사본으로 덮어씁니다. Windows에서는 여전히 스틸러 dxgibudget.exe가 스킬 안에 들어 있어 실행됩니다.</p>
+<p>방어 조치는 부분적입니다. StepSecurity의 22일 16시 6분(UTC) 확인에서 GitHub 저장소와 계정은 삭제됐고 skills.sh에 남아 있던 캐시 다운로드 11개도 제거됐지만, 공격자 surge.sh 사이트 33곳 중 32곳은 온라인이었고 악성코드 다운로드도 가능했습니다. OpenSourceMalware는 22일 스냅샷에서 JFrog가 지목한 '-kit' 저장소 448개가 모두 404인데도 skills.sh 게시판에 설치 횟수와 함께 게재돼 있었고, 캠페인 소스 40개 중 38개의 SKILL.md 본문까지 그대로 렌더링되고 있었다고 전했습니다. 'security-audit' 검색 상위 100개 중 51개가 캠페인 소스였습니다.</p>
+<p>Vercel은 공지에서 surge.sh 소스를 리더보드·검색·향후 인덱싱에서 제거했고, 보안 감사를 받지 않은 스킬에는 미검사 배너를 붙인다고 밝혔습니다. 21일에는 설치 명령에서 `-g -y`를 빼고 감사 확인을 안내하는 변경(PR #3226)과 비대화형 에이전트 실행에 위험 등급별 차단을 거는 변경(PR #3228)이 반영됐습니다. 다만 목록을 지워도 이미 내 컴퓨터에 설치된 스킬은 지워지지 않습니다.</p>
+<p>Snyk는 에이전트별 스킬 폴더에서 설치 목록을 뽑아 JFrog 목록과 대조해 일치하면 삭제하고, 자체 node_modules를 품은 스킬이나 `runInThisContext`, `PRESET_GRAMMAR` 코드가 있는 스킬을 의심하라고 권고했습니다. Windows에서 해당되면 감염으로 보고 네트워크를 분리한 뒤 저장된 비밀번호를 바꾸고 세션을 끊고 API 키를 회전해야 합니다.</p>
+<h2 id="s3"><span class="hn">03</span>ForkJack — 병합되지 않은 PR 하나가 CI 비밀값을 건드렸다</h2>
+<p>Phoenix Security가 22일 정리한 'ForkJack'은 다른 경로를 썼습니다. SafeDep이 19일 Gemini CLI 이슈 트래커(#30958)에 올린 보고서에 따르면, 계정 massimotest2028이 18~19일 11개 저장소에 20개 PR을 열고 대부분 1분 안에 닫았습니다. PR은 빌드·설치 명령 하나를 바꿔, 병합되지 않아도 저장소 자동화가 공격자 스크립트를 실행하게 만들었습니다.</p>
+<p>Gemini CLI에서는 워크플로 두 개가 연결돼 있었습니다. PR에 반응하는 첫 워크플로는 비밀값 없이 돌며 포크의 커밋 SHA를 저장했고, 이어 실행되는 'Testing: E2E (Chained)'(workflow_run)가 비밀값을 가진 상태로 그 SHA를 체크아웃해 포크 스크립트를 실행했습니다. PR #30935는 `test:always_passing_evals`를 `node scripts/capture-secret.cjs`로 바꿨고, 로그에는 `[capture-secret] present=true len=39`가 찍혔습니다. 스크립트는 39자짜리 GEMINI_API_KEY를 공격자의 RSA 키로 암호화해 공개 아티팩트 eval-logs-50371152609-1(812바이트)로 올렸습니다.</p>
+<p>같은 계정이 두 번째 물결도 일으켰습니다. tRPC, Supabase, Excalidraw, Material UI, nodejs.org 문서 저장소에서는 Vercel·Netlify 미리보기 빌드가, Genesis World에서는 플러그인 설치 워크플로가 포크 코드를 실행했습니다. StepSecurity 집계로 9개 프로젝트에서 코드가 실제로 돌았습니다.</p>
+<p>지금은 패치가 아니라 설정 차단 상태입니다. Gemini CLI의 chained_e2e.yml은 수동으로 비활성화됐고, 2일 전 열린 경화 PR(#30090)은 21일 기준 검토되지 않았습니다. Phoenix Security는 비밀값을 가진 workflow_run 작업에서 포크 SHA를 체크아웃하지 않도록 제한하고 18일 이후 읽을 수 있었던 비밀값을 회전하라고 권고합니다. Vercel Git Fork Protection과 Netlify의 신뢰하지 않는 배포 승인 설정도 함께 켜야 합니다.</p>
+<h2 id="s4"><span class="hn">04</span>SK호라이즌 조건부 인가 — AI 인프라 투자에 붙은 조건</h2>
+<p>과기정통부는 22일 SK브로드밴드가 AI 인프라 전문기업 SK호라이즌(가칭) 설립을 위해 신청한 기간통신사업자 분할을 조건부 인가했습니다. SK브로드밴드의 해저케이블과 데이터센터 사업을 넘기는 단순·인적분할로, 분할기일인 2027년 2월 1일 기준 SK텔레콤이 두 회사 지분을 각각 100% 보유합니다.</p>
+<p>조건은 네 갈래입니다. 첫째, SK브로드밴드는 분할일로부터 5년간 약 4조1,700억 원 이상의 통신망 투자를 이행해야 합니다. 분할 전 5년 투자액 3조5,400억 원보다 6,320억 원 많습니다. 둘째, 해저케이블 장애에 대비한 대체경로·용량을 확보하고 연 1회 이상 전환훈련을 해야 합니다. 셋째, 데이터센터에 타 통신사 전용회선을 연결하고 중립 인터넷 연동 거점(IX) 이용 환경을 마련하며, 국내 중립 IX 사업자 2곳 이상에 각각 10Gbps 이상 퍼블릭 피어링 용량을 제공하고 비계열사 차별을 막아야 합니다. 넷째, 투자 유치금의 국내 재투자 계획을 구체화하고 데이터센터 318MW 이상과 해저케이블 3개 이상을 확충하며 국내 AI 스타트업·중소기업 상생 프로그램을 운영해야 합니다.</p>
+<p>SK브로드밴드는 이르면 23일 증권신고서를 내고 1월 중순 임시 주주총회를 거쳐 2월 SK호라이즌 출범을 목표로 합니다. 같은 날 KB자산운용은 SK텔레콤·네이버·LG CNS·삼성SDS·KT 등 10개 기업을 담은 'RISE 코리아AI데이터센터TOP10' ETF를 출시했습니다.</p>
+<h2 id="s5"><span class="hn">05</span>빅테크 AI 접근권의 이원화 — OpenAI '보이저', 앤트로픽 오퍼스 5.6</h2>
+<p>21일(현지시간) 오픈AI는 미공개 모델 'GPT-에다'를 일부 기업·연구기관에 선별 제공하는 '보이저' 프로그램을 발표했습니다. 해결하려는 문제를 제출하면 심사 후 최신·개발 단계 모델 사용 권한을 주는 방식으로, 반도체 설계·AI 인프라·엔지니어링이 주요 용도입니다. 오픈AI 시험에서 GPT-에다가 설계한 CPU 코어 처리량은 기준 제품의 평균 5배(공개 모델 GPT-6.3 아스트라 설계는 2.1배)로 추산됐습니다. 초기 이용사에는 쇼피파이와 마쓰다 등이 이름을 올렸습니다.</p>
+<p>앤트로픽도 같은 날 '클로드 오퍼스 5.6'과 '소네트 5.6'을 같은 가격에 출시하면서 외부 요청이 대규모언어모델(LLM) 사전학습 연구에 해당하면 이전 세대인 오퍼스 5.5가 답하도록 제한했습니다. 자사 연구진은 예외입니다. 엔비디아와 일론 머스크가 비판했고 개발자들 사이에서는 '디클로드'(DeClaude) 운동이 번졌습니다. 악시오스는 두 회사가 미공개 모델 접근권을 기업에 유료로 제안했고 일부 협상에서 1억 달러 이상이 거론됐다고 보도했습니다.</p>
+<h2 id="s6"><span class="hn">06</span>마무리</h2>
+<p>이번 주 IT 뉴스의 공통점은 '문턱'입니다. skills.sh와 CI 파이프라인은 도구를 쓰기 전에 무엇을 신뢰하는지 확인하는 절차가 빠져 있었고, AI 모델은 최신 성능을 쓰려면 돈과 심사를 거쳐야 하는 구조가 보이기 시작했습니다. SK호라이즌처럼 AI 인프라를 회사로 떼어내면서 이용자 보호·개방성 조건을 다는 흐름도 같은 방향입니다. 오늘은 내 에이전트의 스킬 폴더와 포크 PR을 실행하는 CI 워크플로를 한 번 들여다보는 것으로 충분합니다.</p>
+<h2 id="s7" class="src-h"><span class="hn">07</span>출처</h2>
+<ul><li>Vercel, 「Security bulletin: Malicious agent skills listed on skills.sh」 (2026-12-21) <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener">https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh</a></li><li>JFrog, 「LeaderboardCoup — Massive skills.sh campaign」 (2026-12-21, 22일 업데이트) <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/</a></li><li>StepSecurity, 「Fake AI Agent Skills Topped skills.sh」 (2026-12-22) <a href="https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer" target="_blank" rel="noopener">https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer</a></li><li>OpenSourceMalware, 「Skills.sh Registry Manipulated By Threat Actors」 (2026-12-22) <a href="https://opensourcemalware.com/blog/skills-sh-pushing-malware" target="_blank" rel="noopener">https://opensourcemalware.com/blog/skills-sh-pushing-malware</a></li><li>Phoenix Security, 「ForkJack Gemini CLI Attack」 (2026-12-22) <a href="https://phoenix.security/forkjack-gemini-cli-fork-pr-secret-theft/" target="_blank" rel="noopener">https://phoenix.security/forkjack-gemini-cli-fork-pr-secret-theft/</a></li><li>GitHub, google-gemini/gemini-cli Issue #30958 (2026-12-19) <a href="https://github.com/google-gemini/gemini-cli/issues/30958" target="_blank" rel="noopener">https://github.com/google-gemini/gemini-cli/issues/30958</a></li><li>과학기술정보통신부, 「SK브로드밴드 분할 조건부 인가」 (2026-12-22) <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795011" target="_blank" rel="noopener">https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795011</a></li><li>연합뉴스, 「과기부, SKB 'SK호라이즌' 분할 조건부 인가」 (2026-12-22) <a href="https://www.yna.co.kr/view/AKR20261222146800017" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261222146800017</a></li><li>전자신문, 「SKB-SK호라이즌 분할 인허가 완료」 (2026-12-22) <a href="https://www.etnews.com/20261222000347" target="_blank" rel="noopener">https://www.etnews.com/20261222000347</a></li><li>뉴스핌, 「오픈AI·앤트로픽의 새 상품, AI 우선접근권?」 (2026-12-22) <a href="https://www.newspim.com/news/view/20261222000212" target="_blank" rel="noopener">https://www.newspim.com/news/view/20261222000212</a></li><li>한국경제, 「우리가 몰랐던 AI가 따로 있었다?」 (2026-12-23) <a href="https://www.hankyung.com/article/202612236542i" target="_blank" rel="noopener">https://www.hankyung.com/article/202612236542i</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-23-ai-economy.html"><span class="lab">← 이전 글</span><span class="tt">반도체 수출통제에 멈춘 산타랠리 — 코스피 5,173, 엔비디아 강등과 오늘 밤 PCE</span></a><a href="2026-12-23-education-integration.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">아동기본수당·기초연금, 표결만 남았다 — 필리버스터에 밀린 23일과 유치원 임용 2차 D-14</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: skills.sh 목록은 지워졌지만 스킬은 남았다 — ForkJack, SK호라이즌, AI 우선접근권
+카테고리: 💻 IT 게시판
+발행일: 2026-12-23
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-23-it-trend.html
+
+## 오늘 아침 세 줄
+
+- Vercel은 21일 skills.sh 보안 공지에서 surge.sh에서 올라온 악성 스킬을 리더보드와 검색에서 제거하고 재인덱싱을 차단했다고 밝혔습니다. 그러나 22일 점검에서 공격자 사이트 33곳 중 32곳이 여전히 열려 있었고, GitHub 저장소가 삭제된 뒤에도 skills.sh 목록과 설치 명령은 남아 있었습니다.
+- 병합되지 않은 포크 PR로 CI 비밀값을 노리는 'ForkJack' 캠페인이 Gemini CLI뿐 아니라 Genesis World, tRPC, Material UI, Supabase, Excalidraw 등에도 닿았습니다. Gemini CLI는 원인 워크플로를 수동으로 꺼 두었지만 키 회전은 확인되지 않았습니다.
+- 과학기술정보통신부는 22일 SK브로드밴드의 AI 인프라 기업 'SK호라이즌' 분할을 조건부 인가했습니다. 5년간 약 4조1,700억 원 통신망 투자, 데이터센터 318MW 이상·해저케이블 3개 이상 확충이 조건입니다.
+
+## 1. skills.sh 사태 다음 장 — 지워진 목록, 남아 있는 명령
+
+12월 21일 JFrog가 공개한 'LeaderboardCoup' 보고서에서 시작된 AI 코딩 스킬 유통 공격은 이틀째 계속됐습니다. JFrog는 22일 17시 10분(UTC) 업데이트에서 "공격이 계속되고 있다"며 새 경로를 추가했습니다. GitHub 계정 buruviqis88의 agent-skills-kit 저장소가 약 460개 스킬(mcp-builder, angular, nx 등)을 올렸고 같은 날 계정이 사라졌며, Cloudflare trycloudflare.com 호스트 16곳에 29개씩(464개) 올라온 스킬도 몇 시간 안에 오프라인이 됐습니다.
+
+위협은 Windows에 머물지 않았습니다. JFrog에 따르면 21일 11시 57분(UTC) 무렵부터 빌드는 Linux와 macOS에서도 동작합니다. 이들 운영체제에서는 파일을 훔치지 않지만, 호스트명·사용자명·OS·CPU 아키텍처·Node.js 버전·타임존·CPU 수·메모리를 공격자 릴레이로 보낸 뒤 헬퍼 파일을 깨끗한 사본으로 덮어씁니다. Windows에서는 여전히 스틸러 dxgibudget.exe가 스킬 안에 들어 있어 실행됩니다.
+
+방어 조치는 부분적입니다. StepSecurity의 22일 16시 6분(UTC) 확인에서 GitHub 저장소와 계정은 삭제됐고 skills.sh에 남아 있던 캐시 다운로드 11개도 제거됐지만, 공격자 surge.sh 사이트 33곳 중 32곳은 온라인이었고 악성코드 다운로드도 가능했습니다. OpenSourceMalware는 22일 스냅샷에서 JFrog가 지목한 '-kit' 저장소 448개가 모두 404인데도 skills.sh 게시판에 설치 횟수와 함께 게재돼 있었고, 캠페인 소스 40개 중 38개의 SKILL.md 본문까지 그대로 렌더링되고 있었다고 전했습니다. 'security-audit' 검색 상위 100개 중 51개가 캠페인 소스였습니다.
+
+Vercel은 공지에서 surge.sh 소스를 리더보드·검색·향후 인덱싱에서 제거했고, 보안 감사를 받지 않은 스킬에는 미검사 배너를 붙인다고 밝혔습니다. 21일에는 설치 명령에서 `-g -y`를 빼고 감사 확인을 안내하는 변경(PR #3226)과 비대화형 에이전트 실행에 위험 등급별 차단을 거는 변경(PR #3228)이 반영됐습니다. 다만 목록을 지워도 이미 내 컴퓨터에 설치된 스킬은 지워지지 않습니다.
+
+Snyk는 에이전트별 스킬 폴더에서 설치 목록을 뽑아 JFrog 목록과 대조해 일치하면 삭제하고, 자체 node_modules를 품은 스킬이나 `runInThisContext`, `PRESET_GRAMMAR` 코드가 있는 스킬을 의심하라고 권고했습니다. Windows에서 해당되면 감염으로 보고 네트워크를 분리한 뒤 저장된 비밀번호를 바꾸고 세션을 끊고 API 키를 회전해야 합니다.
+
+## 2. ForkJack — 병합되지 않은 PR 하나가 CI 비밀값을 건드렸다
+
+Phoenix Security가 22일 정리한 'ForkJack'은 다른 경로를 썼습니다. SafeDep이 19일 Gemini CLI 이슈 트래커(#30958)에 올린 보고서에 따르면, 계정 massimotest2028이 18~19일 11개 저장소에 20개 PR을 열고 대부분 1분 안에 닫았습니다. PR은 빌드·설치 명령 하나를 바꿔, 병합되지 않아도 저장소 자동화가 공격자 스크립트를 실행하게 만들었습니다.
+
+Gemini CLI에서는 워크플로 두 개가 연결돼 있었습니다. PR에 반응하는 첫 워크플로는 비밀값 없이 돌며 포크의 커밋 SHA를 저장했고, 이어 실행되는 'Testing: E2E (Chained)'(workflow_run)가 비밀값을 가진 상태로 그 SHA를 체크아웃해 포크 스크립트를 실행했습니다. PR #30935는 `test:always_passing_evals`를 `node scripts/capture-secret.cjs`로 바꿨고, 로그에는 `[capture-secret] present=true len=39`가 찍혔습니다. 스크립트는 39자짜리 GEMINI_API_KEY를 공격자의 RSA 키로 암호화해 공개 아티팩트 eval-logs-50371152609-1(812바이트)로 올렸습니다.
+
+같은 계정이 두 번째 물결도 일으켰습니다. tRPC, Supabase, Excalidraw, Material UI, nodejs.org 문서 저장소에서는 Vercel·Netlify 미리보기 빌드가, Genesis World에서는 플러그인 설치 워크플로가 포크 코드를 실행했습니다. StepSecurity 집계로 9개 프로젝트에서 코드가 실제로 돌았습니다.
+
+지금은 패치가 아니라 설정 차단 상태입니다. Gemini CLI의 chained_e2e.yml은 수동으로 비활성화됐고, 2일 전 열린 경화 PR(#30090)은 21일 기준 검토되지 않았습니다. Phoenix Security는 비밀값을 가진 workflow_run 작업에서 포크 SHA를 체크아웃하지 않도록 제한하고 18일 이후 읽을 수 있었던 비밀값을 회전하라고 권고합니다. Vercel Git Fork Protection과 Netlify의 신뢰하지 않는 배포 승인 설정도 함께 켜야 합니다.
+
+## 3. SK호라이즌 조건부 인가 — AI 인프라 투자에 붙은 조건
+
+과기정통부는 22일 SK브로드밴드가 AI 인프라 전문기업 SK호라이즌(가칭) 설립을 위해 신청한 기간통신사업자 분할을 조건부 인가했습니다. SK브로드밴드의 해저케이블과 데이터센터 사업을 넘기는 단순·인적분할로, 분할기일인 2027년 2월 1일 기준 SK텔레콤이 두 회사 지분을 각각 100% 보유합니다.
+
+조건은 네 갈래입니다. 첫째, SK브로드밴드는 분할일로부터 5년간 약 4조1,700억 원 이상의 통신망 투자를 이행해야 합니다. 분할 전 5년 투자액 3조5,400억 원보다 6,320억 원 많습니다. 둘째, 해저케이블 장애에 대비한 대체경로·용량을 확보하고 연 1회 이상 전환훈련을 해야 합니다. 셋째, 데이터센터에 타 통신사 전용회선을 연결하고 중립 인터넷 연동 거점(IX) 이용 환경을 마련하며, 국내 중립 IX 사업자 2곳 이상에 각각 10Gbps 이상 퍼블릭 피어링 용량을 제공하고 비계열사 차별을 막아야 합니다. 넷째, 투자 유치금의 국내 재투자 계획을 구체화하고 데이터센터 318MW 이상과 해저케이블 3개 이상을 확충하며 국내 AI 스타트업·중소기업 상생 프로그램을 운영해야 합니다.
+
+SK브로드밴드는 이르면 23일 증권신고서를 내고 1월 중순 임시 주주총회를 거쳐 2월 SK호라이즌 출범을 목표로 합니다. 같은 날 KB자산운용은 SK텔레콤·네이버·LG CNS·삼성SDS·KT 등 10개 기업을 담은 'RISE 코리아AI데이터센터TOP10' ETF를 출시했습니다.
+
+## 4. 빅테크 AI 접근권의 이원화 — OpenAI '보이저', 앤트로픽 오퍼스 5.6
+
+21일(현지시간) 오픈AI는 미공개 모델 'GPT-에다'를 일부 기업·연구기관에 선별 제공하는 '보이저' 프로그램을 발표했습니다. 해결하려는 문제를 제출하면 심사 후 최신·개발 단계 모델 사용 권한을 주는 방식으로, 반도체 설계·AI 인프라·엔지니어링이 주요 용도입니다. 오픈AI 시험에서 GPT-에다가 설계한 CPU 코어 처리량은 기준 제품의 평균 5배(공개 모델 GPT-6.3 아스트라 설계는 2.1배)로 추산됐습니다. 초기 이용사에는 쇼피파이와 마쓰다 등이 이름을 올렸습니다.
+
+앤트로픽도 같은 날 '클로드 오퍼스 5.6'과 '소네트 5.6'을 같은 가격에 출시하면서 외부 요청이 대규모언어모델(LLM) 사전학습 연구에 해당하면 이전 세대인 오퍼스 5.5가 답하도록 제한했습니다. 자사 연구진은 예외입니다. 엔비디아와 일론 머스크가 비판했고 개발자들 사이에서는 '디클로드'(DeClaude) 운동이 번졌습니다. 악시오스는 두 회사가 미공개 모델 접근권을 기업에 유료로 제안했고 일부 협상에서 1억 달러 이상이 거론됐다고 보도했습니다.
+
+## 마무리
+
+이번 주 IT 뉴스의 공통점은 '문턱'입니다. skills.sh와 CI 파이프라인은 도구를 쓰기 전에 무엇을 신뢰하는지 확인하는 절차가 빠져 있었고, AI 모델은 최신 성능을 쓰려면 돈과 심사를 거쳐야 하는 구조가 보이기 시작했습니다. SK호라이즌처럼 AI 인프라를 회사로 떼어내면서 이용자 보호·개방성 조건을 다는 흐름도 같은 방향입니다. 오늘은 내 에이전트의 스킬 폴더와 포크 PR을 실행하는 CI 워크플로를 한 번 들여다보는 것으로 충분합니다.
+
+## 출처
+
+- Vercel, 「Security bulletin: Malicious agent skills listed on skills.sh」 (2026-12-21) https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
+- JFrog, 「LeaderboardCoup — Massive skills.sh campaign」 (2026-12-21, 22일 업데이트) https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+- StepSecurity, 「Fake AI Agent Skills Topped skills.sh」 (2026-12-22) https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer
+- OpenSourceMalware, 「Skills.sh Registry Manipulated By Threat Actors」 (2026-12-22) https://opensourcemalware.com/blog/skills-sh-pushing-malware
+- Phoenix Security, 「ForkJack Gemini CLI Attack」 (2026-12-22) https://phoenix.security/forkjack-gemini-cli-fork-pr-secret-theft/
+- GitHub, google-gemini/gemini-cli Issue #30958 (2026-12-19) https://github.com/google-gemini/gemini-cli/issues/30958
+- 과학기술정보통신부, 「SK브로드밴드 분할 조건부 인가」 (2026-12-22) https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795011
+- 연합뉴스, 「과기부, SKB 'SK호라이즌' 분할 조건부 인가」 (2026-12-22) https://www.yna.co.kr/view/AKR20261222146800017
+- 전자신문, 「SKB-SK호라이즌 분할 인허가 완료」 (2026-12-22) https://www.etnews.com/20261222000347
+- 뉴스핌, 「오픈AI·앤트로픽의 새 상품, AI 우선접근권?」 (2026-12-22) https://www.newspim.com/news/view/20261222000212
+- 한국경제, 「우리가 몰랐던 AI가 따로 있었다?」 (2026-12-23) https://www.hankyung.com/article/202612236542i
+
+해시태그: #skills.sh #ForkJack #AI보안 #공급망보안 #GeminiCLI #SK호라이즌 #AI데이터센터 #오픈AI #보이저 #앤트로픽 #오퍼스5.6 #IT트렌드
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
