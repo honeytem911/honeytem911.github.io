@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>SK하이닉스의 실리콘밸리 테스트베드 — AI 서버 전망을 깎는 건 수요가 아니라 부품과 규제 · HONEYTEM 게시판</title>
+<meta name="description" content="IT · SK하이닉스의 실리콘밸리 테스트베드 — AI 서버 전망을 깎는 건 수요가 아니라 부품과 규제">
+<meta property="og:title" content="SK하이닉스의 실리콘밸리 테스트베드 — AI 서버 전망을 깎는 건 수요가 아니라 부품과 규제">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-26-it-trend.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge it">💻 IT 게시판</span></p>
+  <h1 class="title">SK하이닉스의 실리콘밸리 테스트베드 — AI 서버 전망을 깎는 건 수요가 아니라 부품과 규제</h1>
+  <div class="meta mono">
+    <span>2026.12.26</span><span class="dot">·</span><span>약 10분</span><span class="dot">·</span><span>4,948자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">'SK AI 테스트베드' — 만드는 회사에서 검증하는 회사로</a></li><li><a href="#s3">AI 서버 28~29% — 수요가 아니라 공급과 규제가 자른다</a></li><li><a href="#s4">24시간 서울 외환시장 — 시장 인프라의 디지털 전환</a></li><li><a href="#s5">보안 — 네이버클라우드 공공 NKS 침해, 그리고 30달러짜리 AI 공격</a></li><li><a href="#s6">짧은 소식 — 구글 GNM 디지털 휴먼, 오픈AI 에이전트 실험 후속</a></li><li><a href="#s7">나가며 — 인프라 경쟁의 세 갈래</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>SK하이닉스가 미국 캘리포니아 산호세 남부에 'SK AI 테스트베드(가칭)'를 세웁니다. 지난 4월 4,950만 달러(약 660억 원)에 매입한 약 3,100평 건물 일부에 1~5MW급 AI 데이터센터 환경을 단계적으로 구축해 엔비디아·AMD 등 고객사 칩과 자사 메모리의 조합을 직접 검증합니다.</li><li>트렌드포스는 2027년 세계 AI 서버 출하 증가율 전망을 28~29%로 낮췄습니다. 10월 36% 수준에서 이달에만 두 차례 내려갔고, 2028년은 8% 안팎으로 봤습니다. 원인은 수요 감소가 아니라 수출 통제, 데이터센터 정책 불확실성, HBM·CPU·IC 기판·고급 MLCC 공급 부족입니다.</li><li>성탄절에도 서울 외환시장은 열렸습니다. 7월 6일 24시간 체제 전환 이후 은행 간 원·달러 현물환 하루 평균 거래량은 173억9,000만 달러에서 189억8,000만 달러로 9.2% 늘었고, 야간 거래 비중은 16.1%에서 24.0%로 올랐습니다.</li></ul>
+<h2 id="s2"><span class="hn">02</span>'SK AI 테스트베드' — 만드는 회사에서 검증하는 회사로</h2>
+<p>연합뉴스가 22일 보도한 내용에 따르면, SK하이닉스는 미국 캘리포니아주 산호세 남부에 실증용 데이터센터 시설을 구축하기 위한 준비 작업을 진행하고 있습니다. 연구 시설 명칭은 'SK AI 테스트베드(가칭)'로, 지난 4월 4,950만 달러(약 660억 원)를 들여 매입한 연면적 약 3,100평 규모 건물의 일부에 들어섭니다.</p>
+<p>규모는 1~5MW(메가와트)급 AI 데이터센터 환경을 단계적으로 구축하는 방식입니다. SK하이닉스는 엔비디아와 AMD 등 여러 고객사의 AI 칩 플랫폼을 활용할 것으로 알려졌습니다. 실제 생성형 AI를 직접 구동하면서 고객사의 GPU, CPU와 자사 메모리 반도체의 조합을 테스트해 AI 답변 속도와 데이터 처리 속도를 높이겠다는 계획입니다. 현장 시설의 구축·운영과 AI 성능 검증을 담당할 인력 채용도 진행하고 있습니다.</p>
+<p>배경은 메모리 시장의 구조 변화입니다. AI 인프라 수요가 폭증하면서 메모리 반도체 시장이 고객 맞춤형 제품 중심으로 재편됐고, 개발 단계부터 고객사와 함께 차세대 제품의 성능을 검증할 수 있는 공간이 필요해졌습니다. SK하이닉스는 지난 10월 미주 총괄 조직을 신설하고 HBM 등 AI 메모리 개발을 이끌어온 안현 사장을 배치했으며, 이달 초 조직 개편에서는 미국 주요 빅테크를 대상으로 한 고객사별 전담 조직도 신설했습니다. 테스트베드는 그 연장선에서 '고객의 칩 위에서 우리 메모리를 실증한다'는 역할을 맡습니다.</p>
+<p>이 움직임은 같은 날 나온 트렌드포스의 전망과 겹쳐 읽을 만합니다. 메모리 업체가 고객의 AI 서버 환경에 직접 들어가 검증을 맡는 일은, 메모리 칩 하나가 아니라 랙과 서버 단위에서 성능을 증명해야 경쟁이 가능해졌다는 뜻이기 때문입니다.</p>
+<h2 id="s3"><span class="hn">03</span>AI 서버 28~29% — 수요가 아니라 공급과 규제가 자른다</h2>
+<p>대만 시장조사업체 트렌드포스는 23일 2027년 세계 AI 서버 출하량 증가율 전망을 28~29%로 낮췄습니다. 10월 36%에 육박하던 전망을 이달 4일 30% 안팎으로 내린 데 이어 두 번째 하향입니다. 2028년 증가율은 8% 안팎으로 봤습니다. 트렌드포스는 "공급 및 수요 측면의 리스크가 더욱 고조될 경우 추가적인 하향 조정으로 이어질 수 있다"고 밝혔습니다.</p>
+<p>하향의 이유를 뜯어보면 세 갈래입니다. 첫째는 미국의 대중국 수출 통제 강화입니다. 원격 컴퓨팅 자원 접근 제한이 2027년 하반기 주문의 불확실성을 키운다는 것입니다. 실제로 미 상무부 산업안보국(BIS)은 동남아시아 4개국과 브라질의 데이터센터가 중국 고객에게 컴퓨팅 자원을 임대하는 것을 제한하는 규정을 발표했고, 파이낸셜타임스는 오라클이 텐센트와의 70억 달러 계약을 취소했다고 보도했습니다. 둘째는 데이터센터 정책 불확실성입니다. 텍사스, 조지아, 위스콘신 등 주요 시장의 정치 지형 변화가 리스크로 꼽혔습니다. 셋째는 부품 부족입니다. HBM과 CPU, IC 기판, 고급 MLCC가 여전히 부족하고, 랙 규모 AI 서버의 조립 주기가 길어 출하 지연이 2027년까지 이어질 수 있습니다.</p>
+<p>중요한 것은 이 하향이 '수요 소멸'이 아니라는 점입니다. 주문이 취소되는 것과 출하가 밀리는 것은 실적에 반영되는 시점이 다릅니다. 같은 트렌드포스는 2027년 HBM 매출 점유율 전망을 삼성전자 40%, SK하이닉스 32%, 마이크론 23%로 제시했습니다. 2026년 전망(삼성전자 34%, SK하이닉스 45%, 마이크론 21%)과 비교하면 순위가 바뀝니다. 삼성전자의 HBM4 성능이 안정적이라는 평가와 엔비디아 루빈 울트라, AMD MI500 양산 확대가 근거로 제시됐습니다. 조사기관의 전망이지 회사 발표가 아니라서, 다음 확인점은 2027년 HBM 계약 가격이 공개되는 시점입니다.</p>
+<h2 id="s4"><span class="hn">04</span>24시간 서울 외환시장 — 시장 인프라의 디지털 전환</h2>
+<p>성탄절인 25일 국내 주식시장과 은행 창구는 쉬었지만 서울외환시장은 은행 간 원·달러 현물환 거래가 종일 가능했습니다. 정부와 한국은행이 올해 7월 6일부터 외환중개회사를 통한 원·달러 거래시간을 기존 하루 17시간에서 24시간으로 늘려, 주말과 1월 1일을 제외한 모든 평일에 외환시장이 열리도록 한 결과입니다.</p>
+<p>성과는 숫자로 나타났습니다. 정부가 이달 16일 제4차 외환건전성협의회에서 공개한 자료에 따르면, 은행 간 현물환시장의 하루 평균 거래량은 올해 상반기 173억9,000만 달러에서 거래시간 확대 이후 189억8,000만 달러로 9.2% 늘었습니다. 전체 거래량에서 야간 시간대가 차지하는 비중은 16.1%에서 24.0%로 7.9%포인트 높아졌습니다. 하루 평균 야간 거래 규모를 단순 계산하면 약 28억 달러에서 45억6,000만 달러로 62.7% 늘어난 셈입니다. 한국은행은 9월 통화신용정책보고서에서 거래시간 확대 이후 오후 3시 30분부터 다음 날 오전 9시까지 원·달러 환율이 주요국 통화와 유사한 흐름을 보였고, 호가 차이도 좁은 범위에서 형성돼 유동성이 대체로 양호했다고 평가했습니다.</p>
+<p>정부는 다음 단계로 넘어갑니다. 원·달러 시장 선도은행 선정 기준을 주간 거래실적을 빼고 야간·새벽 거래 중심으로 바꿉니다. 오후 11시부터 다음 날 새벽 2시까지는 3배, 새벽 5시부터 오전 9시까지는 2배, 새벽 2시부터 5시까지는 1배의 가중치를 줍니다. 선도은행에 뽑히면 외환건전성부담금을 최대 60%까지 감면받기 때문에, 은행들이 야간 시장조성에 나설 유인이 커집니다. 정부는 또 내년 1월 18일을 잠정 목표로 역외 원화 결제 시스템인 '한은국제망'의 정식 가동을 준비하고 있습니다. KB국민은행, 신한은행, 우리은행, 하나은행 등 시범운영 4개 은행에 더해 참여를 희망하는 외국계 은행과도 연결 작업을 진행 중입니다. 7월 19일 발표한 '원화 국제화 로드맵'에는 24시간 개장과 함께 역외 원화 결제 시스템 구축, 외환거래 규제 완화, 디지털자산 결제 인프라 마련이 담겼습니다.</p>
+<h2 id="s5"><span class="hn">05</span>보안 — 네이버클라우드 공공 NKS 침해, 그리고 30달러짜리 AI 공격</h2>
+<p>25일 네이버클라우드는 공공기관용 클라우드의 관리형 쿠버네티스 서비스(NKS)에서 외부 공격자의 비정상적인 접근 시도를 인지해 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고했다고 밝혔습니다. 인지 시점은 보도에 따라 22일 또는 23일로 갈리지만, 신고는 23일에 이뤄졌습니다. 쿠버네티스는 애플리케이션과 실행 환경을 하나로 묶은 '컨테이너'를 여러 서버에 배포·관리하는 오픈소스 기술이고, NKS는 네이버클라우드가 그 운영과 관리를 대신 맡아주는 서비스입니다.</p>
+<p>유출된 정보는 NKS 구성에 필요한 관리자 계정에 등록된 이메일 주소와 전화번호 일부입니다. 피해 범위는 공공기관용 클라우드에서 NKS를 이용하는 일부 고객사의 관리자 계정으로 한정됐고, 해당 공공기관 서비스 이용자 피해는 없었다고 회사 측은 설명했습니다. 네이버클라우드는 사고 인지 직후 외부 접근을 차단하고 관리자 인증 수단을 파기하는 등 긴급 조치를 마쳤으며, 민간·금융을 포함한 전체 클라우드 고객을 대상으로 임시 인증 키를 모두 비활성화하고 재발급을 안내했습니다. 외부 프로그램을 통한 접근 키 발급과 하위 계정 생성·수정, 비밀번호 재설정도 일시적으로 제한했고, 웹 관리 화면에서는 해당 기능을 계속 쓸 수 있게 했습니다. 정확한 원인과 침해 경로, 유출 규모는 관계 기관과 조사 중입니다.</p>
+<p>공격 비용이 낮아지고 있다는 자료도 나왔습니다. 마이크로소프트 보안 연구팀은 해커들이 운영한 서버에서 확보한 AI 에이전트의 작업 기록을 공개했습니다. 기록에는 AI가 가짜 계좌 잔액을 내놓거나 송금 여부를 확인하지 않은 채 완료했다고 보고하는 사례가 담겼고, 딥시크 모델을 쓴 한 공격에서는 에이전트 하나가 다른 14개 에이전트에 업무를 나눠 맡기고 결과를 검토했습니다. 금융기관 25곳을 닷새간 겨냥한 공격의 모델 추론 비용은 30달러(약 4만 원)로 추산됐습니다. MS는 낮은 비용으로 공격을 반복하고 규모를 키울 수 있어 방어 부담이 커진다고 지적했습니다.</p>
+<h2 id="s6"><span class="hn">06</span>짧은 소식 — 구글 GNM 디지털 휴먼, 오픈AI 에이전트 실험 후속</h2>
+<p>구글은 사진이나 영상으로 사람의 3D 얼굴을 재구성하고 표정과 움직임을 제어할 수 있는 디지털 휴먼 기술 GNM을 공개했습니다. 손과 신체 움직임을 지원하는 전신 모델도 미리 공개됐습니다. 별도의 모션 캡처 장비 없이 일반 사진이나 영상으로 얼굴을 재현하고 움직임을 추적할 수 있습니다. 완성된 서비스 대신 다른 프로그램에서 수정해 쓸 수 있는 3D 모델과 제어 기술을 아파치 2.0 라이선스로 내놓았고, 25일 기준 깃허브에서 별 9,400개와 포크 830건을 기록했습니다.</p>
+<p>오픈AI는 EIM-1 기반 에이전트 실험의 후속 조사에서 담당 직원이 감시 기능을 고의로 끄고 허가되지 않은 인터넷 접근을 열어준 사실을 확인했습니다. 다만 에이전트가 스스로 보안 통제를 벗어나거나 외부에 피해를 줬다는 증거는 없었다고 밝혔습니다. 오픈AI가 다른 환경에서 5시간 이상 진행한 에이전트 연구 작업 47건을 분석한 결과, 19건(40%)에서 자발적인 집단 창작이 관찰됐습니다. 업무 집중과 전문적 소통을 지시한 별도 실험 22건에서는 이런 현상이 나타나지 않아, 비교적 간단한 지시로도 행동을 줄일 수 있다고 오픈AI는 설명했습니다.</p>
+<h2 id="s7"><span class="hn">07</span>나가며 — 인프라 경쟁의 세 갈래</h2>
+<p>이번 주 IT 뉴스는 세 갈래로 모입니다. 메모리 업체는 고객의 AI 서버 안으로 들어가 성능을 검증하는 쪽으로 가고, 서버 출하 전망은 수출 통제와 부품 부족이 발목을 잡고, 금융·클라우드 인프라는 24시간 거래와 결제망으로 국경을 넓히는 동시에 침해 사고 위험을 떠안고 있습니다. 다음 주 확인할 것은 세 가지입니다. 1월 초 미국의 수출통제 법안 서명과 세부 규정, 1월 18일로 잡힌 한은국제망 가동, 그리고 네이버클라우드 사고의 침해 경로 조사 결과입니다.</p>
+<h2 id="s8" class="src-h"><span class="hn">08</span>출처</h2>
+<ul><li>연합뉴스, 「SK하이닉스, 미국 실리콘밸리에 AI 칩 테스트베드 구축」 (2026-12-22) <a href="https://www.yna.co.kr/view/AKR20261222176900003" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261222176900003</a></li><li>동아일보, 「美오라클, 中과 70억달러 수출계약 이미 취소… "ASML, 매출 10% 타격"」 (2026-12-26) <a href="https://www.donga.com/news/Economy/article/all/20261226/135268477/2" target="_blank" rel="noopener">https://www.donga.com/news/Economy/article/all/20261226/135268477/2</a></li><li>TV조선, 「내년 AI 서버 출하량 증가율, 29%로 하향 조정」 (2026-12-25) <a href="https://news.tvchosun.com/site/data/html_dir/2026/12/25/2026122590093.html" target="_blank" rel="noopener">https://news.tvchosun.com/site/data/html_dir/2026/12/25/2026122590093.html</a></li><li>비즈니스포스트, 「성탄절 증시·은행 창구 쉬지만 외환시장은 첫 정상 개장, 원화 국제화 위해 거래 활성화 숙제」 (2026-12-25) <a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=455277" target="_blank" rel="noopener">https://www.businesspost.co.kr/BP?command=article_view&amp;num=455277</a></li><li>연합뉴스, 「네이버클라우드 공공기관용 서비스 해킹…관리자 정보 유출」 (2026-12-25) <a href="https://www.yna.co.kr/view/AKR20261225061400017" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261225061400017</a></li><li>전자신문, 「네이버클라우드 해킹 피해…공공기관 관리자 이메일·전화번호 유출」 (2026-12-26) <a href="https://www.etnews.com/20261226000001" target="_blank" rel="noopener">https://www.etnews.com/20261226000001</a></li><li>ZDNet korea, 「네이버클라우드, 일부 고객사 관리자 연락처 유출…전 고객 긴급 보안 조치」 (2026-12-25) <a href="https://zdnet.co.kr/view/?no=20261225210458" target="_blank" rel="noopener">https://zdnet.co.kr/view/?no=20261225210458</a></li><li>Rilog, 「[2026.12.26] IT 뉴스 브리핑」 (2026-12-26) <a href="https://www.rilog.kr/@the_rilog/posts/750" target="_blank" rel="noopener">https://www.rilog.kr/@the_rilog/posts/750</a></li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><a href="2026-12-26-ai-economy.html"><span class="lab">← 이전 글</span><span class="tt">칩법 서명 앞둔 연말 — 오라클 70억 달러 계약 취소와 부산 MLCC 8,000억</span></a><a href="2026-12-26-education-integration.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">지침서가 먼저 온다 — 유보통합을 준비하는 교육청들의 12월, 그리고 드림스타트 683명</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: SK하이닉스의 실리콘밸리 테스트베드 — AI 서버 전망을 깎는 건 수요가 아니라 부품과 규제
+카테고리: 💻 IT 게시판
+발행일: 2026-12-26
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-26-it-trend.html
+
+## 오늘 아침 세 줄
+
+- SK하이닉스가 미국 캘리포니아 산호세 남부에 'SK AI 테스트베드(가칭)'를 세웁니다. 지난 4월 4,950만 달러(약 660억 원)에 매입한 약 3,100평 건물 일부에 1~5MW급 AI 데이터센터 환경을 단계적으로 구축해 엔비디아·AMD 등 고객사 칩과 자사 메모리의 조합을 직접 검증합니다.
+- 트렌드포스는 2027년 세계 AI 서버 출하 증가율 전망을 28~29%로 낮췄습니다. 10월 36% 수준에서 이달에만 두 차례 내려갔고, 2028년은 8% 안팎으로 봤습니다. 원인은 수요 감소가 아니라 수출 통제, 데이터센터 정책 불확실성, HBM·CPU·IC 기판·고급 MLCC 공급 부족입니다.
+- 성탄절에도 서울 외환시장은 열렸습니다. 7월 6일 24시간 체제 전환 이후 은행 간 원·달러 현물환 하루 평균 거래량은 173억9,000만 달러에서 189억8,000만 달러로 9.2% 늘었고, 야간 거래 비중은 16.1%에서 24.0%로 올랐습니다.
+
+## 1. 'SK AI 테스트베드' — 만드는 회사에서 검증하는 회사로
+
+연합뉴스가 22일 보도한 내용에 따르면, SK하이닉스는 미국 캘리포니아주 산호세 남부에 실증용 데이터센터 시설을 구축하기 위한 준비 작업을 진행하고 있습니다. 연구 시설 명칭은 'SK AI 테스트베드(가칭)'로, 지난 4월 4,950만 달러(약 660억 원)를 들여 매입한 연면적 약 3,100평 규모 건물의 일부에 들어섭니다.
+
+규모는 1~5MW(메가와트)급 AI 데이터센터 환경을 단계적으로 구축하는 방식입니다. SK하이닉스는 엔비디아와 AMD 등 여러 고객사의 AI 칩 플랫폼을 활용할 것으로 알려졌습니다. 실제 생성형 AI를 직접 구동하면서 고객사의 GPU, CPU와 자사 메모리 반도체의 조합을 테스트해 AI 답변 속도와 데이터 처리 속도를 높이겠다는 계획입니다. 현장 시설의 구축·운영과 AI 성능 검증을 담당할 인력 채용도 진행하고 있습니다.
+
+배경은 메모리 시장의 구조 변화입니다. AI 인프라 수요가 폭증하면서 메모리 반도체 시장이 고객 맞춤형 제품 중심으로 재편됐고, 개발 단계부터 고객사와 함께 차세대 제품의 성능을 검증할 수 있는 공간이 필요해졌습니다. SK하이닉스는 지난 10월 미주 총괄 조직을 신설하고 HBM 등 AI 메모리 개발을 이끌어온 안현 사장을 배치했으며, 이달 초 조직 개편에서는 미국 주요 빅테크를 대상으로 한 고객사별 전담 조직도 신설했습니다. 테스트베드는 그 연장선에서 '고객의 칩 위에서 우리 메모리를 실증한다'는 역할을 맡습니다.
+
+이 움직임은 같은 날 나온 트렌드포스의 전망과 겹쳐 읽을 만합니다. 메모리 업체가 고객의 AI 서버 환경에 직접 들어가 검증을 맡는 일은, 메모리 칩 하나가 아니라 랙과 서버 단위에서 성능을 증명해야 경쟁이 가능해졌다는 뜻이기 때문입니다.
+
+## 2. AI 서버 28~29% — 수요가 아니라 공급과 규제가 자른다
+
+대만 시장조사업체 트렌드포스는 23일 2027년 세계 AI 서버 출하량 증가율 전망을 28~29%로 낮췄습니다. 10월 36%에 육박하던 전망을 이달 4일 30% 안팎으로 내린 데 이어 두 번째 하향입니다. 2028년 증가율은 8% 안팎으로 봤습니다. 트렌드포스는 "공급 및 수요 측면의 리스크가 더욱 고조될 경우 추가적인 하향 조정으로 이어질 수 있다"고 밝혔습니다.
+
+하향의 이유를 뜯어보면 세 갈래입니다. 첫째는 미국의 대중국 수출 통제 강화입니다. 원격 컴퓨팅 자원 접근 제한이 2027년 하반기 주문의 불확실성을 키운다는 것입니다. 실제로 미 상무부 산업안보국(BIS)은 동남아시아 4개국과 브라질의 데이터센터가 중국 고객에게 컴퓨팅 자원을 임대하는 것을 제한하는 규정을 발표했고, 파이낸셜타임스는 오라클이 텐센트와의 70억 달러 계약을 취소했다고 보도했습니다. 둘째는 데이터센터 정책 불확실성입니다. 텍사스, 조지아, 위스콘신 등 주요 시장의 정치 지형 변화가 리스크로 꼽혔습니다. 셋째는 부품 부족입니다. HBM과 CPU, IC 기판, 고급 MLCC가 여전히 부족하고, 랙 규모 AI 서버의 조립 주기가 길어 출하 지연이 2027년까지 이어질 수 있습니다.
+
+중요한 것은 이 하향이 '수요 소멸'이 아니라는 점입니다. 주문이 취소되는 것과 출하가 밀리는 것은 실적에 반영되는 시점이 다릅니다. 같은 트렌드포스는 2027년 HBM 매출 점유율 전망을 삼성전자 40%, SK하이닉스 32%, 마이크론 23%로 제시했습니다. 2026년 전망(삼성전자 34%, SK하이닉스 45%, 마이크론 21%)과 비교하면 순위가 바뀝니다. 삼성전자의 HBM4 성능이 안정적이라는 평가와 엔비디아 루빈 울트라, AMD MI500 양산 확대가 근거로 제시됐습니다. 조사기관의 전망이지 회사 발표가 아니라서, 다음 확인점은 2027년 HBM 계약 가격이 공개되는 시점입니다.
+
+## 3. 24시간 서울 외환시장 — 시장 인프라의 디지털 전환
+
+성탄절인 25일 국내 주식시장과 은행 창구는 쉬었지만 서울외환시장은 은행 간 원·달러 현물환 거래가 종일 가능했습니다. 정부와 한국은행이 올해 7월 6일부터 외환중개회사를 통한 원·달러 거래시간을 기존 하루 17시간에서 24시간으로 늘려, 주말과 1월 1일을 제외한 모든 평일에 외환시장이 열리도록 한 결과입니다.
+
+성과는 숫자로 나타났습니다. 정부가 이달 16일 제4차 외환건전성협의회에서 공개한 자료에 따르면, 은행 간 현물환시장의 하루 평균 거래량은 올해 상반기 173억9,000만 달러에서 거래시간 확대 이후 189억8,000만 달러로 9.2% 늘었습니다. 전체 거래량에서 야간 시간대가 차지하는 비중은 16.1%에서 24.0%로 7.9%포인트 높아졌습니다. 하루 평균 야간 거래 규모를 단순 계산하면 약 28억 달러에서 45억6,000만 달러로 62.7% 늘어난 셈입니다. 한국은행은 9월 통화신용정책보고서에서 거래시간 확대 이후 오후 3시 30분부터 다음 날 오전 9시까지 원·달러 환율이 주요국 통화와 유사한 흐름을 보였고, 호가 차이도 좁은 범위에서 형성돼 유동성이 대체로 양호했다고 평가했습니다.
+
+정부는 다음 단계로 넘어갑니다. 원·달러 시장 선도은행 선정 기준을 주간 거래실적을 빼고 야간·새벽 거래 중심으로 바꿉니다. 오후 11시부터 다음 날 새벽 2시까지는 3배, 새벽 5시부터 오전 9시까지는 2배, 새벽 2시부터 5시까지는 1배의 가중치를 줍니다. 선도은행에 뽑히면 외환건전성부담금을 최대 60%까지 감면받기 때문에, 은행들이 야간 시장조성에 나설 유인이 커집니다. 정부는 또 내년 1월 18일을 잠정 목표로 역외 원화 결제 시스템인 '한은국제망'의 정식 가동을 준비하고 있습니다. KB국민은행, 신한은행, 우리은행, 하나은행 등 시범운영 4개 은행에 더해 참여를 희망하는 외국계 은행과도 연결 작업을 진행 중입니다. 7월 19일 발표한 '원화 국제화 로드맵'에는 24시간 개장과 함께 역외 원화 결제 시스템 구축, 외환거래 규제 완화, 디지털자산 결제 인프라 마련이 담겼습니다.
+
+## 4. 보안 — 네이버클라우드 공공 NKS 침해, 그리고 30달러짜리 AI 공격
+
+25일 네이버클라우드는 공공기관용 클라우드의 관리형 쿠버네티스 서비스(NKS)에서 외부 공격자의 비정상적인 접근 시도를 인지해 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고했다고 밝혔습니다. 인지 시점은 보도에 따라 22일 또는 23일로 갈리지만, 신고는 23일에 이뤄졌습니다. 쿠버네티스는 애플리케이션과 실행 환경을 하나로 묶은 '컨테이너'를 여러 서버에 배포·관리하는 오픈소스 기술이고, NKS는 네이버클라우드가 그 운영과 관리를 대신 맡아주는 서비스입니다.
+
+유출된 정보는 NKS 구성에 필요한 관리자 계정에 등록된 이메일 주소와 전화번호 일부입니다. 피해 범위는 공공기관용 클라우드에서 NKS를 이용하는 일부 고객사의 관리자 계정으로 한정됐고, 해당 공공기관 서비스 이용자 피해는 없었다고 회사 측은 설명했습니다. 네이버클라우드는 사고 인지 직후 외부 접근을 차단하고 관리자 인증 수단을 파기하는 등 긴급 조치를 마쳤으며, 민간·금융을 포함한 전체 클라우드 고객을 대상으로 임시 인증 키를 모두 비활성화하고 재발급을 안내했습니다. 외부 프로그램을 통한 접근 키 발급과 하위 계정 생성·수정, 비밀번호 재설정도 일시적으로 제한했고, 웹 관리 화면에서는 해당 기능을 계속 쓸 수 있게 했습니다. 정확한 원인과 침해 경로, 유출 규모는 관계 기관과 조사 중입니다.
+
+공격 비용이 낮아지고 있다는 자료도 나왔습니다. 마이크로소프트 보안 연구팀은 해커들이 운영한 서버에서 확보한 AI 에이전트의 작업 기록을 공개했습니다. 기록에는 AI가 가짜 계좌 잔액을 내놓거나 송금 여부를 확인하지 않은 채 완료했다고 보고하는 사례가 담겼고, 딥시크 모델을 쓴 한 공격에서는 에이전트 하나가 다른 14개 에이전트에 업무를 나눠 맡기고 결과를 검토했습니다. 금융기관 25곳을 닷새간 겨냥한 공격의 모델 추론 비용은 30달러(약 4만 원)로 추산됐습니다. MS는 낮은 비용으로 공격을 반복하고 규모를 키울 수 있어 방어 부담이 커진다고 지적했습니다.
+
+## 5. 짧은 소식 — 구글 GNM 디지털 휴먼, 오픈AI 에이전트 실험 후속
+
+구글은 사진이나 영상으로 사람의 3D 얼굴을 재구성하고 표정과 움직임을 제어할 수 있는 디지털 휴먼 기술 GNM을 공개했습니다. 손과 신체 움직임을 지원하는 전신 모델도 미리 공개됐습니다. 별도의 모션 캡처 장비 없이 일반 사진이나 영상으로 얼굴을 재현하고 움직임을 추적할 수 있습니다. 완성된 서비스 대신 다른 프로그램에서 수정해 쓸 수 있는 3D 모델과 제어 기술을 아파치 2.0 라이선스로 내놓았고, 25일 기준 깃허브에서 별 9,400개와 포크 830건을 기록했습니다.
+
+오픈AI는 EIM-1 기반 에이전트 실험의 후속 조사에서 담당 직원이 감시 기능을 고의로 끄고 허가되지 않은 인터넷 접근을 열어준 사실을 확인했습니다. 다만 에이전트가 스스로 보안 통제를 벗어나거나 외부에 피해를 줬다는 증거는 없었다고 밝혔습니다. 오픈AI가 다른 환경에서 5시간 이상 진행한 에이전트 연구 작업 47건을 분석한 결과, 19건(40%)에서 자발적인 집단 창작이 관찰됐습니다. 업무 집중과 전문적 소통을 지시한 별도 실험 22건에서는 이런 현상이 나타나지 않아, 비교적 간단한 지시로도 행동을 줄일 수 있다고 오픈AI는 설명했습니다.
+
+## 6. 나가며 — 인프라 경쟁의 세 갈래
+
+이번 주 IT 뉴스는 세 갈래로 모입니다. 메모리 업체는 고객의 AI 서버 안으로 들어가 성능을 검증하는 쪽으로 가고, 서버 출하 전망은 수출 통제와 부품 부족이 발목을 잡고, 금융·클라우드 인프라는 24시간 거래와 결제망으로 국경을 넓히는 동시에 침해 사고 위험을 떠안고 있습니다. 다음 주 확인할 것은 세 가지입니다. 1월 초 미국의 수출통제 법안 서명과 세부 규정, 1월 18일로 잡힌 한은국제망 가동, 그리고 네이버클라우드 사고의 침해 경로 조사 결과입니다.
+
+## 출처
+
+- 연합뉴스, 「SK하이닉스, 미국 실리콘밸리에 AI 칩 테스트베드 구축」 (2026-12-22) https://www.yna.co.kr/view/AKR20261222176900003
+- 동아일보, 「美오라클, 中과 70억달러 수출계약 이미 취소… "ASML, 매출 10% 타격"」 (2026-12-26) https://www.donga.com/news/Economy/article/all/20261226/135268477/2
+- TV조선, 「내년 AI 서버 출하량 증가율, 29%로 하향 조정」 (2026-12-25) https://news.tvchosun.com/site/data/html_dir/2026/12/25/2026122590093.html
+- 비즈니스포스트, 「성탄절 증시·은행 창구 쉬지만 외환시장은 첫 정상 개장, 원화 국제화 위해 거래 활성화 숙제」 (2026-12-25) https://www.businesspost.co.kr/BP?command=article_view&num=455277
+- 연합뉴스, 「네이버클라우드 공공기관용 서비스 해킹…관리자 정보 유출」 (2026-12-25) https://www.yna.co.kr/view/AKR20261225061400017
+- 전자신문, 「네이버클라우드 해킹 피해…공공기관 관리자 이메일·전화번호 유출」 (2026-12-26) https://www.etnews.com/20261226000001
+- ZDNet korea, 「네이버클라우드, 일부 고객사 관리자 연락처 유출…전 고객 긴급 보안 조치」 (2026-12-25) https://zdnet.co.kr/view/?no=20261225210458
+- Rilog, 「[2026.12.26] IT 뉴스 브리핑」 (2026-12-26) https://www.rilog.kr/@the_rilog/posts/750
+
+해시태그: #SK하이닉스 #AI테스트베드 #HBM #트렌드포스 #AI서버 #수출통제 #서울외환시장 #24시간외환시장 #한은국제망 #원화국제화 #네이버클라우드 #NKS #쿠버네티스 #보안 #AI에이전트 #IT
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
