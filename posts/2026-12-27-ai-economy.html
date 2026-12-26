@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>엔비디아 과반이 깨진다 — HBM 43%와 연말 마지막 3거래일의 수급 · HONEYTEM 게시판</title>
+<meta name="description" content="AI·경제 · 엔비디아 과반이 깨진다 — HBM 43%와 연말 마지막 3거래일의 수급">
+<meta property="og:title" content="엔비디아 과반이 깨진다 — HBM 43%와 연말 마지막 3거래일의 수급">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HONEYTEM 게시판">
+<meta property="og:url" content="https://honeytem911.github.io/posts/2026-12-27-ai-economy.html">
+<meta property="og:image" content="https://honeytem911.github.io/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://honeytem911.github.io/img/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --paper:#f7f3ea; --sheet:#fffefa; --ink:#211c16; --ink2:#5f564a; --faint:#918777;
+  --rule:#e2dac9; --rule2:#cfc4ae; --issue:#a8382a; --works:#1e5f66; --mark:#f0e7d2;
+  --shadow:0 1px 0 rgba(33,28,22,.04), 0 14px 30px -26px rgba(33,28,22,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110f; --sheet:#1c1815; --ink:#f2eade; --ink2:#a99d8c; --faint:#7d7365;
+    --rule:#302a22; --rule2:#413930; --issue:#e07764; --works:#7cc0bc; --mark:#2a241c;
+    --shadow:0 14px 30px -26px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.78; word-break:keep-all;
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.02), transparent 220px);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--rule)}
+.topline a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.topline .brand{font-weight:900;letter-spacing:.16em;font-size:.76rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;border-radius:6px;padding:4px 8px;letter-spacing:-.01em}
+.badge.econ{background:rgba(31,93,63,.12);color:#1f5d3f}
+.badge.it{background:rgba(43,79,158,.12);color:#2b4f9e}
+.badge.edu{background:rgba(122,90,18,.14);color:#7a5a12}
+.badge.busan{background:rgba(30,95,102,.12);color:#1e5f66}
+.badge.soc{background:rgba(123,63,92,.12);color:#7b3f5c}
+@media (prefers-color-scheme: dark){
+  .badge.econ{background:rgba(127,201,154,.16);color:#7fc99a}
+  .badge.it{background:rgba(147,176,240,.16);color:#93b0f0}
+  .badge.edu{background:rgba(224,195,122,.16);color:#e0c37a}
+  .badge.busan{background:rgba(124,192,188,.16);color:#7cc0bc}
+  .badge.soc{background:rgba(224,161,192,.16);color:#e0a1c0}
+}
+.card.econ{border-left:3px solid #1f5d3f}
+.card.it{border-left:3px solid #2b4f9e}
+.card.edu{border-left:3px solid #7a5a12}
+.card.busan{border-left:3px solid #1e5f66}
+.card.soc{border-left:3px solid #7b3f5c}
+h1.title{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.62rem;line-height:1.42;letter-spacing:-.02em;margin:16px 0 0;font-weight:800;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-size:.76rem;color:var(--faint);font-weight:700}
+.meta .dot{opacity:.5}
+.rule-heavy{height:3px;background:var(--ink);margin:18px 0 0;border-radius:2px;opacity:.85}
+article p{margin:0 0 1.05em;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+article h2{
+  font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:1.19rem;line-height:1.5;margin:2.1em 0 .7em;font-weight:800;letter-spacing:-.02em;
+  padding-top:.55em;border-top:1px solid var(--rule);
+  display:flex;gap:9px;align-items:baseline;
+}
+article h2 .hn{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--issue);font-weight:700;opacity:.9;letter-spacing:0}
+article h3{font-size:1.02rem;margin:1.6em 0 .5em;font-weight:900;letter-spacing:-.01em}
+article strong{font-weight:900;background:linear-gradient(transparent 62%, var(--mark) 62%);padding:0 1px}
+article a{color:var(--works);text-decoration:none;border-bottom:1px solid rgba(30,95,102,.35);word-break:break-all}
+article ul,article ol{margin:0 0 1.1em;padding-left:1.2em}
+article li{margin:0 0 .5em;font-size:1.01rem;line-height:1.8}
+article ul li::marker{color:var(--issue)}
+article blockquote{margin:1.3em 0;padding:14px 16px;border-left:3px solid var(--issue);background:var(--sheet);border-radius:0 8px 8px 0}
+article blockquote p{margin:0;font-size:.98rem;color:var(--ink2)}
+article hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+.tw{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--rule2);border-radius:10px;background:var(--sheet)}
+article table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:340px}
+article th,article td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+article thead th{background:rgba(0,0,0,.035);font-weight:900;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+@media (prefers-color-scheme: dark){ article thead th{background:rgba(255,255,255,.05)} }
+article tbody tr:last-child td{border-bottom:0}
+article h2.src-h + p, article h2[class] ~ p a{font-size:.92rem}
+.checklist{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:14px 16px;margin:0 0 1.6em}
+.checklist .cl-h{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--faint);margin:0 0 9px}
+.checklist ol{margin:0;padding-left:1.15em}
+.checklist li{font-size:.94rem;margin:0 0 .45em;line-height:1.7}
+.toc{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 0;box-shadow:var(--shadow)}
+.toc .t-h{font-size:.7rem;font-weight:900;letter-spacing:.16em;color:var(--faint);margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.1em;columns:1}
+.toc li{font-size:.86rem;margin:0 0 4px}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}
+.toc a:hover{color:var(--ink)}
+.actions{display:grid;gap:9px;margin:26px 0 0}
+.btn{
+  appearance:none;border:1.5px solid var(--rule2);background:var(--sheet);color:var(--ink);
+  border-radius:11px;padding:12px 14px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none;
+}
+.btn small{display:block;font-weight:700;font-size:.72rem;color:var(--faint);margin-top:2px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary small{color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){ .btn.primary{background:#f2eade;color:#14110f} .btn.primary small{color:rgba(20,17,15,.6)} }
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.pager a{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:11px;padding:11px 12px;background:var(--sheet)}
+.pager .lab{font-size:.68rem;font-weight:900;color:var(--faint);letter-spacing:.08em}
+.pager .tt{font-size:.82rem;font-weight:800;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer.pf{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--faint);line-height:1.75}
+footer.pf a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet-in{width:100%;max-width:640px;background:var(--sheet);border:1px solid var(--rule2);border-radius:14px;padding:14px}
+.sheet-h{margin:0 0 9px;font-size:.84rem;font-weight:800;line-height:1.5}
+.sheet textarea{width:100%;height:170px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.5;
+  border:1px solid var(--rule2);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.sheet button{margin-top:9px;width:100%;appearance:none;border:0;border-radius:9px;padding:11px;font:inherit;
+  font-size:.88rem;font-weight:900;background:var(--ink);color:var(--paper);cursor:pointer}
+@media (max-width:420px){ h1.title{font-size:1.42rem} article p{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a href="index.html">← 게시판</a>
+    <span class="brand mono">HONEYTEM · 기록</span>
+    <a href="https://honeytem911.github.io/">쇼룸</a>
+  </div>
+
+  <p style="margin:16px 0 0"><span class="badge econ">📈 AI·경제 게시판</span></p>
+  <h1 class="title">엔비디아 과반이 깨진다 — HBM 43%와 연말 마지막 3거래일의 수급</h1>
+  <div class="meta mono">
+    <span>2026.12.27</span><span class="dot">·</span><span>약 9분</span><span class="dot">·</span><span>4,890자</span>
+  </div>
+  <div class="rule-heavy"></div>
+
+  <nav class="toc"><p class="t-h">이 글의 차례</p><ol><li><a href="#s1">오늘 아침 세 줄</a></li><li><a href="#s2">엔비디아 과반이 깨진다 — 옴디아의 71 → 57 → 43%</a></li><li><a href="#s3">누가 그 자리를 채우나 — 삼성 40%·SK 32%·마이크론 23%</a></li><li><a href="#s4">HBM4E가 승부처 — 삼성은 상반기, SK하이닉스는 하반기 확대</a></li><li><a href="#s5">지난주 코스피 5,246.43 — 기관이 3조8,221억 원을 샀다</a></li><li><a href="#s6">28~30일 세 거래일 — 배당 최종 매수·배당락·폐장</a></li><li><a href="#s7">환율과 금리 — 1,334원, 그리고 29일 SK하이닉스 외국인 배당 7조 원</a></li><li><a href="#s8">나가며 — 새해 첫 거래 전에 볼 세 가지</a></li></ol></nav>
+
+  <article style="margin-top:26px">
+<h2 id="s1"><span class="hn">01</span>오늘 아침 세 줄</h2>
+<ul><li>27일은 일요일입니다. 국내외 증시는 28일(월) 재개장하고, 28일이 배당을 받기 위한 최종 매수일이자 대주주 양도소득세 최종 매도일, 29일이 배당락일, 30일이 올해 마지막 거래일입니다. 31일은 휴장이고 새해 첫 거래는 1월 4일(월)입니다.</li><li>시장조사업체 옴디아는 전체 HBM 수요에서 엔비디아가 차지하는 비중이 지난해 71% → 올해 57% → 내년 43%로 낮아질 것으로 내다봤습니다. 내년 HBM 가격은 올해보다 50~90% 오른 수준에서 결정됐고, 삼성전자는 내년 상반기 HBM4E 양산을 앞세워 공세에 나섭니다.</li><li>지난주(21~24일) 코스피는 1.86% 오른 5,246.43에 마감했습니다. 기관이 3조8,221억 원을 순매수한 가운데 개인과 외국인은 각각 2조964억 원, 1조9,529억 원을 팔았습니다. 원·달러 환율은 1,334.1원입니다.</li></ul>
+<h2 id="s2"><span class="hn">02</span>엔비디아 과반이 깨진다 — 옴디아의 71 → 57 → 43%</h2>
+<p>연합뉴스가 27일 보도한 옴디아 12월 보고서에 따르면, 전체 HBM 수요 가운데 엔비디아의 비중은 지난해 71%에서 올해 57%, 내년에는 43%까지 낮아집니다. 2년 새 28%포인트가 줄어드는 것입니다. AI 반도체 시장이 엔비디아 한 곳을 넘어 AMD와 주문형 반도체(ASIC) 쪽으로 넓어지고 있는 흐름이 숫자로 확인된 셈입니다.</p>
+<p>옴디아는 최근 엔비디아 경영진을 둘러싼 혼란으로 AI 성장 속도에 대한 시장의 의구심이 커졌다고 진단했습니다. 다만 2026~2027년 HBM 공급 물량은 선급금과 위약금 조항이 포함된 구속력 있는 장기공급계약(LTA)으로 묶여 있어 단기적인 주문 감소 영향은 제한적일 것으로 봤습니다.</p>
+<p>가격 전망도 당분간 우호적입니다. 옴디아는 내년 HBM 가격이 올해보다 50~90% 오른 수준에서 정해졌다고 전했습니다. 다만 2028년에는 엔비디아 수요를 둘러싼 불확실성으로 가격에 하방 압력이 나타날 수 있다고 내다봤습니다. 즉 내년까지는 '양과 가격'이 모두 받쳐주고, 그 다음 해가 시험대라는 구도입니다.</p>
+<h2 id="s3"><span class="hn">03</span>누가 그 자리를 채우나 — 삼성 40%·SK 32%·마이크론 23%</h2>
+<p>수요처가 바뀌면 공급자 순위도 흔들립니다. 트렌드포스는 지난 24일 보고서에서 2027년 HBM 매출 점유율을 삼성전자 40%, SK하이닉스 32%, 마이크론 23%로 전망했습니다. 올해(삼성 34%·SK하이닉스 45%)와 비교하면 순위가 뒤집힙니다. 트렌드포스는 "출하량과 판매 가격 모두의 성장에 힘입어 삼성이 SK하이닉스를 제치고 매출 기준 세계 최대 HBM 공급업체 자리를 되찾을 전망"이라고 밝혔습니다.</p>
+<p>카운터포인트리서치의 숫자는 조금 다릅니다. 올해 3분기 글로벌 HBM 시장 매출 점유율은 SK하이닉스가 44%로 삼성전자(35%)를 앞섰지만, 삼성전자는 1년 전보다 12%포인트 상승하며 격차를 9%포인트까지 좁혔습니다. 출하량 기준으로는 올해 삼성전자 31%·SK하이닉스 46%에서 내년 삼성전자 40%·SK하이닉스 37%·마이크론 23%로 순위가 바뀔 수 있다고 봤습니다.</p>
+<div class="tw"><table><thead><tr><th>구분</th><th>출처</th><th>2026년</th><th>2027년 전망</th></tr></thead><tbody><tr><td>HBM 수요 중 엔비디아 비중</td><td>옴디아</td><td>57%</td><td>43%</td></tr><tr><td>HBM 매출 점유율 1위</td><td>트렌드포스</td><td>SK하이닉스 45%</td><td>삼성전자 40%</td></tr><tr><td>매출 점유율 (삼성·SK·마이크론)</td><td>트렌드포스</td><td>34%·45%·(약 21%)</td><td>40%·32%·23%</td></tr><tr><td>출하량 점유율 (삼성·SK·마이크론)</td><td>카운터포인트</td><td>31%·46%·22%</td><td>40%·37%·23%</td></tr><tr><td>3분기 매출 점유율</td><td>카운터포인트</td><td>SK 44%·삼성 35%</td><td>—</td></tr></tbody></table></div>
+<p>*마이크론의 2026년 매출 점유율은 트렌드포스 수치를 인용한 시장 정리 기준입니다.</p>
+<h2 id="s4"><span class="hn">04</span>HBM4E가 승부처 — 삼성은 상반기, SK하이닉스는 하반기 확대</h2>
+<p>내년 본격적으로 열리는 7세대 HBM4E 시장이 승부처로 꼽힙니다. 삼성전자는 올해 2월 업계 최초로 HBM4를 양산·공급했고, 5월에는 HBM4E 샘플을 가장 먼저 공급했습니다. 회사는 지난 10월 실적 발표 콘퍼런스콜에서 내년 상반기 HBM4E 양산을 시작하고 하반기에 본격적으로 생산량을 확대하겠다고 밝혔습니다.</p>
+<p>SK하이닉스도 만만치 않습니다. 2022년 HBM3 납품 이후 엔비디아의 최대 HBM 공급사 지위를 지켜온 회사는 지난 6월 HBM4E 12단 샘플을 고객사에 공급했고, 내년 양산을 목표로 개발을 진행하고 있습니다. 삼성전자는 브로드컴, AMD 등과 메모리 협력을 강화하며 엔비디아 외 고객을 넓혀왔습니다.</p>
+<p>정리하면 내년 HBM 시장의 관전 포인트는 세 가지입니다. 첫째, 엔비디아가 비중을 줄인 자리를 AMD와 ASIC 고객이 얼마나 빨리 메우는지, 둘째, HBM4E 양산 시점에서 삼성이 먼저 속도를 내는지, 셋째, 올해처럼 가격이 강하게 유지되는지입니다.</p>
+<h2 id="s5"><span class="hn">05</span>지난주 코스피 5,246.43 — 기관이 3조8,221억 원을 샀다</h2>
+<p>지난주 국내 증시는 대외 변수에 따라 큰 폭으로 출렁였습니다. 21일에는 AI 관련주 투자심리 회복과 기관 매수세로 2.72% 오르며 5,290선을 회복했지만, 22일에는 미국의 대중 반도체 수출 규제 우려가 겹치며 2.21% 빠졌습니다. 이후 미·중 무역휴전 연장(1월 10일 → 7월 10일)과 저가 매수세로 3거래일 연속 상승하며 24일 5,246.43에 마감했습니다. 주간 상승폭은 95.95포인트(1.86%)입니다. 코스닥은 1.30% 내린 737.23이었고, 코스피200 변동성 지수는 7.18% 하락한 41.00을 기록했습니다.</p>
+<p>수급은 기관이 홀로 샀습니다. 지난주(21~24일, 정규장+애프터마켓) 기관은 3조8,221억 원을 순매수했고, 개인은 2조964억 원, 외국인은 1조9,529억 원을 순매도했습니다.</p>
+<ul><li>외국인 주간 순매수 상위: LG씨엔에스 976억 원, 셀트리온 695억 원, SK텔레콤 362억 원, 현대차 357억 원, NAVER 326억 원</li><li>외국인 주간 순매도 상위: 삼성전자 6,762억 원, 삼성전자우 6,244억 원, SK하이닉스 4,406억 원, 삼성물산 1,052억 원, 삼성전기 693억 원</li></ul>
+<p>24일 뉴욕증시는 다우존스 0.86%, S&amp;P500 0.71%, 나스닥 0.63% 오르며 산타랠리 기대를 이어갔지만, 장 막판 도널드 트럼프 미국 대통령이 대중국 반도체 수출통제 법안에 서명하겠다는 뜻을 밝히면서 필라델피아 반도체지수는 0.90% 하락했습니다. 브로드컴(-0.32%), AMD(-1.34%), 마이크론(-1.41%)이 내렸습니다.</p>
+<h2 id="s6"><span class="hn">06</span>28~30일 세 거래일 — 배당 최종 매수·배당락·폐장</h2>
+<p>증권가는 이번 주 코스피 예상 밴드로 5,000~5,900선을 제시했습니다. 거래일이 3일에 그치고 연말 거래대금이 줄어드는 만큼 지수 움직임은 제한적이라는 전제입니다.</p>
+<ul><li><strong>28일(월)</strong>: 배당을 받기 위한 최종 매수일이자 대주주 양도소득세 과세를 피하기 위한 최종 매도일입니다. 유진투자증권 이준영 연구원은 배당을 앞둔 매수세와 배당락 이후 수급 변화가 지수 흐름을 가를 수 있다고 봤습니다. iM증권 이상헌 수석연구위원은 기관의 삼성전자 보유 비중이 높은 만큼 28일에도 삼성전자를 중심으로 기관 매수세가 유입될 가능성이 크고, 29일 배당락에 따른 하락 압력을 외국인이 얼마나 받아내느냐가 관건이라고 말했습니다.</li><li><strong>29일(화)</strong>: 배당락일입니다.</li><li><strong>30일(수)</strong>: 올해 증시 폐장일입니다. 미국 12월 FOMC 의사록은 한국시간으로 31일 오전 4시에 공개돼 1월 추가 인상에 대한 연준 내부 공감대를 가늠할 수 있습니다.</li><li><strong>1월 1일(목)</strong>: 한국 12월 수출입 통계가 발표됩니다. 국내 증시는 휴장입니다.</li><li><strong>1월 6~9일</strong>: 미국 라스베이거스에서 CES 2027이 열립니다. NH투자증권 나정환 연구원은 AI 데이터센터와 로보틱스, 2차전지 관련주가 상대적으로 부각될 가능성이 있다고 봤습니다.</li></ul>
+<h2 id="s7"><span class="hn">07</span>환율과 금리 — 1,334원, 그리고 29일 SK하이닉스 외국인 배당 7조 원</h2>
+<p>25일 오후 3시 30분 기준 원·달러 환율은 1,334.1원으로 일주일 전(1,338.1원)보다 4원 내렸습니다. 달러 가치가 21개월 만에 최고 수준을 오르내리는 가운데에서도 미·중 무역휴전 연장과 국제유가 하락이 위험자산 선호를 살렸습니다.</p>
+<p>이번 주에는 SK하이닉스의 분기 배당이 변수입니다. 3분기 배당은 보통주 1주당 2만 원, 총 14조1,000억 원이고 29일 지급될 예정입니다. 신한투자증권은 이 가운데 외국인 몫을 약 7조 원으로 추산했습니다. 외국인이 배당금을 해외로 보내려면 원화를 팔고 달러를 사야 하지만, 지난달 27일 삼성전자가 30조 원 규모의 분기 배당을 지급했을 때도 환율은 오히려 4.8원 내렸습니다(1,337.9원). 신한투자증권 최예찬 선임연구원은 배당 역송금은 단기 변동성 요인일 뿐, 연말 수출업체 달러 매도와 반도체 수출 호조, 외국인 순매도 진정 가능성을 감안하면 환율 하락 압력이 우세하다고 분석했습니다. 외환시장은 31일 밤 12시에 문을 닫습니다.</p>
+<p>미국 금리는 여전히 상방에 무게가 실립니다. 11월 근원 개인소비지출(PCE) 물가는 전년 대비 3.4%로 2023년 11월 이후 가장 높았습니다. 애틀랜타 연은의 4분기 성장률 추정(GDPNow)은 12월 1일 3.1%에서 12월 23일 0.8%로 떨어졌지만, 시카고상품거래소(CME) 기준 1월 25bp 인상 확률은 85%입니다. 연준 점도표의 내년 말 기준금리 중간값은 4.6%입니다.</p>
+<p>국내 연구기관장 6명 설문(연합뉴스 27일)에서는 응답자 전원이 연준이 내년에 0.25%포인트씩 두 차례 인상(연말 4.50~4.75%)할 것으로 봤습니다. 한국은행(현 3.25%)은 1~2차례 추가 인상을 예상했고, 환율은 연평균 1,325~1,330원, 연말 1,300원 안팎(1,310~1,320원)으로 전망했습니다. 한국은행 금융통화위원회는 1월 14일, 연준 FOMC는 1월 26~27일 열립니다.</p>
+<h2 id="s8"><span class="hn">08</span>나가며 — 새해 첫 거래 전에 볼 세 가지</h2>
+<p>연말 세 거래일은 짧지만 변수는 많습니다.</p>
+<ol><li><strong>트럼프의 서명과 중국의 대응</strong>: 트럼프 대통령은 24일 NBC 인터뷰에서 수출통제 현대화법에 거부권을 쓰지 않고 서명하겠다고 밝혔습니다. 중국은 "단호히 반격할 것"이라고 예고했습니다. 서명 이후 중국의 구체적 조치가 나오는지가 반도체주 방향을 가를 전망입니다.</li><li><strong>28일 배당 매수와 29일 배당락</strong>: 삼성전자·SK하이닉스 등 반도체 대형주에서 배당 권리 확보 매수와 배당락 매물이 어떻게 맞물리는지가 지수 변동폭을 결정합니다.</li><li><strong>1월 1일 12월 수출 잠정치와 CES 2027</strong>: 12월 수출 발표와 이어지는 CES 2027(1월 6~9일), 삼성전자 잠정실적 발표가 반도체 실적 개선 기대를 다시 자극할 수 있습니다. HBM 가격 인상분이 실적에 얼마나 반영되는지도 다음 관전 포인트입니다.</li></ol>
+<h2 id="s9" class="src-h"><span class="hn">09</span>출처</h2>
+<ul><li>연합뉴스, 「내년 HBM '엔비디아 과반' 깨진다…삼성, 주도권 잡기 승부수」 (2026-12-27 06:05) <a href="https://www.yna.co.kr/view/AKR20261226042700003" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261226042700003</a></li><li>연합뉴스, 「[마켓인사이트] 가시지 않는 美中 반도체 전운…코스피 향배는」 (2026-12-27 06:00) <a href="https://www.yna.co.kr/view/AKR20261226031300008" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261226031300008</a></li><li>IT조선, 「[주간증시전망] 연말 한산한 장세… 배당락·수급 공백 변수」 (2026-12-27 06:10) <a href="https://it.chosun.com/news/articleView.html?idxno=3000000004128" target="_blank" rel="noopener">https://it.chosun.com/news/articleView.html?idxno=3000000004128</a></li><li>이데일리, 「연말 환율 1330원대 무게…하이닉스 외국인 배당 7조원 변수[주간외환전망]」 (2026-12-27 05:00) <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01092246645682784" target="_blank" rel="noopener">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01092246645682784</a></li><li>이데일리, 「美 4분기 성장률 추정 3.1%→0.8%…그래도 1월 금리 인상 확률 85%」 (2026-12-26) <a href="https://www.edaily.co.kr/news/read?mediaCodeNo=257&amp;newsId=01279206645682456" target="_blank" rel="noopener">https://www.edaily.co.kr/news/read?mediaCodeNo=257&amp;newsId=01279206645682456</a></li><li>연합뉴스, 「[2027 경제전망] 한미 금리 더 오른다…환율은 1,300원대 초반」 (2026-12-27 05:47) <a href="https://www.yna.co.kr/view/AKR20261226045500002" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261226045500002</a></li><li>트렌드포스·카운터포인트리서치 HBM 점유율 전망 (2026-12-24·12-27 보도 인용)</li></ul>
+  </article>
+
+  <div class="actions">
+    <button class="btn primary" id="copyBtn" type="button">
+      <span>📋 티스토리용 원고 복사<small>제목·카테고리·본문·해시태그가 그대로 복사됩니다</small></span><span>→</span>
+    </button>
+    <a class="btn" href="index.html"><span>📚 게시판 전체 보기<small>AI·경제 · IT · 교육 · 부산 · 사회이슈</small></span><span>→</span></a>
+    <a class="btn" href="https://www.postype.com/@mireustory" target="_blank" rel="noopener"><span>🟣 포스타입 미르토리<small>웹소설 4편 · 1화 무료</small></span><span>→</span></a>
+  </div>
+  <div class="pager"><span></span><a href="2026-12-27-it-trend.html" style="text-align:right"><span class="lab">다음 글 →</span><span class="tt">CES 2027 60주년 '일하는 AI' — 삼성·LG 휴머노이드 대결과 12월 31일 장비 허가</span></a></div>
+
+  <footer class="pf">
+    <div>HONEYTEM 게시판 · 매일 아침 다섯 편의 기록 · <a href="https://honeytem911.github.io/">꿀템 쇼룸</a> · <a href="https://honeytem911.github.io/tests.html">심리테스트</a></div>
+    <div style="margin-top:6px">이 글에는 쿠팡 파트너스 활동의 일환으로 수수료를 받는 링크가 포함될 수 있습니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">복사됐어요. 티스토리에 붙여넣으세요.</div>
+<script type="text/plain" id="src">제목: 엔비디아 과반이 깨진다 — HBM 43%와 연말 마지막 3거래일의 수급
+카테고리: 📈 AI·경제 게시판
+발행일: 2026-12-27
+원문(GitHub Pages): https://honeytem911.github.io/posts/2026-12-27-ai-economy.html
+
+## 오늘 아침 세 줄
+
+- 27일은 일요일입니다. 국내외 증시는 28일(월) 재개장하고, 28일이 배당을 받기 위한 최종 매수일이자 대주주 양도소득세 최종 매도일, 29일이 배당락일, 30일이 올해 마지막 거래일입니다. 31일은 휴장이고 새해 첫 거래는 1월 4일(월)입니다.
+- 시장조사업체 옴디아는 전체 HBM 수요에서 엔비디아가 차지하는 비중이 지난해 71% → 올해 57% → 내년 43%로 낮아질 것으로 내다봤습니다. 내년 HBM 가격은 올해보다 50~90% 오른 수준에서 결정됐고, 삼성전자는 내년 상반기 HBM4E 양산을 앞세워 공세에 나섭니다.
+- 지난주(21~24일) 코스피는 1.86% 오른 5,246.43에 마감했습니다. 기관이 3조8,221억 원을 순매수한 가운데 개인과 외국인은 각각 2조964억 원, 1조9,529억 원을 팔았습니다. 원·달러 환율은 1,334.1원입니다.
+
+## 1. 엔비디아 과반이 깨진다 — 옴디아의 71 → 57 → 43%
+
+연합뉴스가 27일 보도한 옴디아 12월 보고서에 따르면, 전체 HBM 수요 가운데 엔비디아의 비중은 지난해 71%에서 올해 57%, 내년에는 43%까지 낮아집니다. 2년 새 28%포인트가 줄어드는 것입니다. AI 반도체 시장이 엔비디아 한 곳을 넘어 AMD와 주문형 반도체(ASIC) 쪽으로 넓어지고 있는 흐름이 숫자로 확인된 셈입니다.
+
+옴디아는 최근 엔비디아 경영진을 둘러싼 혼란으로 AI 성장 속도에 대한 시장의 의구심이 커졌다고 진단했습니다. 다만 2026~2027년 HBM 공급 물량은 선급금과 위약금 조항이 포함된 구속력 있는 장기공급계약(LTA)으로 묶여 있어 단기적인 주문 감소 영향은 제한적일 것으로 봤습니다.
+
+가격 전망도 당분간 우호적입니다. 옴디아는 내년 HBM 가격이 올해보다 50~90% 오른 수준에서 정해졌다고 전했습니다. 다만 2028년에는 엔비디아 수요를 둘러싼 불확실성으로 가격에 하방 압력이 나타날 수 있다고 내다봤습니다. 즉 내년까지는 '양과 가격'이 모두 받쳐주고, 그 다음 해가 시험대라는 구도입니다.
+
+## 2. 누가 그 자리를 채우나 — 삼성 40%·SK 32%·마이크론 23%
+
+수요처가 바뀌면 공급자 순위도 흔들립니다. 트렌드포스는 지난 24일 보고서에서 2027년 HBM 매출 점유율을 삼성전자 40%, SK하이닉스 32%, 마이크론 23%로 전망했습니다. 올해(삼성 34%·SK하이닉스 45%)와 비교하면 순위가 뒤집힙니다. 트렌드포스는 "출하량과 판매 가격 모두의 성장에 힘입어 삼성이 SK하이닉스를 제치고 매출 기준 세계 최대 HBM 공급업체 자리를 되찾을 전망"이라고 밝혔습니다.
+
+카운터포인트리서치의 숫자는 조금 다릅니다. 올해 3분기 글로벌 HBM 시장 매출 점유율은 SK하이닉스가 44%로 삼성전자(35%)를 앞섰지만, 삼성전자는 1년 전보다 12%포인트 상승하며 격차를 9%포인트까지 좁혔습니다. 출하량 기준으로는 올해 삼성전자 31%·SK하이닉스 46%에서 내년 삼성전자 40%·SK하이닉스 37%·마이크론 23%로 순위가 바뀔 수 있다고 봤습니다.
+
+| 구분 | 출처 | 2026년 | 2027년 전망 |
+| --- | --- | --- | --- |
+| HBM 수요 중 엔비디아 비중 | 옴디아 | 57% | 43% |
+| HBM 매출 점유율 1위 | 트렌드포스 | SK하이닉스 45% | 삼성전자 40% |
+| 매출 점유율 (삼성·SK·마이크론) | 트렌드포스 | 34%·45%·(약 21%) | 40%·32%·23% |
+| 출하량 점유율 (삼성·SK·마이크론) | 카운터포인트 | 31%·46%·22% | 40%·37%·23% |
+| 3분기 매출 점유율 | 카운터포인트 | SK 44%·삼성 35% | — |
+
+*마이크론의 2026년 매출 점유율은 트렌드포스 수치를 인용한 시장 정리 기준입니다.
+
+## 3. HBM4E가 승부처 — 삼성은 상반기, SK하이닉스는 하반기 확대
+
+내년 본격적으로 열리는 7세대 HBM4E 시장이 승부처로 꼽힙니다. 삼성전자는 올해 2월 업계 최초로 HBM4를 양산·공급했고, 5월에는 HBM4E 샘플을 가장 먼저 공급했습니다. 회사는 지난 10월 실적 발표 콘퍼런스콜에서 내년 상반기 HBM4E 양산을 시작하고 하반기에 본격적으로 생산량을 확대하겠다고 밝혔습니다.
+
+SK하이닉스도 만만치 않습니다. 2022년 HBM3 납품 이후 엔비디아의 최대 HBM 공급사 지위를 지켜온 회사는 지난 6월 HBM4E 12단 샘플을 고객사에 공급했고, 내년 양산을 목표로 개발을 진행하고 있습니다. 삼성전자는 브로드컴, AMD 등과 메모리 협력을 강화하며 엔비디아 외 고객을 넓혀왔습니다.
+
+정리하면 내년 HBM 시장의 관전 포인트는 세 가지입니다. 첫째, 엔비디아가 비중을 줄인 자리를 AMD와 ASIC 고객이 얼마나 빨리 메우는지, 둘째, HBM4E 양산 시점에서 삼성이 먼저 속도를 내는지, 셋째, 올해처럼 가격이 강하게 유지되는지입니다.
+
+## 4. 지난주 코스피 5,246.43 — 기관이 3조8,221억 원을 샀다
+
+지난주 국내 증시는 대외 변수에 따라 큰 폭으로 출렁였습니다. 21일에는 AI 관련주 투자심리 회복과 기관 매수세로 2.72% 오르며 5,290선을 회복했지만, 22일에는 미국의 대중 반도체 수출 규제 우려가 겹치며 2.21% 빠졌습니다. 이후 미·중 무역휴전 연장(1월 10일 → 7월 10일)과 저가 매수세로 3거래일 연속 상승하며 24일 5,246.43에 마감했습니다. 주간 상승폭은 95.95포인트(1.86%)입니다. 코스닥은 1.30% 내린 737.23이었고, 코스피200 변동성 지수는 7.18% 하락한 41.00을 기록했습니다.
+
+수급은 기관이 홀로 샀습니다. 지난주(21~24일, 정규장+애프터마켓) 기관은 3조8,221억 원을 순매수했고, 개인은 2조964억 원, 외국인은 1조9,529억 원을 순매도했습니다.
+
+- 외국인 주간 순매수 상위: LG씨엔에스 976억 원, 셀트리온 695억 원, SK텔레콤 362억 원, 현대차 357억 원, NAVER 326억 원
+- 외국인 주간 순매도 상위: 삼성전자 6,762억 원, 삼성전자우 6,244억 원, SK하이닉스 4,406억 원, 삼성물산 1,052억 원, 삼성전기 693억 원
+
+24일 뉴욕증시는 다우존스 0.86%, S&P500 0.71%, 나스닥 0.63% 오르며 산타랠리 기대를 이어갔지만, 장 막판 도널드 트럼프 미국 대통령이 대중국 반도체 수출통제 법안에 서명하겠다는 뜻을 밝히면서 필라델피아 반도체지수는 0.90% 하락했습니다. 브로드컴(-0.32%), AMD(-1.34%), 마이크론(-1.41%)이 내렸습니다.
+
+## 5. 28~30일 세 거래일 — 배당 최종 매수·배당락·폐장
+
+증권가는 이번 주 코스피 예상 밴드로 5,000~5,900선을 제시했습니다. 거래일이 3일에 그치고 연말 거래대금이 줄어드는 만큼 지수 움직임은 제한적이라는 전제입니다.
+
+- **28일(월)**: 배당을 받기 위한 최종 매수일이자 대주주 양도소득세 과세를 피하기 위한 최종 매도일입니다. 유진투자증권 이준영 연구원은 배당을 앞둔 매수세와 배당락 이후 수급 변화가 지수 흐름을 가를 수 있다고 봤습니다. iM증권 이상헌 수석연구위원은 기관의 삼성전자 보유 비중이 높은 만큼 28일에도 삼성전자를 중심으로 기관 매수세가 유입될 가능성이 크고, 29일 배당락에 따른 하락 압력을 외국인이 얼마나 받아내느냐가 관건이라고 말했습니다.
+- **29일(화)**: 배당락일입니다.
+- **30일(수)**: 올해 증시 폐장일입니다. 미국 12월 FOMC 의사록은 한국시간으로 31일 오전 4시에 공개돼 1월 추가 인상에 대한 연준 내부 공감대를 가늠할 수 있습니다.
+- **1월 1일(목)**: 한국 12월 수출입 통계가 발표됩니다. 국내 증시는 휴장입니다.
+- **1월 6~9일**: 미국 라스베이거스에서 CES 2027이 열립니다. NH투자증권 나정환 연구원은 AI 데이터센터와 로보틱스, 2차전지 관련주가 상대적으로 부각될 가능성이 있다고 봤습니다.
+
+## 6. 환율과 금리 — 1,334원, 그리고 29일 SK하이닉스 외국인 배당 7조 원
+
+25일 오후 3시 30분 기준 원·달러 환율은 1,334.1원으로 일주일 전(1,338.1원)보다 4원 내렸습니다. 달러 가치가 21개월 만에 최고 수준을 오르내리는 가운데에서도 미·중 무역휴전 연장과 국제유가 하락이 위험자산 선호를 살렸습니다.
+
+이번 주에는 SK하이닉스의 분기 배당이 변수입니다. 3분기 배당은 보통주 1주당 2만 원, 총 14조1,000억 원이고 29일 지급될 예정입니다. 신한투자증권은 이 가운데 외국인 몫을 약 7조 원으로 추산했습니다. 외국인이 배당금을 해외로 보내려면 원화를 팔고 달러를 사야 하지만, 지난달 27일 삼성전자가 30조 원 규모의 분기 배당을 지급했을 때도 환율은 오히려 4.8원 내렸습니다(1,337.9원). 신한투자증권 최예찬 선임연구원은 배당 역송금은 단기 변동성 요인일 뿐, 연말 수출업체 달러 매도와 반도체 수출 호조, 외국인 순매도 진정 가능성을 감안하면 환율 하락 압력이 우세하다고 분석했습니다. 외환시장은 31일 밤 12시에 문을 닫습니다.
+
+미국 금리는 여전히 상방에 무게가 실립니다. 11월 근원 개인소비지출(PCE) 물가는 전년 대비 3.4%로 2023년 11월 이후 가장 높았습니다. 애틀랜타 연은의 4분기 성장률 추정(GDPNow)은 12월 1일 3.1%에서 12월 23일 0.8%로 떨어졌지만, 시카고상품거래소(CME) 기준 1월 25bp 인상 확률은 85%입니다. 연준 점도표의 내년 말 기준금리 중간값은 4.6%입니다.
+
+국내 연구기관장 6명 설문(연합뉴스 27일)에서는 응답자 전원이 연준이 내년에 0.25%포인트씩 두 차례 인상(연말 4.50~4.75%)할 것으로 봤습니다. 한국은행(현 3.25%)은 1~2차례 추가 인상을 예상했고, 환율은 연평균 1,325~1,330원, 연말 1,300원 안팎(1,310~1,320원)으로 전망했습니다. 한국은행 금융통화위원회는 1월 14일, 연준 FOMC는 1월 26~27일 열립니다.
+
+## 7. 나가며 — 새해 첫 거래 전에 볼 세 가지
+
+연말 세 거래일은 짧지만 변수는 많습니다.
+
+1. **트럼프의 서명과 중국의 대응**: 트럼프 대통령은 24일 NBC 인터뷰에서 수출통제 현대화법에 거부권을 쓰지 않고 서명하겠다고 밝혔습니다. 중국은 "단호히 반격할 것"이라고 예고했습니다. 서명 이후 중국의 구체적 조치가 나오는지가 반도체주 방향을 가를 전망입니다.
+2. **28일 배당 매수와 29일 배당락**: 삼성전자·SK하이닉스 등 반도체 대형주에서 배당 권리 확보 매수와 배당락 매물이 어떻게 맞물리는지가 지수 변동폭을 결정합니다.
+3. **1월 1일 12월 수출 잠정치와 CES 2027**: 12월 수출 발표와 이어지는 CES 2027(1월 6~9일), 삼성전자 잠정실적 발표가 반도체 실적 개선 기대를 다시 자극할 수 있습니다. HBM 가격 인상분이 실적에 얼마나 반영되는지도 다음 관전 포인트입니다.
+
+## 출처
+
+- 연합뉴스, 「내년 HBM '엔비디아 과반' 깨진다…삼성, 주도권 잡기 승부수」 (2026-12-27 06:05) https://www.yna.co.kr/view/AKR20261226042700003
+- 연합뉴스, 「[마켓인사이트] 가시지 않는 美中 반도체 전운…코스피 향배는」 (2026-12-27 06:00) https://www.yna.co.kr/view/AKR20261226031300008
+- IT조선, 「[주간증시전망] 연말 한산한 장세… 배당락·수급 공백 변수」 (2026-12-27 06:10) https://it.chosun.com/news/articleView.html?idxno=3000000004128
+- 이데일리, 「연말 환율 1330원대 무게…하이닉스 외국인 배당 7조원 변수[주간외환전망]」 (2026-12-27 05:00) https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01092246645682784
+- 이데일리, 「美 4분기 성장률 추정 3.1%→0.8%…그래도 1월 금리 인상 확률 85%」 (2026-12-26) https://www.edaily.co.kr/news/read?mediaCodeNo=257&newsId=01279206645682456
+- 연합뉴스, 「[2027 경제전망] 한미 금리 더 오른다…환율은 1,300원대 초반」 (2026-12-27 05:47) https://www.yna.co.kr/view/AKR20261226045500002
+- 트렌드포스·카운터포인트리서치 HBM 점유율 전망 (2026-12-24·12-27 보도 인용)
+
+해시태그: #HBM #엔비디아 #삼성전자 #SK하이닉스 #HBM4E #옴디아 #트렌드포스 #카운터포인트 #코스피 #배당락 #연말증시 #SK하이닉스배당 #원달러환율 #PCE #금리인상 #CES2027 #AI경제
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2000);}
+  function fallback(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function sheet(t){
+    var d=document.createElement('div');d.className='sheet';
+    d.innerHTML='<div class="sheet-in"><p class="sheet-h">자동 복사가 막혔어요. 아래 글을 길게 눌러 ‘전체 선택’한 뒤 복사해 주세요.</p>'+
+      '<textarea readonly aria-label="원고 전문"></textarea><button type="button">닫기</button></div>';
+    document.body.appendChild(d);
+    var ta=d.querySelector('textarea');ta.value=t;ta.focus();ta.select();
+    var close=d.querySelector('button');
+    close.addEventListener('click',function(){document.body.removeChild(d);});
+    d.addEventListener('click',function(ev){if(ev.target===d)document.body.removeChild(d);});
+  }
+  function mark(v){ document.body.setAttribute('data-copy-result', v); }
+  btn.addEventListener('click',function(){
+    mark('clicked');
+    var t=document.getElementById('src').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ mark('clip'); say('복사됐어요. 티스토리에 붙여넣으세요.');},
+        function(){ if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.');} else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t);} });
+    } else if(fallback(t)){ mark('exec'); say('복사됐어요. 티스토리에 붙여넣으세요.'); }
+    else { mark('sheet'); say('아래 칸에서 복사해 주세요.');sheet(t); }
+  });
+  document.body.setAttribute('data-copy', 'ready');
+})();
+</script>
+</body>
+</html>
