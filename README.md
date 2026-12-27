@@ -1,6 +1,6 @@
 # HONEYTEM
 
-영상에서 소개한 생활 아이템을 모아 둔 **꿀템 쇼룸**과, 매일의 기록을 남기는 **게시판**, 그리고 짧은 **웹소설 연재 채널 미르토리**를 한곳에 모은 정적 사이트입니다. GitHub Pages로 서비스합니다.
+영상에서 소개한 생활 아이템을 모아 둔 **Honey Picks Collection**과, 매일의 기록을 남기는 **게시판**, 그리고 짧은 **웹소설 연재 채널 미르토리**를 한곳에 모은 정적 사이트입니다. GitHub Pages로 서비스합니다.
 
 - 쇼룸 — https://honeytem911.github.io/
 - 심리·성향 테스트 — https://honeytem911.github.io/tests.html
